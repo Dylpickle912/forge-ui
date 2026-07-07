@@ -1,0 +1,23 @@
+{
+	"name": "frg",
+	"$schema": "../../node_modules/nx/schemas/project-schema.json",
+	"sourceRoot": "libs/frg/src",
+	"prefix": "frg",
+	"projectType": "library",
+	"tags": ["scope:frg"],
+	"targets": {
+		"build": {
+			"executor": "@nx/angular:package",
+			"outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+			"options": {
+				"project": "libs/frg/ng-package.json",
+				"tsConfig": "libs/frg/tsconfig.lib.json"
+			},
+			"configurations": {
+				"production": { "tsConfig": "libs/frg/tsconfig.lib.prod.json" },
+				"development": {}
+			},
+			"defaultConfiguration": "production"
+		}
+	}
+}

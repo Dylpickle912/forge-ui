@@ -1,0 +1,104 @@
+import type { BooleanInput } from '@angular/cdk/coercion';
+import { booleanAttribute, computed, Directive, effect, ElementRef, inject, input } from '@angular/core';
+import { injectElementSize } from '@forge-ui/ore/core';
+import { OreOverlay } from '@forge-ui/ore/overlay';
+import { injectOreSelectBase } from './ore-select.token';
+
+@Directive({
+	selector: 'button[oreSelectTrigger]',
+	host: {
+		role: 'combobox',
+		'aria-haspopup': 'listbox',
+		type: 'button',
+		'[id]': 'id()',
+		'[attr.aria-expanded]': '_isExpanded()',
+		'[attr.data-placeholder]': '_isPlaceholder() ? "" : null',
+		'[disabled]': '_disabled()',
+		'[attr.aria-invalid]': '_invalid?.() ? "true" : null',
+		'[attr.data-dirty]': '_dirty?.() ? "true": null',
+		'[attr.data-touched]': '_touched?.() ? "true" : null',
+		'[attr.data-matches-forge-invalid]': '_forgeInvalid?.() ? "true" : null',
+		'(click)': 'toggle()',
+		'(keydown)': 'onKeyDown($event)',
+	},
+})
+export class OreSelectTrigger {
+	private static _id = 0;
+
+	private readonly _host = inject(ElementRef, { host: true });
+	private readonly _oreOverlay = inject(OreOverlay, { optional: true });
+
+	private readonly _select = injectOreSelectBase();
+
+	private readonly _elementSize = injectElementSize();
+
+	public readonly id = input<string>(`ore-select-trigger-${++OreSelectTrigger._id}`);
+
+	/** Whether to force the trigger into an invalid state. */
+	public readonly forceInvalid = input<boolean, BooleanInput>(false, { transform: booleanAttribute });
+
+	/** Whether the combobox panel is expanded */
+	protected readonly _isExpanded = this._select.isExpanded;
+
+	protected readonly _disabled = this._select.disabledState;
+
+	protected readonly _isPlaceholder = computed(() => !this._select.hasValue());
+
+	protected readonly _invalid = computed(() => this._select?.controlState?.()?.invalid);
+	protected readonly _touched = computed(() => this._select?.controlState?.()?.touched);
+	protected readonly _dirty = computed(() => this._select?.controlState?.()?.dirty);
+	protected readonly _forgeInvalid = computed(
+		() => this.forceInvalid() || this._select?.controlState?.()?.forgeInvalid,
+	);
+
+	constructor() {
+		this._select.registerSelectTrigger(this);
+
+		this._oreOverlay?.setOrigin(this._host.nativeElement);
+
+		effect(() => {
+			const size = this._elementSize();
+			if (!size) return;
+
+			this._select.updateTriggerWidth(size.width);
+			this._oreOverlay?.updatePosition();
+		});
+	}
+
+	protected toggle() {
+		this._select.toggle();
+	}
+
+	protected open() {
+		this._oreOverlay?.open();
+	}
+
+	/** Listen for keydown events */
+	protected onKeyDown(event: KeyboardEvent): void {
+		// Capture the expansion state up-front. Committing a value (Enter/Tab while open)
+		// closes the panel synchronously, so re-reading the state afterwards would report
+		// the panel as closed and re-open it on the same keypress.
+		const isExpanded = this._isExpanded();
+
+		if (isExpanded && (event.key === 'Enter' || event.key === 'Tab')) {
+			// prevent form submission if inside a form
+			if (event.key === 'Enter') {
+				event.preventDefault();
+			}
+
+			this._select.selectActiveItem();
+			return;
+		}
+
+		if (!isExpanded && (event.key === 'Enter' || event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+			// prevent form submission if inside a form
+			if (event.key === 'Enter') {
+				event.preventDefault();
+			}
+
+			this._select.open();
+		}
+
+		this._select.keyManager.onKeydown(event);
+	}
+}

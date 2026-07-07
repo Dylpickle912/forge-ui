@@ -1,0 +1,236 @@
+import { ActiveDescendantKeyManager } from '@angular/cdk/a11y';
+import type { BooleanInput } from '@angular/cdk/coercion';
+import {
+	afterNextRender,
+	booleanAttribute,
+	computed,
+	contentChildren,
+	Directive,
+	effect,
+	forwardRef,
+	inject,
+	Injector,
+	input,
+	linkedSignal,
+	model,
+	signal,
+	untracked,
+} from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { stringifyAsLabel } from '@forge-ui/ore/core';
+import { OreFieldControl, provideOreLabelable } from '@forge-ui/ore/field';
+import { ChangeFn, TouchFn } from '@forge-ui/ore/forms';
+import { OrePopover } from '@forge-ui/ore/popover';
+import { OreAutocompleteInput } from './ore-autocomplete-input';
+import { OreAutocompleteItem } from './ore-autocomplete-item';
+import { OreAutocompleteItemToken } from './ore-autocomplete-item.token';
+import {
+	AutocompleteItemToString,
+	OreAutocompleteBase,
+	injectOreAutocompleteConfig,
+	provideOreAutocompleteBase,
+} from './ore-autocomplete.token';
+
+export const BRN_AUTOCOMPLETE_SEARCH_VALUE_ACCESSOR = {
+	provide: NG_VALUE_ACCESSOR,
+	useExisting: forwardRef(() => OreAutocompleteSearch),
+	multi: true,
+};
+
+@Directive({
+	selector: '[oreAutocomplete]',
+	providers: [
+		BRN_AUTOCOMPLETE_SEARCH_VALUE_ACCESSOR,
+		provideOreAutocompleteBase(OreAutocompleteSearch),
+		provideOreLabelable(OreAutocompleteSearch),
+	],
+	hostDirectives: [OreFieldControl],
+	host: {
+		'(focusout)': '_onFocusOut($event)',
+	},
+})
+export class OreAutocompleteSearch<T> implements OreAutocompleteBase<T>, ControlValueAccessor {
+	private readonly _injector = inject(Injector);
+	private readonly _fieldControl = inject(OreFieldControl, { optional: true });
+
+	private readonly _config = injectOreAutocompleteConfig<T>();
+
+	/** Access the popover if present */
+	private readonly _orePopover = inject(OrePopover, { optional: true });
+
+	public readonly controlState = this._fieldControl?.controlState;
+
+	/** Whether the autocomplete is disabled */
+	public readonly disabled = input<boolean, BooleanInput>(false, { transform: booleanAttribute });
+
+	protected readonly _disabled = linkedSignal(this.disabled);
+
+	/** @internal The disabled state as a readonly signal */
+	public readonly disabledState = this._disabled.asReadonly();
+
+	/** A function to convert an item to a string for display. */
+	public readonly itemToString = input<AutocompleteItemToString<T> | undefined>(this._config.itemToString);
+
+	/** Whether to auto-highlight the first matching item. */
+	public readonly autoHighlight = input<boolean, BooleanInput>(this._config.autoHighlight, {
+		transform: booleanAttribute,
+	});
+
+	/** The selected value of the autocomplete. */
+	public readonly value = model<string | undefined | null>(null);
+
+	/** The current search query. */
+	public readonly search = model<string>('');
+
+	private readonly _inputWidth = signal<number | null>(null);
+
+	/** @internal The width of the search input wrapper */
+	public readonly searchInputWrapperWidth = this._inputWidth.asReadonly();
+
+	/** @internal Access all the items within the autocomplete */
+	public readonly items = contentChildren<OreAutocompleteItem<T>>(OreAutocompleteItemToken, {
+		descendants: true,
+	});
+
+	/** Determine if the autocomplete has any visible items */
+	public readonly visibleItems = computed(() => this.items().length > 0);
+
+	/** @internal The key manager for managing active descendant */
+	public readonly keyManager = new ActiveDescendantKeyManager(this.items, this._injector);
+
+	/** @internal Whether the autocomplete is expanded */
+	public readonly isExpanded = computed(() => this._orePopover?.stateComputed() === 'open');
+
+	private readonly _autocompleteInput = signal<OreAutocompleteInput<T> | undefined>(undefined);
+
+	protected _onChange?: ChangeFn<string | undefined | null>;
+	protected _onTouched?: TouchFn;
+
+	public readonly labelableId = computed(() => this._autocompleteInput()?.id());
+
+	constructor() {
+		this.keyManager
+			.withVerticalOrientation()
+			.withHomeAndEnd()
+			.withWrap()
+			.skipPredicate((item) => item.disabled);
+
+		this._orePopover?.closed.subscribe(() => {
+			this.keyManager.setActiveItem(-1);
+		});
+
+		afterNextRender(() => {
+			effect(
+				() => {
+					if (!this.autoHighlight() || !this.isExpanded() || !this.search()) return;
+
+					const hasVisibleItems = this.visibleItems();
+
+					untracked(() => {
+						if (hasVisibleItems) {
+							this.keyManager.setFirstItemActive();
+						} else {
+							this.keyManager.setActiveItem(-1);
+						}
+					});
+				},
+				{ injector: this._injector },
+			);
+		});
+	}
+
+	public registerAutocompleteInput(input: OreAutocompleteInput<T>): void {
+		return this._autocompleteInput.set(input);
+	}
+
+	public updateInputWidth(width: number | null): void {
+		this._inputWidth.set(width);
+	}
+
+	updateSearch(value: string) {
+		this.value.set(value);
+		this.search.set(value);
+		this._onChange?.(value);
+		this.open();
+
+		if (value === '') {
+			this.resetValue();
+		}
+	}
+
+	isSelected(itemValue: T): boolean {
+		return stringifyAsLabel(itemValue, this.itemToString()) === this.value();
+	}
+
+	select(itemValue: T) {
+		const label = stringifyAsLabel(itemValue, this.itemToString());
+
+		this.value.set(label);
+		this._onChange?.(label);
+		this.search.set(label);
+		this.close();
+	}
+
+	/** Select the active item with Enter key. */
+	selectActiveItem() {
+		if (!this.isExpanded()) return;
+
+		const value = this.keyManager.activeItem?.value();
+
+		if (value) {
+			this.select(value);
+		} else {
+			this.close();
+		}
+	}
+
+	resetValue() {
+		this.value.set(null);
+		this.search.set('');
+		this._onChange?.(null);
+	}
+
+	open() {
+		if (this._disabled() || this.isExpanded()) return;
+
+		this._orePopover?.open();
+	}
+
+	close() {
+		if (this._disabled() || !this.isExpanded()) return;
+
+		this._orePopover?.close();
+	}
+
+	toggle() {
+		if (this._disabled()) return;
+
+		this.isExpanded() ? this.close() : this.open();
+	}
+
+	/** CONTROL VALUE ACCESSOR */
+	writeValue(value: string | undefined | null): void {
+		this.value.set(value);
+	}
+
+	registerOnChange(fn: ChangeFn<string | undefined | null>): void {
+		this._onChange = fn;
+	}
+
+	registerOnTouched(fn: TouchFn): void {
+		this._onTouched = fn;
+	}
+
+	setDisabledState(isDisabled: boolean) {
+		this._disabled.set(isDisabled);
+	}
+
+	protected _onFocusOut(event: FocusEvent): void {
+		const currentTarget = event.currentTarget as HTMLElement;
+		const focusedEl = event.relatedTarget as HTMLElement | null;
+
+		if (!currentTarget.contains(focusedEl)) {
+			this._onTouched?.();
+		}
+	}
+}
