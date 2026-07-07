@@ -2,6 +2,7 @@
 	"extends": "./tsconfig.base.json",
 	"compilerOptions": {
 		"module": "commonjs",
+		"isolatedModules": true,
 		"moduleResolution": "node",
 		"target": "es2022",
 		"types": ["jest", "node"],
