@@ -3,11 +3,13 @@ import type { ButtonVariants } from './frg-button';
 
 export interface OreButtonConfig {
 	variant: ButtonVariants['variant'];
+	color: ButtonVariants['color'];
 	size: ButtonVariants['size'];
 }
 
 const defaultConfig: OreButtonConfig = {
-	variant: 'default',
+	variant: 'flat',
+	color: 'primary',
 	size: 'default',
 };
 

@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import type { ControlState } from '@forge-ui/ore/forms';
 import type { OreSelectItem } from './ore-select-item';
+import type { OreSelectSearchTrigger } from './ore-select-search-trigger';
 import type { OreSelectTrigger } from './ore-select-trigger';
 
 export interface OreSelectBase<T> {
@@ -23,14 +24,20 @@ export interface OreSelectBase<T> {
 	triggerWidth: Signal<number | null>;
 	controlState?: Signal<ControlState | null>;
 
+	/** The current free-text search query. Populated by a search trigger; filtering is the developer's job. */
+	search: ModelSignal<string>;
+
 	isSelected: (itemValue: T) => boolean;
 	select: (itemValue: T) => void;
 	/** Select the active item with Enter key. */
 	selectActiveItem: () => void;
+	/** Update the search query and open the panel. */
+	updateSearch: (value: string) => void;
 	open: () => void;
 	close: () => void;
 	toggle: () => void;
 	registerSelectTrigger: (input: OreSelectTrigger) => void;
+	registerSearchTrigger: (input: OreSelectSearchTrigger) => void;
 	updateTriggerWidth: (width: number | null) => void;
 }
 

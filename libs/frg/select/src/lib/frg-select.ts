@@ -15,8 +15,8 @@ import { classes } from '@forge-ui/frg/utils';
 	hostDirectives: [
 		{
 			directive: OreSelect,
-			inputs: ['disabled', 'value', 'isItemEqualToValue', 'itemToString'],
-			outputs: ['valueChange'],
+			inputs: ['disabled', 'value', 'isItemEqualToValue', 'itemToString', 'search'],
+			outputs: ['valueChange', 'searchChange'],
 		},
 		{
 			directive: OrePopover,

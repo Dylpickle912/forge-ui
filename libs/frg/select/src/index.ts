@@ -8,6 +8,7 @@ import { FrgSelectPlaceholder } from './lib/frg-select-placeholder';
 import { FrgSelectPortal } from './lib/frg-select-portal';
 import { FrgSelectScrollDown } from './lib/frg-select-scroll-down';
 import { FrgSelectScrollUp } from './lib/frg-select-scroll-up';
+import { FrgSelectSearchTrigger } from './lib/frg-select-search-trigger';
 import { FrgSelectSeparator } from './lib/frg-select-separator';
 import { FrgSelectTrigger } from './lib/frg-select-trigger';
 import { FrgSelectValue } from './lib/frg-select-value';
@@ -25,6 +26,7 @@ export * from './lib/frg-select-placeholder';
 export * from './lib/frg-select-portal';
 export * from './lib/frg-select-scroll-down';
 export * from './lib/frg-select-scroll-up';
+export * from './lib/frg-select-search-trigger';
 export * from './lib/frg-select-separator';
 export * from './lib/frg-select-trigger';
 export * from './lib/frg-select-value';
@@ -43,6 +45,7 @@ export const FrgSelectImports = [
 	FrgSelectPortal,
 	FrgSelectScrollDown,
 	FrgSelectScrollUp,
+	FrgSelectSearchTrigger,
 	FrgSelectSeparator,
 	FrgSelectTrigger,
 	FrgSelectValue,

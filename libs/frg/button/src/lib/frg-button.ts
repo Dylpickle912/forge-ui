@@ -10,12 +10,17 @@ export const buttonVariants = cva(
 	{
 		variants: {
 			variant: {
-				default: 'forge-button-variant-default',
+				flat: 'forge-button-variant-flat',
 				outline: 'forge-button-variant-outline',
-				secondary: 'forge-button-variant-secondary',
 				ghost: 'forge-button-variant-ghost',
-				destructive: 'forge-button-variant-destructive',
 				link: 'forge-button-variant-link',
+			},
+			color: {
+				primary: 'forge-button-color-primary',
+				success: 'forge-button-color-success',
+				danger: 'forge-button-color-danger',
+				info: 'forge-button-color-info',
+				warning: 'forge-button-color-warning',
 			},
 			size: {
 				default: 'forge-button-size-default',
@@ -29,7 +34,8 @@ export const buttonVariants = cva(
 			},
 		},
 		defaultVariants: {
-			variant: 'default',
+			variant: 'flat',
+			color: 'primary',
 			size: 'default',
 		},
 	},
@@ -50,10 +56,15 @@ export class FrgButton {
 
 	public readonly variant = input<ButtonVariants['variant']>(this._config.variant);
 
+	public readonly color = input<ButtonVariants['color']>(this._config.color);
+
 	public readonly size = input<ButtonVariants['size']>(this._config.size);
 
 	constructor() {
-		classes(() => [buttonVariants({ variant: this.variant(), size: this.size() }), this._additionalClasses()]);
+		classes(() => [
+			buttonVariants({ variant: this.variant(), color: this.color(), size: this.size() }),
+			this._additionalClasses(),
+		]);
 	}
 
 	setClass(classes: string): void {

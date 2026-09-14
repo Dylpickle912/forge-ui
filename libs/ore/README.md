@@ -78,7 +78,7 @@ Browse the [components gallery](https://www.forge.ng/components) for live demos,
 `@forge-ui/ore` ships with the shared Tailwind preset that powers the helm styles. Most users have the [CLI](https://www.npmjs.com/package/@forge-ui/cli) wire this up for them, but you can also do it by hand by adding the preset to your CSS:
 
 ```css
-@import '@forge-ui/ore/frg-tailwind-preset.css';
+@import '@forge-ui/frg-tailwind-preset.css';
 ```
 
 forge/ui requires Tailwind CSS v4.

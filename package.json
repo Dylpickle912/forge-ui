@@ -37,9 +37,11 @@
 		"zone.js": "0.16.2"
 	},
 	"devDependencies": {
+		"@angular/build": "^21.2.16",
 		"@angular/compiler-cli": "21.2.16",
 		"@nx/angular": "22.7.5",
 		"@nx/js": "22.7.5",
+		"@tailwindcss/postcss": "^4.2.1",
 		"@types/jest": "^29.5.14",
 		"@types/luxon": "^3.4.2",
 		"@types/node": "22.6.2",

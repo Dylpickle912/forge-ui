@@ -26,7 +26,8 @@ The `frg` components rely on utility classes defined in the shipped preset:
 ```css
 /* styles.css */
 @import 'tailwindcss';
-@import '@forge-ui/ore/frg-tailwind-preset.css';
+@import '@forge-ui/frg-tailwind-preset.css';
+@import '@forge-ui/theme.css';
 ```
 
 ## 3. Import components — standalone, tree-shakeable
@@ -69,15 +70,17 @@ import { FrgButton } from '@forge-ui/frg/button';
   selector: 'app-demo',
   imports: [FrgButton],
   template: `
-    <button frgBtn variant="default">Primary</button>
-    <button frgBtn variant="destructive" size="sm">Delete</button>
-    <a frgBtn variant="link" href="#">Link</a>
+    <button frgBtn variant="flat" color="primary">Primary</button>
+    <button frgBtn variant="outline" color="danger" size="sm">Delete</button>
+    <button frgBtn variant="ghost" color="success">Save</button>
+    <a frgBtn variant="link" color="info" href="#">Link</a>
   `,
 })
 export class DemoComponent {}
 ```
 
-Variants (`buttonVariants` cva): `default · outline · secondary · ghost · destructive · link`.
+Variants (`buttonVariants` cva): `flat · outline · ghost · link`.
+Colors: `primary · success · danger · info · warning`.
 Sizes: `default · xs · sm · lg · icon · icon-xs · icon-sm · icon-lg`.
 
 ---
@@ -99,16 +102,23 @@ Need behavior only (custom design system)? Import the matching `@forge-ui/ore/<n
 
 ## 6. Available components
 
-**Frg (styled, ~57):** accordion, alert, alert-dialog, aspect-ratio, autocomplete, avatar, badge,
-breadcrumb, button, button-group, calendar, card, carousel, checkbox, collapsible, combobox, command,
-context-menu, date-picker, dialog, drawer, dropdown-menu, empty, field, hover-card, input, input-group,
-input-otp, item, kbd, label, menubar, native-select, navigation-menu, pagination, popover, progress,
-radio-group, resizable, scroll-area, select, separator, sheet, sidebar, skeleton, slider, sonner, spinner,
-switch, table, tabs, textarea, toggle, toggle-group, tooltip, typography.
+**Frg (styled):** accordion, alert, alert-dialog, aspect-ratio, autocomplete, avatar, badge,
+breadcrumb, button, button-group, calendar, card, carousel, checkbox, collapsible, **color-picker**,
+combobox, command, **confirmation**, context-menu, date-picker, dialog, drawer, dropdown-menu, empty,
+field, hover-card, input, input-group, input-otp, item, kbd, label, menubar, native-select,
+navigation-menu, pagination, popover, progress, radio-group, resizable, scroll-area, select, separator,
+sheet, sidebar, skeleton, slider, sonner, spinner, **stepper**, switch, table, tabs, textarea, toggle,
+toggle-group, tooltip, typography.
 
-**Ore (headless, ~38):** the behavior primitives behind the above (accordion, autocomplete, avatar, button,
-calendar, checkbox, collapsible, combobox, command, dialog, drawer, field, hover-card, input, label,
-navigation-menu, popover, progress, radio-group, resizable, select, separator, sheet, slider, sonner,
-switch, tabs, toggle, toggle-group, tooltip, …) plus shared `core` helpers and `forms` utilities.
+**Ore (headless):** the behavior primitives behind the above (accordion, autocomplete, avatar, button,
+calendar, checkbox, collapsible, **color-picker**, combobox, command, **confirmation**, dialog, drawer,
+field, hover-card, input, label, navigation-menu, popover, progress, radio-group, resizable, select,
+separator, sheet, slider, sonner, **stepper**, switch, tabs, **theme**, toggle, toggle-group, tooltip, …)
+plus shared `core` helpers and `forms` utilities.
+
+## 7. Runnable showcase app
+
+A documentation app lives at `apps/showcase` (examples, usage, and API tables per component, plus a live
+theme switcher). Run it with `nx serve showcase`.
 
 Browse `libs/frg/<name>/README.md` and `libs/ore/<name>/README.md` for per-component notes.

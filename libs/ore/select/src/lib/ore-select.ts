@@ -22,6 +22,7 @@ import { ChangeFn, TouchFn } from '@forge-ui/ore/forms';
 import { OrePopover } from '@forge-ui/ore/popover';
 import { OreSelectItem } from './ore-select-item';
 import { OreSelectItemToken } from './ore-select-item.token';
+import type { OreSelectSearchTrigger } from './ore-select-search-trigger';
 import type { OreSelectTrigger } from './ore-select-trigger';
 import {
 	type OreSelectBase,
@@ -64,6 +65,9 @@ export class OreSelect<T> implements OreSelectBase<T>, ControlValueAccessor {
 	/** The selected value of the select. */
 	public readonly value = model<T | undefined | null>(null);
 
+	/** The current free-text search query, populated by an optional search trigger. */
+	public readonly search = model<string>('');
+
 	public readonly hasValue = computed(() => this.value() !== null && this.value() !== undefined);
 
 	/** A function to compare an item with the selected value. */
@@ -89,8 +93,9 @@ export class OreSelect<T> implements OreSelectBase<T>, ControlValueAccessor {
 	public readonly isExpanded = computed(() => this._orePopover?.stateComputed() === 'open');
 
 	private readonly _selectTrigger = signal<OreSelectTrigger | undefined>(undefined);
+	private readonly _searchTrigger = signal<OreSelectSearchTrigger | undefined>(undefined);
 
-	public readonly labelableId = computed(() => this._selectTrigger()?.id());
+	public readonly labelableId = computed(() => this._selectTrigger()?.id() ?? this._searchTrigger()?.id());
 
 	protected _onChange?: ChangeFn<T | undefined | null>;
 	protected _onTouched?: TouchFn;
@@ -138,6 +143,16 @@ export class OreSelect<T> implements OreSelectBase<T>, ControlValueAccessor {
 
 	public registerSelectTrigger(input: OreSelectTrigger): void {
 		return this._selectTrigger.set(input);
+	}
+
+	public registerSearchTrigger(input: OreSelectSearchTrigger): void {
+		return this._searchTrigger.set(input);
+	}
+
+	/** Update the search query and open the panel. Filtering of items is left to the developer. */
+	public updateSearch(value: string): void {
+		this.search.set(value);
+		this.open();
 	}
 
 	public updateTriggerWidth(width: number | null): void {

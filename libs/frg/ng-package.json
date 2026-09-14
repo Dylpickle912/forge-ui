@@ -1,6 +1,4 @@
 {
-	"$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
-	"dest": "../../dist/libs/frg",
 	"lib": {
 		"entryFile": "src/index.ts"
 	}

@@ -1,0 +1,19 @@
+@import 'tailwindcss';
+@import '../../../libs/frg-tailwind-preset.css';
+@import '../../../libs/theme.css';
+
+/* Scan the component library source so the utility classes used in frg templates are generated. */
+@source '../../../libs';
+@source './';
+
+html,
+body {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	background-color: var(--background);
+	color: var(--foreground);
+	font-family: var(--font-sans);
+}
