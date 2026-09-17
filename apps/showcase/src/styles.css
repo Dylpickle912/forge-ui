@@ -1,17 +1,19 @@
 @import 'tailwindcss';
+@import '../../forge-ui/src/lib/styles/styles.css';
 
 /* Scan the component library source so the utility classes used in frg templates are generated. */
-@source '../../../libs';
+@source '../../forge-ui/src';
 @source './';
+
+* {
+	box-sizing: border-box;
+}
 
 html,
 body {
-	height: 100%;
-}
-
-body {
-	margin: 0;
-	background-color: var(--background);
-	color: var(--foreground);
-	font-family: var(--font-sans);
+	width: 100vw;
+	height: 100vh;
+	overflow: hidden;
+	color: var(--color-pulsar-text-color-default);
+	background-color: var(--color-pulsar-background-color-default);
 }
