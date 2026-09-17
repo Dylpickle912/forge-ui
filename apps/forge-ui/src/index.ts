@@ -1,1 +1,1 @@
-export * from './lib/forge-ui/forge-ui';
+export * from './lib/services/index';
