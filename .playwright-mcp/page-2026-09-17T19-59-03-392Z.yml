@@ -1,0 +1,7 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]: Forge UI
+    - navigation [ref=e7]: Nav
+  - generic [ref=e8]:
+    - banner [ref=e9]: Header
+    - main [ref=e10]
