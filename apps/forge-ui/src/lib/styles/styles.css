@@ -388,7 +388,7 @@
 	--color-pulsar-color-neutral-1000: var(--pulsar-color-neutral-1000);
 
 	--color-pulsar-core: var(--theme-pulsar-core);
-	--color-pulsar-core-inverse: var(--color-pulsar-core-inverse);
+	--color-pulsar-core-inverse: var(--theme-pulsar-core-inverse);
 
 	--color-pulsar-background-color-default: var(--theme-pulsar-background-color-default);
 	--color-pulsar-background-color-subtle: var(--theme-pulsar-background-color-subtle);
@@ -474,7 +474,19 @@
 	--color-pulsar-info-background-text: var(--theme-pulsar-info-background-text);
 	--color-pulsar-info-text: var(--theme-pulsar-info-text);
 
+	--radius-pulsar-default: var(--theme-pulsar-border-radius-default);
+
 	--color-pulsar-scrollbar-thumb: var(--theme-pulsar-scrollbar-thumb);
 	--color-pulsar-scrollbar-track: var(--theme-pulsar-scrollbar-track);
 	--color-pulsar-scrollbar-thumb-hover: var(--theme-pulsar-scrollbar-thumb-hover);
+
+	--animate-indeterminate: indeterminate 4s ease-in-out infinite;
+	@keyframes indeterminate {
+		0% {
+			transform: translateX(-100%) scaleX(0.5);
+		}
+		100% {
+			transform: translateX(100%) scaleX(0.5);
+		}
+	}
 }

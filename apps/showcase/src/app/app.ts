@@ -1,15 +1,17 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { HlmSidebar, HlmSidebarWrapper } from '@forge-ui';
+import { HlmButton, HlmSidebar, HlmSidebarWrapper } from '@forge-ui';
 
 @Component({
 	selector: 'app-root',
-	imports: [HlmSidebarWrapper, HlmSidebar],
+	imports: [HlmSidebarWrapper, HlmSidebar, HlmButton],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	host: {
 		class: 'flex flex-col w-full h-full',
 	},
 	template: `
-		<button (click)="sidebar.toggle()">Toggle</button>
+		<div class="flex w-full p-2.5">
+			<button hlmButton (click)="sidebar.toggle()">Toggle</button>
+		</div>
 		<div hlmSidebarWrapper>
 			<hlm-sidebar #sidebar>
 				Sidebar
