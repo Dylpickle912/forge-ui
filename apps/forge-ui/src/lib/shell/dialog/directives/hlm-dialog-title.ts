@@ -1,7 +1,7 @@
-import { computed, Directive } from '@angular/core';
+import { computed, Directive, input } from '@angular/core';
 import { CorDialogTitle } from '../../../engine';
 import { ClassValue } from 'clsx';
-import { hlm } from '@forge-ui';
+import { hlm } from '../../../helpers/hlm';
 
 @Directive({
 	selector: '[hlmDialogTitle]',

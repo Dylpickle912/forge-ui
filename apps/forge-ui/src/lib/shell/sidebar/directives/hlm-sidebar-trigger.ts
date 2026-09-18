@@ -4,9 +4,9 @@ import { HlmSidebarAccessorService } from '../services';
 @Directive({
 	selector: 'button[hlmSidebarTrigger]',
 	host: {
-		'[data-slot]': 'sidebar-trigger',
-		'[data-sidebar]': 'trigger',
-		'[data-sidebar-id]': 'targetSidebarId()',
+		'data-slot': 'sidebar-trigger',
+		'data-sidebar': 'trigger',
+		'[attr.data-sidebar-id]': 'targetSidebarId()',
 		'(click)': 'sidebarAccessorService.toggle(this.targetSidebarId())'
 	}
 })

@@ -18,7 +18,7 @@ export class HlmSidebarStorageService {
 			return localStorage.getItem(key);
 		} catch (error) {
 			if (isDevMode()) console.warn(`[Sidebar] Failed to read from localStorage:`, error);
-			return undefined;
+			return null;
 		}
 	}
 

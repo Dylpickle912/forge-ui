@@ -1,7 +1,7 @@
 import { computed, Directive, effect, input, untracked } from '@angular/core';
 import { injectCustomClassSettable } from '../../../helpers/custom-element-class-settable';
 import { ClassValue } from 'clsx';
-import { hlm } from '@forge-ui';
+import { hlm } from '../../../helpers/hlm';
 
 export const hlmDialogOverlayClass = 'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 bg-black/30';
 

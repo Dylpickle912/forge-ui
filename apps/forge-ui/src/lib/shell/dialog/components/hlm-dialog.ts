@@ -1,4 +1,4 @@
-import { Component, forwardRef } from '@angular/core';
+import { Component, forwardRef, ViewEncapsulation } from '@angular/core';
 import { CorDialog, CorDialogOverlay } from '../../../engine';
 import { provideCorDialogDefaultOptions } from '../../../engine/dialog/cor-dialog-token';
 
@@ -9,7 +9,7 @@ import { provideCorDialogDefaultOptions } from '../../../engine/dialog/cor-dialo
 			provide: CorDialog,
 			useExisting: forwardRef(() => HlmDialog),
 		},
-		provideCorDialogDefaultOptions(),
+		provideCorDialogDefaultOptions({}),
 	],
 	imports: [
 		CorDialogOverlay

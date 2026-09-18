@@ -13,7 +13,7 @@ import { provideCorDialogDefaultOptions } from '../../../engine/dialog/cor-dialo
 			provide: CorSheet,
 			useExisting: forwardRef(() => HlmSheet)
 		},
-		provideCorDialogDefaultOptions()
+		provideCorDialogDefaultOptions({})
 	],
 	imports: [
 		CorSheetOverlay

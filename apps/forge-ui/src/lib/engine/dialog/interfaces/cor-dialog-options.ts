@@ -12,6 +12,7 @@ export interface CorDialogOptions {
 	role: 'dialog' | 'alertdialog';
 	hasBackdrop: boolean;
 	panelClass: string | string[];
+	backdropClass: string | string[];
 	positionStrategy: PositionStrategy | null | undefined;
 	scrollStrategy: ScrollStrategy | null | undefined;
 	restoreFocus: boolean | string | ElementRef;

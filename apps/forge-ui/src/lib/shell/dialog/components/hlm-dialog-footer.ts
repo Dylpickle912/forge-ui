@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { CorDialogFooter } from '../../../engine';
 import { ClassValue } from 'clsx';
-import { hlm } from '@forge-ui';
+import { hlm } from '../../../helpers/hlm';
 
 @Component({
 	selector: 'hlm-dialog-footer',

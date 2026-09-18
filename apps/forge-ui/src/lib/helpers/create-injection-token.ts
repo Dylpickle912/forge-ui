@@ -20,9 +20,15 @@ export type CreateInjectionTokenReturn<TTokenValue> = [
 export function createInjectionToken<TTokenValue>(description: string): CreateInjectionTokenReturn<TTokenValue> {
 	const token = new InjectionToken<TTokenValue>(description);
 
-	const provideFn = (value: TTokenValue) => ({ provide: token, useValue: value });
-	const provideExistingFn = (value: () => TTokenValue) => ({ provide: token, useExisting: forwardRef(value) });
-	const injectFn = (options: InjectOptions = {}) => inject(token, options);
+	const provideFn = (value: TTokenValue) => {
+		return { provide: token, useValue: value };
+	}
+	const provideExistingFn = (value: () => TTokenValue) => {
+		return { provide: token, useExisting: forwardRef(value) };
+	}
+	const injectFn = (options: InjectOptions = {}) => {
+		return inject(token, options);
+	}
 
-	return [injectFn, provideFn, provideExistingFn, token];
+	return [injectFn, provideFn, provideExistingFn, token] as CreateInjectionTokenReturn<TTokenValue>;
 }

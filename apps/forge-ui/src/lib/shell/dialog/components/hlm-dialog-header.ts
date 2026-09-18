@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { ClassValue } from 'clsx';
-import { hlm } from '@forge-ui';
+import { hlm } from '../../../helpers/hlm';
 
 @Component({
 	selector: 'hlm-dialog-header',

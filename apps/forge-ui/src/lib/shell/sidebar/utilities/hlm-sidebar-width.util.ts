@@ -1,6 +1,6 @@
 const DEFAULT_ROOT_FONT_SIZE_PX = 16;
 
-export function resolveCssLengthPx(value: string | number | null | undefined, el: HTMLElement | null, view: Window | null): number {
+export function resolveCssLengthPx(value: string | number | null | undefined, el: HTMLElement | null, view: Window | null): number | null {
 	if (typeof value === 'number') return Number.isFinite(value) ? value : null;
 	if (value === null || value === undefined) return null;
 	const raw = value.trim().toLowerCase();

@@ -47,10 +47,10 @@ export class CorDialogService {
 	public open<DialogContext>(content: ComponentType<unknown> | TemplateRef<unknown>, vcr?: ViewContainerRef, context?: DialogContext, options?: Partial<CorDialogOptions>) {
 		if (options?.id && this._cdkDialog.getDialogById(options.id)) throw new Error(`Dialog with ID: ${options.id} already exists`);
 
-		const positionStrategy = options?.positionStrategy ?? (options?.attachTo && options?.attachPositions && option?.attachPositions?.length > 0 ? this._positionBuilder?.flexibleConnectedTo(options.attachTo).withPositions(options.attachPositions ?? []).withViewportMargin(8).withPush(true) : this._positionBuilder.global().centerHorizontally().centerVertically());
+		const positionStrategy = options?.positionStrategy ?? (options?.attachTo && options?.attachPositions && options?.attachPositions?.length > 0 ? this._positionBuilder?.flexibleConnectedTo(options.attachTo).withPositions(options.attachPositions ?? []).withViewportMargin(8).withPush(true) : this._positionBuilder.global().centerHorizontally().centerVertically());
 
-		let corDialogRef: CorDialogRef;
-		let effectRef: EffectRef;
+		let corDialogRef!: CorDialogRef;
+		let effectRef!: EffectRef;
 
 		const contextOrData: CorDialogContext<any> = {
 			...context,
@@ -62,6 +62,8 @@ export class CorDialogService {
 		const state = computed<CorDialogState>(() => (open() ? 'open' : 'closed'));
 		const dialogId = ++dialogSequence;
 
+		// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+		// @ts-ignore
 		const cdkDialogRef = this._cdkDialog.open(content, {
 			id: options?.id ?? `cor-dialog-${dialogId}`,
 			role: options?.role,
@@ -124,7 +126,7 @@ export class CorDialogService {
 
 		if (options?.closeOnBackdropClick) {
 			cdkDialogRef.backdropClick.pipe(takeUntil(destroyed$)).subscribe(() => {
-				engDialogRef.close(undefined, options?.closeDelay);
+				corDialogRef.close(undefined, options?.closeDelay);
 			});
 		}
 
@@ -132,7 +134,7 @@ export class CorDialogService {
 			cdkDialogRef.keydownEvents.pipe(
 				filter(e => e.key === 'Escape'),
 				takeUntil(destroyed$),
-			).subscribe(() => engDialogRef.close(undefined, options?.closeDelay));
+			).subscribe(() => corDialogRef.close(undefined, options?.closeDelay));
 		}
 
 		cdkDialogRef.closed.pipe(takeUntil(destroyed$)).subscribe(() => {

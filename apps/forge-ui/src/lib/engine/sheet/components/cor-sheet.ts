@@ -1,4 +1,4 @@
-import { Component, effect, forwardRef, input, linkedSignal, untracked } from '@angular/core';
+import { Component, effect, forwardRef, input, linkedSignal, untracked, ViewEncapsulation } from '@angular/core';
 import { CorDialog } from '../../dialog/components/cor-dialog';
 
 @Component({

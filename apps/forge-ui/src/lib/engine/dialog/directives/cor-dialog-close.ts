@@ -1,5 +1,6 @@
 import { Directive, inject, input } from '@angular/core';
 import { coerceNumberProperty } from '@angular/cdk/coercion';
+import { CorDialogRef } from '../classes/cor-dialog-ref';
 
 @Directive({
 	selector: 'button[corDialogClose]',
@@ -8,7 +9,7 @@ import { coerceNumberProperty } from '@angular/cdk/coercion';
 	}
 })
 export class CorDialogClose<T = undefined> {
-	private readonly _corDialogRef = inject(CorDialogClose<T>);
+	private readonly _corDialogRef = inject(CorDialogRef<T>);
 
 	public readonly dialogResult = input<T | undefined, T | undefined | ''>(undefined, {
 		alias: 'corDialogClose',

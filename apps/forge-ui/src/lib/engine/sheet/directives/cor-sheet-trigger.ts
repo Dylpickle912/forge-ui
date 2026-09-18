@@ -1,6 +1,6 @@
 import { Directive, inject, input } from '@angular/core';
-import {  } from '../../dialog/directives/'
 import { CorSheet } from '../components/cor-sheet';
+import { CorDialogTrigger } from '../../dialog';
 
 @Directive({
 	selector: 'button[corSheetTrigger]',

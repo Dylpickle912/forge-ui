@@ -3,7 +3,7 @@ import { Component, computed, effect, ElementRef, inject, input, Renderer2, sign
 import { injectExposesStateProvider } from '../../../helpers/exposes-state';
 import { injectExposedSideProvider } from '../../../helpers/exposes-side';
 import { ClassValue } from 'clsx';
-import { hlm } from '@forge-ui';
+import { hlm } from '../../../helpers/hlm';
 
 export const sheetVariants = cva('bg-pulsar-background-color-default fixed z-50 flex flex-col gap-4 shadow-lg', {
 	variants: {

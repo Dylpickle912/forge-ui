@@ -67,10 +67,6 @@ export class HlmSidebarService {
 		return px === null ? this._config.sidebarWidth : `${px}px`;
 	});
 
-	public readonly sidebarWidthIcon = computed(() => {
-		if (this.isMobile())
-	});
-
 	constructor() {
 		afterNextRender(() => {
 			if (!this._window) return;

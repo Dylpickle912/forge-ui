@@ -1,12 +1,14 @@
 import { computed, Directive, ElementRef, inject, input, OnDestroy } from '@angular/core';
 import { HlmSidebarService } from '../services';
 import { HlmSidebarRegistryService } from '../services/hlm-sidebar-registry.service';
-import { hlm, injectHlmSidebarConfig } from '@forge-ui';
+import { hlm } from '../../../helpers/hlm';
+import { injectHlmSidebarConfig } from '../hlm-sidebar.token';
+import { ClassValue } from 'clsx';
 
 @Directive({
 	selector: '[hlmSidebarWrapper],hlm-sidebar-wrapper',
 	host: {
-		'[data-slot]': 'sidebar-wrapper',
+		'data-slot': 'sidebar-wrapper',
 		'[class]': '_computedClass()',
 		'[style.--sidebar-width]': 'sidebarService.sidebarWidth()',
 		'[style.--sidebar-width-icon]': 'sidebarWidthIcon',
@@ -15,7 +17,7 @@ import { hlm, injectHlmSidebarConfig } from '@forge-ui';
 	providers: [HlmSidebarService],
 })
 export class HlmSidebarWrapper implements OnDestroy {
-	private readonly sidebarService = inject(HlmSidebarService);
+	protected readonly sidebarService = inject(HlmSidebarService);
 	private readonly registryService = inject(HlmSidebarRegistryService);
 	private readonly hostEl = inject<ElementRef<HTMLElement>>(ElementRef);
 

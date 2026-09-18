@@ -8,6 +8,7 @@ import {
 	Injector,
 	input,
 	linkedSignal,
+	numberAttribute,
 	output,
 	runInInjectionContext,
 	signal,
@@ -58,8 +59,8 @@ export class CorDialog {
 	public readonly attachPositions = input<CorDialogOptions['attachPositions']>(this._defaultOptions.attachPositions);
 	public readonly mutableAttachPositions = linkedSignal(() => this.attachPositions());
 	public readonly autoFocus = input<CorDialogOptions['autoFocus']>(this._defaultOptions.autoFocus);
-	public readonly closeDelay = input(this._defaultOPtions.closeDelay, {
-		transform: booleanAttribute,
+	public readonly closeDelay = input(this._defaultOptions.closeDelay, {
+		transform: numberAttribute,
 	});
 	public readonly disableClose = input(this._defaultOptions.disableClose, {
 		transform: booleanAttribute,
@@ -89,7 +90,7 @@ export class CorDialog {
 	private readonly _backdropClass = signal<string | null | undefined>(null);
 	private readonly _panelClass = signal<string | null | undefined>(null);
 
-	protected readonly stateComputed = computed(() => this._dialogRef()?.state() ?? 'closed');
+	public readonly stateComputed = computed(() => this._dialogRef()?.state() ?? 'closed');
 
 	protected readonly options = computed<Partial<CorDialogOptions>>(() => {
 		const scrollStrategyInput = this.scrollStrategy();
@@ -158,7 +159,7 @@ export class CorDialog {
 	}
 
 	public setContext(context: unknown): void {
-		this._context = { ...this._context, ...context };
+		this._context = { ...this._context, ...(context as Record<string, unknown>) };
 	}
 
 	public setAriaDescribedBy(ariaDescribedBy: string | null | undefined): void {

@@ -58,7 +58,7 @@ export class HlmDialogService {
 					}
 				}
 			]
-		} as CorDialogOptions;
+		};
 
 		return this._corDialogService.open(
 			options?.noPanelWrapper ? component : HlmDialogPanel,
