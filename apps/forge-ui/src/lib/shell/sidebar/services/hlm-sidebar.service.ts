@@ -124,12 +124,12 @@ export class HlmSidebarService {
 		this._isMobile() ? this.setOpenMobile(open) : this.setOpenDesktop(open);
 	}
 
-	private setOpenDesktop(open: boolean): void {
+	public setOpenDesktop(open: boolean): void {
 		this._open.set(open);
 		this._storageService.set(this._storageKey, open);
 	}
 
-	private setOpenMobile(open: boolean): void {
+	public setOpenMobile(open: boolean): void {
 		if (this._isMobile()) this._openMobile.set(open);
 	}
 
