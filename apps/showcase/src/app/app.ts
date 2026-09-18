@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { HlmButton, HlmIcon, HlmSidebar, HlmSidebarWrapper } from '@forge-ui';
+import { HlmButton, HlmIcon, HlmSidebar, HlmSidebarWrapper, HlmSpinner } from '@forge-ui';
 
 @Component({
 	selector: 'app-root',
-	imports: [HlmSidebarWrapper, HlmSidebar, HlmButton, HlmIcon],
+	imports: [HlmSidebarWrapper, HlmSidebar, HlmButton, HlmIcon, HlmSpinner],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	host: {
 		class: 'flex flex-col w-full h-full',
@@ -18,6 +18,9 @@ import { HlmButton, HlmIcon, HlmSidebar, HlmSidebarWrapper } from '@forge-ui';
 			</hlm-sidebar>
 			<div class="w-full h-full">
 				Content
+				<button hlmButton size="icon">
+					<hlm-spinner />
+				</button>
 				<button hlmButton size="icon">
 					<hlm-icon name="star" />
 				</button>
