@@ -1,10 +1,18 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { HlmButton, HlmIcon, HlmPopoverContent, HlmSidebar, HlmSidebarWrapper, HlmSpinner } from '@forge-ui';
+import {
+	HlmButton,
+	HlmIcon,
+	HlmPopoverContent,
+	HlmSidebar,
+	HlmSidebarWrapper,
+	HlmSpinner,
+	HlmTooltipTrigger
+} from '@forge-ui';
 import { CorPopover, CorPopoverContent, CorPopoverTrigger } from '../../../forge-ui/src/lib/engine';
 
 @Component({
 	selector: 'app-root',
-	imports: [HlmSidebarWrapper, HlmSidebar, HlmButton, HlmIcon, HlmSpinner, CorPopover, CorPopoverTrigger, HlmPopoverContent, CorPopoverContent],
+	imports: [HlmSidebarWrapper, HlmSidebar, HlmButton, HlmIcon, HlmSpinner, CorPopover, CorPopoverTrigger, HlmPopoverContent, CorPopoverContent, HlmTooltipTrigger],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	host: {
 		class: 'flex flex-col w-full h-full',
@@ -23,7 +31,7 @@ import { CorPopover, CorPopoverContent, CorPopoverTrigger } from '../../../forge
 					<hlm-spinner />
 				</button>
 				<cor-popover>
-					<button hlmButton size="icon" corPopoverTrigger>
+					<button hlmButton size="icon" corPopoverTrigger hlmTooltip="Open Popover">
 						<hlm-icon name="star" />
 					</button>
 
