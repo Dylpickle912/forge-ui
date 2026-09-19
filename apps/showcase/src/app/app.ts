@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { HlmButton, HlmIcon, HlmSidebar, HlmSidebarWrapper, HlmSpinner } from '@forge-ui';
+import { HlmButton, HlmIcon, HlmPopoverContent, HlmSidebar, HlmSidebarWrapper, HlmSpinner } from '@forge-ui';
+import { CorPopover, CorPopoverContent, CorPopoverTrigger } from '../../../forge-ui/src/lib/engine';
 
 @Component({
 	selector: 'app-root',
-	imports: [HlmSidebarWrapper, HlmSidebar, HlmButton, HlmIcon, HlmSpinner],
+	imports: [HlmSidebarWrapper, HlmSidebar, HlmButton, HlmIcon, HlmSpinner, CorPopover, CorPopoverTrigger, HlmPopoverContent, CorPopoverContent],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	host: {
 		class: 'flex flex-col w-full h-full',
@@ -21,9 +22,15 @@ import { HlmButton, HlmIcon, HlmSidebar, HlmSidebarWrapper, HlmSpinner } from '@
 				<button hlmButton size="icon">
 					<hlm-spinner />
 				</button>
-				<button hlmButton size="icon">
-					<hlm-icon name="star" />
-				</button>
+				<cor-popover>
+					<button hlmButton size="icon" corPopoverTrigger>
+						<hlm-icon name="star" />
+					</button>
+
+					<div hlmPopoverContent *corPopoverContent="let ctx">
+						Popover Content!
+					</div>
+				</cor-popover>
 			</div>
 		</div>
 	`,

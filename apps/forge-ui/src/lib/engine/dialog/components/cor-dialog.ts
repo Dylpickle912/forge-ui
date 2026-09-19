@@ -110,6 +110,19 @@ export class CorDialog {
 			positionStrategy: this.mutablePositionStrategy(),
 			scrollStrategy,
 			restoreFocus: this.restoreFocus(),
+			attachTo: this.mutableAttachTo(),
+			attachPositions: this.mutableAttachPositions(),
+			autoFocus: this.autoFocus(),
+			closeDelay: this.closeDelay(),
+			closeOnOutsidePointerEvents: this.mutableCloseOnOutsidePointerEvents(),
+			closeOnBackdropClick: this.closeOnBackdropClick(),
+			disableClose: this.disableClose(),
+			panelClass: this._panelClass() ?? '',
+			backdropClass: this._backdropClass() ?? '',
+			ariaDescribedBy: this._mutableAriaDescribedBy(),
+			ariaLabelledBy: this._mutableAriaLabelledBy(),
+			ariaLabel: this._mutableAriaLabel(),
+			ariaModal: this._mutableAriaModal(),
 		}
 	});
 
