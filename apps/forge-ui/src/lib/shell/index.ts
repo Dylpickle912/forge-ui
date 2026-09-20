@@ -32,3 +32,4 @@ export * from './badge/index';
 export * from './separator/index';
 export * from './card/index';
 export * from './alert/index';
+export * from './progress/index';
