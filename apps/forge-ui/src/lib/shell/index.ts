@@ -37,3 +37,4 @@ export * from './kbd/index';
 export * from './aspect-ratio/index';
 export * from './item/index';
 export * from './empty/index';
+export * from './hover-card/index';
