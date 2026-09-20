@@ -21,3 +21,4 @@ export * from './tabs/index';
 export * from './menu/index';
 export * from './select/index';
 export * from './alert-dialog/index';
+export * from './calendar/index';
