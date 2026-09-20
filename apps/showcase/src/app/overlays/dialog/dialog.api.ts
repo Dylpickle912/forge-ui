@@ -48,7 +48,12 @@ export class Demo {
 			def: 'true',
 			desc: 'Set false for forms with unsaved input.',
 		},
-		{ name: 'disableClose', type: 'boolean', def: 'false', desc: 'Blocks Escape and backdrop dismissal entirely.' },
+		{
+			name: 'disableClose',
+			type: 'boolean',
+			def: 'false',
+			desc: 'Blocks Escape dismissal. It does not touch the backdrop — pair it with closeOnBackdropClick: false to remove both ways out. Buttons calling close() keep working either way.',
+		},
 		{
 			name: 'autoFocus',
 			type: 'AutoFocusTarget | string',
@@ -70,7 +75,7 @@ export class Demo {
 	],
 	dos: [
 		'Name the primary action by its verb — Delete, not OK.',
-		'Set disableClose on flows that would lose user input.',
+		'Set disableClose and closeOnBackdropClick: false together on flows that would lose user input.',
 		'Keep a dialog to one decision.',
 	],
 	donts: [

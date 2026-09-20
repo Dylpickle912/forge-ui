@@ -1,18 +1,22 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { DocsPage } from '../../shared/docs';
+import { DocsPage, DocsSection } from '../../shared/docs';
 import { ALERT_DIALOG_DOC } from './alert-dialog.api';
+import { AlertDialogBasicExample } from './alert-dialog-basic.example';
+import { AlertDialogAcknowledgeExample } from './alert-dialog-acknowledge.example';
 
-/**
- * Routed page for Alert Dialog. Nothing is implemented yet, so `<docs-page>` renders its
- * scaffold notice; add `alert-dialog-*.example.ts` files beside this one and project them here
- * as the element comes together.
- */
+/** Routed page for Alert Dialog: the examples here, then everything from `alert-dialog.api.ts`. */
 @Component({
 	selector: 'app-alert-dialog-preview',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [DocsPage],
+	imports: [DocsPage, DocsSection, AlertDialogBasicExample, AlertDialogAcknowledgeExample],
 	template: `
-		<docs-page [doc]="doc" />
+		<docs-page [doc]="doc">
+			<app-alert-dialog-basic-example />
+
+			<docs-section heading="a single acknowledgement">
+				<app-alert-dialog-acknowledge-example />
+			</docs-section>
+		</docs-page>
 	`,
 })
 export class AlertDialogPreview {
