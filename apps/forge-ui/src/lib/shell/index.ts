@@ -12,3 +12,4 @@ export * from './textarea/index';
 export * from './field/index';
 export * from './form-field/index';
 export * from './checkbox/index';
+export * from './radio-group/index';
