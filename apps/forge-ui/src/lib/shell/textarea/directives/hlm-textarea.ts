@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { BooleanInput, NumberInput } from '@angular/cdk/coercion';
 import { type ClassValue } from 'clsx';
+import { COR_FORM_FIELD_STATE } from '../../../core/form-field/cor-form-field-state';
 import { FOCUS_OUTLINE } from '../../../helpers/focus-outline';
 import { hlm } from '../../../helpers/hlm';
 
@@ -61,12 +62,14 @@ export type TextareaVariants = VariantProps<typeof textareaVariants>;
 	exportAs: 'hlmTextarea',
 	host: {
 		'[class]': 'computedClass()',
-		'[attr.aria-invalid]': 'error() || null',
+		'[attr.aria-invalid]': 'invalid() || null',
+		'[attr.aria-describedby]': 'describedBy()',
 		'(input)': 'autoResize() && fit()',
 	},
 })
 export class HlmTextarea {
 	private readonly _el = inject<ElementRef<HTMLTextAreaElement>>(ElementRef);
+	private readonly _field = inject(COR_FORM_FIELD_STATE, { optional: true });
 
 	public readonly size = input<TextareaVariants['size']>('default');
 	public readonly error = input<TextareaVariants['error']>(false);
@@ -77,12 +80,15 @@ export class HlmTextarea {
 	/** Ceiling for autoResize; past it the textarea scrolls again. */
 	public readonly maxRows = input<number, NumberInput>(0, { transform: numberAttribute });
 
+	protected readonly invalid = computed(() => this.error() || (this._field?.invalid() ?? false));
+	protected readonly describedBy = computed(() => this._field?.describedBy() ?? null);
+
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
 		hlm(
 			textareaVariants({
 				size: this.size(),
-				error: this.error(),
+				error: this.invalid(),
 				resize: this.autoResize() ? 'none' : this.resize(),
 			}),
 			this.userClass(),

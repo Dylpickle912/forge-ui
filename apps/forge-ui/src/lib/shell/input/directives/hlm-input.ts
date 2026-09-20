@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { computed, Directive, input } from '@angular/core';
+import { computed, Directive, inject, input } from '@angular/core';
 import { type ClassValue } from 'clsx';
+import { COR_FORM_FIELD_STATE } from '../../../core/form-field/cor-form-field-state';
 import { FOCUS_OUTLINE } from '../../../helpers/focus-outline';
 import { hlm } from '../../../helpers/hlm';
 
@@ -40,23 +41,30 @@ export type InputVariants = VariantProps<typeof inputVariants>;
  * Styled text input. A directive, not a component — apply it to a native `<input>` so forms,
  * validation and the browser's own autofill keep working untouched.
  *
- * `error` is derived from `aria-invalid` when you do not set it explicitly, so a control bound
- * to a failed Angular form picks up the error border on its own.
+ * Inside an `<hlm-form-field>` it picks the failure state and the description id up from the
+ * field, so the field never has to write attributes onto this element. `error` set explicitly
+ * still wins, for the cases where the styling is driven by something other than a form.
  */
 @Directive({
 	selector: 'input[hlmInput]',
 	exportAs: 'hlmInput',
 	host: {
 		'[class]': 'computedClass()',
-		'[attr.aria-invalid]': 'error() || null',
+		'[attr.aria-invalid]': 'invalid() || null',
+		'[attr.aria-describedby]': 'describedBy()',
 	},
 })
 export class HlmInput {
+	private readonly _field = inject(COR_FORM_FIELD_STATE, { optional: true });
+
 	public readonly size = input<InputVariants['size']>('default');
 	public readonly error = input<InputVariants['error']>(false);
 
+	protected readonly invalid = computed(() => this.error() || (this._field?.invalid() ?? false));
+	protected readonly describedBy = computed(() => this._field?.describedBy() ?? null);
+
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
-		hlm(inputVariants({ size: this.size(), error: this.error() }), this.userClass()),
+		hlm(inputVariants({ size: this.size(), error: this.invalid() }), this.userClass()),
 	);
 }
