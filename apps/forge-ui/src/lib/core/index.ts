@@ -6,3 +6,4 @@ export * from './tooltip/index';
 export * from './label/index';
 export * from './form-field/index';
 export * from './checkbox/index';
+export * from './radio-group/index';

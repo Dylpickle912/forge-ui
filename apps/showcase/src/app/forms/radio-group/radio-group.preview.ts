@@ -1,18 +1,22 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { DocsPage } from '../../shared/docs';
+import { DocsPage, DocsSection } from '../../shared/docs';
 import { RADIO_GROUP_DOC } from './radio-group.api';
+import { RadioGroupBasicExample } from './radio-group-basic.example';
+import { RadioGroupOrientationExample } from './radio-group-orientation.example';
 
-/**
- * Routed page for Radio Group. Nothing is implemented yet, so `<docs-page>` renders its
- * scaffold notice; add `radio-group-*.example.ts` files beside this one and project them here
- * as the element comes together.
- */
+/** Routed page for Radio Group: the examples here, then everything from `radio-group.api.ts`. */
 @Component({
 	selector: 'app-radio-group-preview',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [DocsPage],
+	imports: [DocsPage, DocsSection, RadioGroupBasicExample, RadioGroupOrientationExample],
 	template: `
-		<docs-page [doc]="doc" />
+		<docs-page [doc]="doc">
+			<app-radio-group-basic-example />
+
+			<docs-section heading="orientation & sizes">
+				<app-radio-group-orientation-example />
+			</docs-section>
+		</docs-page>
 	`,
 })
 export class RadioGroupPreview {
