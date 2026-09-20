@@ -16,3 +16,4 @@ export * from './select/index';
 export * from './alert-dialog/index';
 export * from './calendar/index';
 export * from './date-picker/index';
+export * from './collapsible/index';
