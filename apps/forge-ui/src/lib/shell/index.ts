@@ -42,3 +42,4 @@ export * from './pagination/index';
 export * from './scroll-area/index';
 export * from './input-otp/index';
 export * from './typography/index';
+export * from './carousel/index';
