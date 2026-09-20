@@ -1,106 +1,270 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { HlmButton } from '@forge-ui';
+import { ComponentDoc, DocProp } from './docs-model';
+import { DOC_ORDER } from './docs-registry';
 
-export interface ApiRow {
-	name: string;
-	type: string;
-	default?: string;
-	description: string;
-}
+/**
+ * Presentational shell for the showcase.
+ *
+ * A component page supplies a {@link ComponentDoc} and projects its live demos; everything
+ * below the demos — Usage, API, Do/Don't, Accessibility and the prev/next pager — is rendered
+ * from the doc object, so pages stay small and every page looks identical.
+ */
 
-/** Page wrapper: title, lead, and a vertical stack of sections. */
-@Component({
-	selector: 'docs-page',
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	template: `
-		<div class="mx-auto max-w-3xl px-6 py-10">
-			<h1 class="text-3xl font-bold tracking-tight">{{ title() }}</h1>
-			@if (lead()) {
-				<p class="mt-2 text-lg text-muted-foreground">{{ lead() }}</p>
-			}
-			<div class="mt-10 flex flex-col gap-12">
-				<ng-content />
-			</div>
-		</div>
-	`,
-})
-export class DocsPage {
-	public readonly title = input('');
-	public readonly lead = input('');
-}
-
-/** A titled section with an optional heading. */
+/** Small uppercase section label used throughout the design. */
 @Component({
 	selector: 'docs-section',
 	changeDetection: ChangeDetectionStrategy.OnPush,
+	host: { class: 'flex flex-col gap-3' },
 	template: `
-		<section class="flex flex-col gap-4">
-			@if (heading()) {
-				<h2 class="text-xl font-semibold tracking-tight">{{ heading() }}</h2>
-			}
-			<ng-content />
-		</section>
+		<div class="flex items-center justify-between gap-3">
+			<h2 class="m-0 text-xs font-medium tracking-[0.1em] uppercase text-pulsar-text-color-subtle">
+				{{ heading() }}
+			</h2>
+			<ng-content select="[docsSectionAction]" />
+		</div>
+		<ng-content />
 	`,
 })
 export class DocsSection {
-	public readonly heading = input('');
+	public readonly heading = input.required<string>();
 }
 
-/** A live example card with an optional caption and a code snippet below the preview. */
+/** Bordered surface that live demos sit on. */
 @Component({
-	selector: 'docs-example',
+	selector: 'docs-preview',
 	changeDetection: ChangeDetectionStrategy.OnPush,
+	host: {
+		class:
+			'block rounded-pulsar-default border border-pulsar-border-color-subtle bg-pulsar-background-color-subtle overflow-hidden',
+	},
 	template: `
-		<div class="overflow-hidden rounded-lg border">
-			@if (caption()) {
-				<div class="border-b px-4 py-2 text-sm text-muted-foreground">{{ caption() }}</div>
-			}
-			<div class="flex flex-wrap items-center gap-3 p-6">
-				<ng-content />
-			</div>
-			@if (code()) {
-				<pre
-					class="overflow-x-auto border-t bg-muted/40 p-4 text-xs leading-relaxed"
-				><code>{{ code() }}</code></pre>
-			}
+		<div [class]="innerClass()">
+			<ng-content />
 		</div>
 	`,
 })
-export class DocsExample {
-	public readonly caption = input('');
-	public readonly code = input('');
+export class DocsPreview {
+	/** `center` is the hero layout; `grid` is the form-style two-column layout. */
+	public readonly layout = input<'center' | 'start' | 'grid'>('center');
+
+	protected readonly innerClass = computed(() => {
+		switch (this.layout()) {
+			case 'grid':
+				return 'grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-5 p-8';
+			case 'start':
+				return 'flex flex-wrap items-center gap-3 p-6';
+			default:
+				return 'flex flex-wrap items-center justify-center gap-3 px-6 py-10';
+		}
+	});
 }
 
-/** An API reference table (inputs / outputs / methods). */
+/** Monospaced code block with an optional copy button. */
+@Component({
+	selector: 'docs-code',
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	imports: [HlmButton],
+	host: { class: 'block' },
+	template: `
+		@if (copyable()) {
+			<div class="mb-3 flex items-center justify-end">
+				<button hlmButton appearance="outline" size="sm" type="button" (click)="copy()">
+					{{ copied() ? 'Copied' : 'Copy' }}
+				</button>
+			</div>
+		}
+		<pre
+			class="m-0 overflow-x-auto rounded-pulsar-default border border-pulsar-border-color-subtle bg-pulsar-background-color-subtle p-4 font-mono text-xs leading-relaxed text-pulsar-text-color-default"
+		><code>{{ code() }}</code></pre>
+	`,
+})
+export class DocsCode {
+	public readonly code = input.required<string>();
+	public readonly copyable = input(false);
+
+	protected readonly copied = signal(false);
+
+	protected copy(): void {
+		void navigator.clipboard?.writeText(this.code()).catch(() => undefined);
+		this.copied.set(true);
+		setTimeout(() => this.copied.set(false), 1400);
+	}
+}
+
+/** Name / type / default / description reference table. */
 @Component({
 	selector: 'docs-api-table',
 	changeDetection: ChangeDetectionStrategy.OnPush,
+	host: {
+		class:
+			'block overflow-x-auto rounded-pulsar-default border border-pulsar-border-color-subtle',
+	},
 	template: `
-		<div class="overflow-x-auto rounded-lg border">
-			<table class="w-full border-collapse text-left text-sm">
-				<thead class="bg-muted/40 text-muted-foreground">
-					<tr>
-						<th class="px-4 py-2 font-medium">Name</th>
-						<th class="px-4 py-2 font-medium">Type</th>
-						<th class="px-4 py-2 font-medium">Default</th>
-						<th class="px-4 py-2 font-medium">Description</th>
-					</tr>
-				</thead>
-				<tbody>
-					@for (row of rows(); track row.name) {
-						<tr class="border-t align-top">
-							<td class="px-4 py-2 font-mono text-xs">{{ row.name }}</td>
-							<td class="px-4 py-2 font-mono text-xs text-muted-foreground">{{ row.type }}</td>
-							<td class="px-4 py-2 font-mono text-xs text-muted-foreground">{{ row.default ?? '—' }}</td>
-							<td class="px-4 py-2">{{ row.description }}</td>
-						</tr>
-					}
-				</tbody>
-			</table>
+		<div class="min-w-[560px]">
+			<div
+				class="grid grid-cols-[1.1fr_1.4fr_0.8fr_2fr] gap-3 border-b border-pulsar-border-color-subtle bg-pulsar-background-color-subtle px-4 py-2.5 text-[11px] tracking-[0.08em] uppercase text-pulsar-text-color-subtle"
+			>
+				<span>Name</span><span>Type</span><span>Default</span><span>Description</span>
+			</div>
+			@for (row of rows(); track row.name) {
+				<div
+					class="grid grid-cols-[1.1fr_1.4fr_0.8fr_2fr] items-start gap-3 border-b border-pulsar-border-color-subtle px-4 py-3 last:border-b-0"
+				>
+					<span class="font-mono text-xs text-pulsar-text-color-strong">{{ row.name }}</span>
+					<span class="font-mono text-xs break-words text-pulsar-primary-text">{{ row.type }}</span>
+					<span class="font-mono text-xs text-pulsar-text-color-subtle">{{ row.def }}</span>
+					<span class="text-[13px] text-pulsar-text-color-default">{{ row.desc }}</span>
+				</div>
+			}
 		</div>
 	`,
 })
 export class DocsApiTable {
-	public readonly rows = input<ApiRow[]>([]);
+	public readonly rows = input.required<DocProp[]>();
 }
 
-export const DOCS_IMPORTS = [DocsPage, DocsSection, DocsExample, DocsApiTable] as const;
+/** Paired Do / Don't guidance cards. */
+@Component({
+	selector: 'docs-guidelines',
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	host: { class: 'grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-4' },
+	template: `
+		<div
+			class="rounded-pulsar-default border border-pulsar-border-color-subtle border-l-2 border-l-pulsar-success-text px-5 py-4"
+		>
+			<h3 class="m-0 mb-2.5 text-[13px] tracking-[0.06em] uppercase text-pulsar-success-text">Do</h3>
+			<div class="flex flex-col gap-2">
+				@for (item of dos(); track item) {
+					<span class="text-[13.5px] text-pulsar-text-color-default">{{ item }}</span>
+				}
+			</div>
+		</div>
+		<div
+			class="rounded-pulsar-default border border-pulsar-border-color-subtle border-l-2 border-l-pulsar-error-text px-5 py-4"
+		>
+			<h3 class="m-0 mb-2.5 text-[13px] tracking-[0.06em] uppercase text-pulsar-error-text">Don't</h3>
+			<div class="flex flex-col gap-2">
+				@for (item of donts(); track item) {
+					<span class="text-[13.5px] text-pulsar-text-color-default">{{ item }}</span>
+				}
+			</div>
+		</div>
+	`,
+})
+export class DocsGuidelines {
+	public readonly dos = input.required<string[]>();
+	public readonly donts = input.required<string[]>();
+}
+
+/** Bulleted accessibility notes. */
+@Component({
+	selector: 'docs-a11y-notes',
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	host: {
+		class:
+			'flex flex-col gap-2.5 rounded-pulsar-default border border-pulsar-border-color-subtle bg-pulsar-background-color-subtle px-5 py-4',
+	},
+	template: `
+		@for (note of notes(); track note) {
+			<div class="flex items-baseline gap-2.5">
+				<span class="size-[5px] shrink-0 rounded-full bg-pulsar-primary"></span>
+				<span class="text-[13.5px] text-pulsar-text-color-default">{{ note }}</span>
+			</div>
+		}
+	`,
+})
+export class DocsA11yNotes {
+	public readonly notes = input.required<string[]>();
+}
+
+/** Full component page: header, projected demos, then everything derived from the doc. */
+@Component({
+	selector: 'docs-page',
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	imports: [RouterLink, DocsSection, DocsCode, DocsApiTable, DocsGuidelines, DocsA11yNotes],
+	host: { class: 'block' },
+	template: `
+		@let d = doc();
+		<div class="mx-auto flex w-full max-w-[940px] flex-col gap-10 px-6 pt-10 pb-20">
+			<header class="flex flex-col gap-2.5">
+				<div class="flex flex-wrap items-center gap-2">
+					<h1 class="m-0 text-3xl font-bold tracking-tight text-pulsar-text-color-heading">{{ d.title }}</h1>
+					<span [class]="statusClass()">{{ d.status }}</span>
+				</div>
+				<p class="m-0 max-w-[62ch] text-base text-pulsar-text-color-subtle">{{ d.lead }}</p>
+				@if (d.importLine) {
+					<div class="mt-1 flex flex-wrap gap-1.5">
+						<code
+							class="rounded-pulsar-default border border-pulsar-border-color-subtle bg-pulsar-background-color-subtle px-2 py-1 font-mono text-xs text-pulsar-text-color-default"
+							>{{ d.importLine }}</code
+						>
+						@if (d.engineLine) {
+							<code
+								class="rounded-pulsar-default border border-pulsar-border-color-subtle bg-pulsar-background-color-subtle px-2 py-1 font-mono text-xs text-pulsar-text-color-subtle"
+								>{{ d.engineLine }}</code
+							>
+						}
+					</div>
+				}
+			</header>
+
+			<!-- Live demos for this component. -->
+			<div class="flex flex-col gap-8">
+				<ng-content />
+			</div>
+
+			<docs-section heading="Usage">
+				<docs-code [code]="d.code" [copyable]="true" />
+			</docs-section>
+
+			<docs-section heading="API">
+				<docs-api-table [rows]="d.props" />
+			</docs-section>
+
+			<docs-guidelines [dos]="d.dos" [donts]="d.donts" />
+
+			<docs-section heading="Accessibility">
+				<docs-a11y-notes [notes]="d.a11y" />
+			</docs-section>
+
+			<nav class="flex justify-between gap-3 border-t border-pulsar-border-color-subtle pt-4 text-sm">
+				<a
+					[routerLink]="'/' + prev().id"
+					class="rounded-pulsar-default border border-pulsar-border-color-subtle px-2.5 py-2 text-pulsar-text-color-subtle no-underline hover:border-pulsar-border-color-strong"
+					>&#8592; {{ prev().title }}</a
+				>
+				<a
+					[routerLink]="'/' + next().id"
+					class="rounded-pulsar-default border border-pulsar-border-color-subtle px-2.5 py-2 text-pulsar-text-color-subtle no-underline hover:border-pulsar-border-color-strong"
+					>{{ next().title }} &#8594;</a
+				>
+			</nav>
+		</div>
+	`,
+})
+export class DocsPage {
+	public readonly doc = input.required<ComponentDoc>();
+
+	protected readonly statusClass = computed(() => {
+		const shipped = this.doc().status === 'shipped';
+		return [
+			'rounded-pulsar-default border px-1.5 py-0.5 text-[11px] tracking-[0.08em] uppercase',
+			shipped
+				? 'border-pulsar-success-text text-pulsar-success-text'
+				: 'border-pulsar-border-color-default text-pulsar-text-color-subtle',
+		].join(' ');
+	});
+
+	private readonly index = computed(() => {
+		const at = DOC_ORDER.findIndex((entry) => entry.id === this.doc().id);
+		return at === -1 ? 0 : at;
+	});
+
+	protected readonly prev = computed(() => DOC_ORDER[(this.index() - 1 + DOC_ORDER.length) % DOC_ORDER.length]);
+	protected readonly next = computed(() => DOC_ORDER[(this.index() + 1) % DOC_ORDER.length]);
+}
+
+/** Convenience barrel for page components. */
+export const DOCS_IMPORTS = [DocsPage, DocsSection, DocsPreview, DocsCode, DocsApiTable] as const;

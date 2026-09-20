@@ -27,10 +27,10 @@ const CLICK_SUPPRESS_MS = 50;
 		'[attr.tabindex]': 'active() ? 0 : -1',
 		'[attr.role]': 'active() ? "separator" : null',
 		'[attr.aria-orientation]': 'active() ? "vertical" : null',
-		'[attr.aria-valuemin]': 'active() ? round(_sidebarService.minWidthPx()) : null',
-		'[attr.aria-valuemax]': 'active() ? round(_sidebarService.maxWidthPx()) : null',
+		'[attr.aria-valuemin]': 'active() ? round(sidebarService.minWidthPx()) : null',
+		'[attr.aria-valuemax]': 'active() ? round(sidebarService.maxWidthPx()) : null',
 		'[attr.aria-valuenow]': 'active() ? valueNow() : null',
-		'[attr.data-resizing]': '_sidebarService.resizing() ? "" : null',
+		'[attr.data-resizing]': 'sidebarService.resizing() ? "" : null',
 		'[class]': 'computedClass()',
 		'(pointerdown)': 'onPointerDown($event)',
 		'(keydown)': 'onKeyDown($event)',
@@ -39,7 +39,7 @@ const CLICK_SUPPRESS_MS = 50;
 	}
 })
 export class HlmSidebarRail implements OnDestroy {
-	private readonly _sidebarService = inject(HlmSidebarService);
+	protected readonly sidebarService = inject(HlmSidebarService);
 	private readonly _el = inject<ElementRef<HTMLElement>>(ElementRef);
 	private readonly _zone = inject(NgZone);
 	private readonly _document = inject(DOCUMENT);
@@ -59,7 +59,7 @@ export class HlmSidebarRail implements OnDestroy {
 		transform: booleanAttribute,
 	});
 
-	protected readonly active = computed(() => this._sidebarService.resizeEnabled());
+	protected readonly active = computed(() => this.sidebarService.resizeEnabled());
 
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() => hlm(
@@ -89,7 +89,7 @@ export class HlmSidebarRail implements OnDestroy {
 	}
 
 	protected valueNow(): number {
-		return Math.round(this._sidebarService.effectiveWidthPx());
+		return Math.round(this.sidebarService.effectiveWidthPx());
 	}
 
 	protected onPointerDown(event: PointerEvent): void {
@@ -98,8 +98,8 @@ export class HlmSidebarRail implements OnDestroy {
 		const host = this._el.nativeElement;
 		const basePx = this.measureWidthPx();
 		const startX = event.clientX;
-		const grow = this._sidebarService.side() === 'left' ? 1 : -1;
-		const canCollapse = this._sidebarService.collapsible() !== 'none';
+		const grow = this.sidebarService.side() === 'left' ? 1 : -1;
+		const canCollapse = this.sidebarService.collapsible() !== 'none';
 		let engaged = false;
 		let collapsed = false;
 		let lastExpandedPx = basePx;
@@ -115,27 +115,27 @@ export class HlmSidebarRail implements OnDestroy {
 					return;
 				}
 				this.setDragChrome(true);
-				this._zone.run(() => this._sidebarService.beginResize(basePx));
+				this._zone.run(() => this.sidebarService.beginResize(basePx));
 			}
 			ev.preventDefault();
 
 			const nextPx = basePx + dx * grow;
-			const collapseBelow = this._sidebarService.minWidthPx() - COLLAPSE_MARGIN_PX;
+			const collapseBelow = this.sidebarService.minWidthPx() - COLLAPSE_MARGIN_PX;
 
 			if (canCollapse && !collapsed && nextPx < collapseBelow) {
 				collapsed = true;
-				this._zone.run(() => this._sidebarService.setOpenDesktop(false));
+				this._zone.run(() => this.sidebarService.setOpenDesktop(false));
 				return;
 			}
 
 			if (collapsed) {
-				if (nextPx <= collapsedBelow) return;
+				if (nextPx <= collapseBelow) return;
 				collapsed = false;
-				this._zone.run(() => this._sidebarService.setOpenDesktop(true));
+				this._zone.run(() => this.sidebarService.setOpenDesktop(true));
 			}
 
 			lastExpandedPx = nextPx;
-			this._sidebarService.previewWidthPx(nextPx);
+			this.sidebarService.previewWidthPx(nextPx);
 		};
 
 		const finish = (commit: boolean): void => {
@@ -145,8 +145,8 @@ export class HlmSidebarRail implements OnDestroy {
 			this.setDragChrome(false);
 			this._suppressClicksUntil = performance.now() + CLICK_SUPPRESS_MS;
 			this._zone.run(() => {
-				if (commit) this._sidebarService.commitResize(lastExpandedPx);
-				else this._sidebarService.cancelResize();
+				if (commit) this.sidebarService.commitResize(lastExpandedPx);
+				else this.sidebarService.cancelResize();
 			});
 		};
 
@@ -155,7 +155,7 @@ export class HlmSidebarRail implements OnDestroy {
 		const key = (ev: KeyboardEvent): void => {
 			if (ev.key !== 'Escape') return;
 			ev.preventDefault();
-			if (collapsed) this._zone.run(() => this._sidebarService.setOpenDesktop(true));
+			if (collapsed) this._zone.run(() => this.sidebarService.setOpenDesktop(true));
 			cancel();
 		};
 
@@ -177,22 +177,22 @@ export class HlmSidebarRail implements OnDestroy {
 	protected onKeyDown(event: KeyboardEvent): void {
 		if (!this.active()) return;
 
-		const grow = this._sidebarService.side() === 'left' ? 1 : -1;
+		const grow = this.sidebarService.side() === 'left' ? 1 : -1;
 		const step = (event.shiftKey ? 4 : 1) * this.keyboardStep();
-		const base = this._sidebarService.effectiveWidthPx();
+		const base = this.sidebarService.effectiveWidthPx();
 
 		switch (event.key) {
 			case 'ArrowLeft':
-				this._sidebarService.setWidthPx(base - step * grow);
+				this.sidebarService.setWidthPx(base - step * grow);
 				break;
 			case 'ArrowRight':
-				this._sidebarService.setWidthPx(base + step * grow);
+				this.sidebarService.setWidthPx(base + step * grow);
 				break;
 			case 'Home':
-				this._sidebarService.setWidthPx(this._sidebarService.minWidthPx());
+				this.sidebarService.setWidthPx(this.sidebarService.minWidthPx());
 				break;
 			case 'End':
-				this._sidebarService.setWidthPx(this._sidebarService.maxWidthPx());
+				this.sidebarService.setWidthPx(this.sidebarService.maxWidthPx());
 				break;
 			default:
 				return;
@@ -203,24 +203,24 @@ export class HlmSidebarRail implements OnDestroy {
 	}
 
 	protected onDoubleClick(event: MouseEvent): void {
-		if (!this._active() || !this.resetOnDoubleClick()) return;
+		if (!this.active() || !this.resetOnDoubleClick()) return;
 		event.preventDefault();
-		this._sidebarService.setOpenDesktop(this._openBeforeClick);
-		this._sidebarService.resetWidth();
+		this.sidebarService.setOpenDesktop(this._openBeforeClick);
+		this.sidebarService.resetWidth();
 	}
 
 	protected onClick(event: MouseEvent): void {
 		if (performance.now() < this._suppressClicksUntil) return;
 		if (this.active() && this.resetOnDoubleClick() && event.detail > 1) return;
-		this._openBeforeClick = this._sidebarService.open();
-		this._sidebarService.toggleSidebar();
+		this._openBeforeClick = this.sidebarService.open();
+		this.sidebarService.toggleSidebar();
 }
 
 	private measureWidthPx(): number {
 		const container = this._el.nativeElement.closest('hlm-sidebar')?.querySelector('[data-slot="sidebar-container"]') as HTMLElement | null;
 		const measured = container?.getBoundingClientRect().width ?? 0;
 		if (measured > 0) return measured;
-		return this._sidebarService.widthPx() ?? this._sidebarService.minWidthPx();
+		return this.sidebarService.widthPx() ?? this.sidebarService.minWidthPx();
 	}
 
 	private setDragChrome(on: boolean): void {

@@ -49,7 +49,7 @@ const COLLAPSE_MARGIN_PX = 48;
 	`
 })
 export class HlmSidebarResizeHandle implements OnDestroy {
-	private readonly sidebarService = inject(HlmSidebarService);
+	protected readonly sidebarService = inject(HlmSidebarService);
 	private readonly _config = injectHlmSidebarConfig();
 	private readonly _el = inject<ElementRef<HTMLElement>>(ElementRef);
 	private readonly _zone = inject(NgZone);
@@ -137,7 +137,7 @@ export class HlmSidebarResizeHandle implements OnDestroy {
 			}
 
 			if (collapsed) {
-				if (nextPx <= collapsedBelow) return;
+				if (nextPx <= collapseBelow) return;
 				collapsed = false;
 				this._zone.run(() => this.sidebarService.setOpenDesktop(true));
 			}
@@ -151,7 +151,6 @@ export class HlmSidebarResizeHandle implements OnDestroy {
 			this._endDrag = null;
 			if (!engaged) return;
 			this.setDragChrome(false);
-			this._suppressClicksUntil = performance.now() + CLICK_SUPPRESS_MS;
 			this._zone.run(() => {
 				if (commit) this.sidebarService.commitResize(lastExpandedPx);
 				else this.sidebarService.cancelResize();
