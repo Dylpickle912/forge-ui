@@ -3,3 +3,4 @@ export * from './sheet/index';
 export * from './button/index';
 export * from './popover/index';
 export * from './tooltip/index';
+export * from './label/index';

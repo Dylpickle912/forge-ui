@@ -3,7 +3,7 @@ import { computed, Directive, input } from '@angular/core';
 import { CorButton } from '../../../core';
 import { injectCorButtonConfig } from '../hlm-button.token';
 import { type ClassValue } from 'clsx';
-import { hlm } from '@forge-ui';
+import { hlm } from '../../../helpers/hlm';
 
 export const buttonVariants = cva(
 	'flex gap-2 rounded-pulsar-default cursor-pointer items-center justify-center whitespace-nowrap text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 aria-invalid:outline-pulsar-error/20 aria-invalid:border aria-invalid:border-pulsar-error shrink-0 data-[disabled]:pointer-events-none disabled:pointer-events-none data-[disabled]:opacity-50 [&_shl-icon]:pointer-events-none [&_shl-icon]:shrink-0 leading-loose!',

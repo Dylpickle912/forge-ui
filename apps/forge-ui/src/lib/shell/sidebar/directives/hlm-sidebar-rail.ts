@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { ClassValue } from 'clsx';
 import { hlm } from '../../../helpers/hlm';
-import { HlmSidebarService } from '@forge-ui';
+import { HlmSidebarService } from '../services/hlm-sidebar.service';
 import { BooleanInput } from '@angular/cdk/coercion';
 
 const DRAG_THRESHOLD_PX = 3;

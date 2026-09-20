@@ -6,3 +6,6 @@ export * from './icons/index';
 export * from './spinner/index';
 export * from './popover/index';
 export * from './tooltip/index';
+export * from './label/index';
+export * from './input/index';
+export * from './textarea/index';
