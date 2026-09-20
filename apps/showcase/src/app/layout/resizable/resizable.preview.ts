@@ -1,18 +1,22 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { DocsPage } from '../../shared/docs';
+import { DocsPage, DocsSection } from '../../shared/docs';
 import { RESIZABLE_DOC } from './resizable.api';
+import { ResizableBasicExample } from './resizable-basic.example';
+import { ResizableVerticalExample } from './resizable-vertical.example';
 
-/**
- * Routed page for Resizable. Nothing is implemented yet, so `<docs-page>` renders its
- * scaffold notice; add `resizable-*.example.ts` files beside this one and project them here
- * as the element comes together.
- */
+/** Routed page for Resizable: the examples here, then everything from `resizable.api.ts`. */
 @Component({
 	selector: 'app-resizable-preview',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [DocsPage],
+	imports: [DocsPage, DocsSection, ResizableBasicExample, ResizableVerticalExample],
 	template: `
-		<docs-page [doc]="doc" />
+		<docs-page [doc]="doc">
+			<app-resizable-basic-example />
+
+			<docs-section heading="vertical">
+				<app-resizable-vertical-example />
+			</docs-section>
+		</docs-page>
 	`,
 })
 export class ResizablePreview {
