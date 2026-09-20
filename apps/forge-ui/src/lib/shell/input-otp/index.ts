@@ -1,10 +1,1 @@
-/**
- * Input OTP — styled `Hlm*` layer. Not implemented yet.
- *
- * Build it here, then export it from `lib/shell/index.ts` so it reaches the public barrel,
- * and fill in the docs page at
- * `apps/showcase/src/app/forms/input-otp/`.
- *
- * Tracked by https://app.clickup.com/t/86bc0kn3g
- */
-export {};
+export * from './components/hlm-input-otp';

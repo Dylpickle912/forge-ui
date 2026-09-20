@@ -23,3 +23,4 @@ export * from './separator/index';
 export * from './progress/index';
 export * from './hover-card/index';
 export * from './pagination/index';
+export * from './input-otp/index';
