@@ -1,18 +1,22 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { DocsPage } from '../../shared/docs';
+import { DocsPage, DocsSection } from '../../shared/docs';
 import { INPUT_GROUP_DOC } from './input-group.api';
+import { InputGroupBasicExample } from './input-group-basic.example';
+import { InputGroupStatesExample } from './input-group-states.example';
 
-/**
- * Routed page for Input Group. Nothing is implemented yet, so `<docs-page>` renders its
- * scaffold notice; add `input-group-*.example.ts` files beside this one and project them here
- * as the element comes together.
- */
+/** Routed page for Input Group: the examples here, then everything from `input-group.api.ts`. */
 @Component({
 	selector: 'app-input-group-preview',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [DocsPage],
+	imports: [DocsPage, DocsSection, InputGroupBasicExample, InputGroupStatesExample],
 	template: `
-		<docs-page [doc]="doc" />
+		<docs-page [doc]="doc">
+			<app-input-group-basic-example />
+
+			<docs-section heading="sizes & states">
+				<app-input-group-states-example />
+			</docs-section>
+		</docs-page>
 	`,
 })
 export class InputGroupPreview {
