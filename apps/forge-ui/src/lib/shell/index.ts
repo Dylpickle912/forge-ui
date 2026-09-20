@@ -39,3 +39,4 @@ export * from './item/index';
 export * from './empty/index';
 export * from './hover-card/index';
 export * from './pagination/index';
+export * from './scroll-area/index';
