@@ -1,18 +1,27 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { DocsPage } from '../../shared/docs';
+import { DocsPage, DocsSection } from '../../shared/docs';
 import { INPUT_DOC } from './input.api';
+import { InputBasicExample } from './input-basic.example';
+import { InputSizesExample } from './input-sizes.example';
+import { InputStatesExample } from './input-states.example';
 
-/**
- * Routed page for Input. Nothing is implemented yet, so `<docs-page>` renders its
- * scaffold notice; add `input-*.example.ts` files beside this one and project them here
- * as the element comes together.
- */
+/** Routed page for Input: the examples in this directory, then everything from `input.api.ts`. */
 @Component({
 	selector: 'app-input-preview',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [DocsPage],
+	imports: [DocsPage, DocsSection, InputBasicExample, InputSizesExample, InputStatesExample],
 	template: `
-		<docs-page [doc]="doc" />
+		<docs-page [doc]="doc">
+			<app-input-basic-example />
+
+			<docs-section heading="sizes">
+				<app-input-sizes-example />
+			</docs-section>
+
+			<docs-section heading="states">
+				<app-input-states-example />
+			</docs-section>
+		</docs-page>
 	`,
 })
 export class InputPreview {
