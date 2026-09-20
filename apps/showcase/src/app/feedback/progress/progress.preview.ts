@@ -1,18 +1,22 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { DocsPage } from '../../shared/docs';
+import { DocsPage, DocsSection } from '../../shared/docs';
 import { PROGRESS_DOC } from './progress.api';
+import { ProgressBasicExample } from './progress-basic.example';
+import { ProgressVariantsExample } from './progress-variants.example';
 
-/**
- * Routed page for Progress. Nothing is implemented yet, so `<docs-page>` renders its
- * scaffold notice; add `progress-*.example.ts` files beside this one and project them here
- * as the element comes together.
- */
+/** Routed page for Progress: the examples here, then everything from `progress.api.ts`. */
 @Component({
 	selector: 'app-progress-preview',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [DocsPage],
+	imports: [DocsPage, DocsSection, ProgressBasicExample, ProgressVariantsExample],
 	template: `
-		<docs-page [doc]="doc" />
+		<docs-page [doc]="doc">
+			<app-progress-basic-example />
+
+			<docs-section heading="sizes, colours & other ranges">
+				<app-progress-variants-example />
+			</docs-section>
+		</docs-page>
 	`,
 })
 export class ProgressPreview {
