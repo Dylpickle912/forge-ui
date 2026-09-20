@@ -35,3 +35,4 @@ export * from './alert/index';
 export * from './progress/index';
 export * from './kbd/index';
 export * from './aspect-ratio/index';
+export * from './item/index';
