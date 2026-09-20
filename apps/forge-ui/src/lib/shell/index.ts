@@ -40,3 +40,4 @@ export * from './empty/index';
 export * from './hover-card/index';
 export * from './pagination/index';
 export * from './scroll-area/index';
+export * from './input-otp/index';
