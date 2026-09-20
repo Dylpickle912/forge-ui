@@ -1,6 +1,6 @@
 import { Directive, inject, input, Input } from '@angular/core';
-import { provideCorTooltipDefaultOptions } from '../../../engine/tooltip/cor-tooltip.token';
-import { CorTooltipTrigger } from '../../../engine';
+import { provideCorTooltipDefaultOptions } from '../../../core/tooltip/cor-tooltip.token';
+import { CorTooltipTrigger } from '../../../core';
 
 export const DEFAULT_TOOLTIP_CONTENT_CLASSES =
 	'bg-pulsar-tooltip-background-color text-pulsar-tooltip-foreground-color z-50 w-fit rounded-pulsar-default px-3 py-1.5 text-xs text-balance';

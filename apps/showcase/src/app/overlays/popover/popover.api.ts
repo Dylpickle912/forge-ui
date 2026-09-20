@@ -8,10 +8,13 @@ import { ComponentDoc } from '../../shared/docs-model';
 export const POPOVER_DOC: ComponentDoc = {
 	id: 'popover',
 	title: 'Popover',
-	status: 'shipped',
+	status: 'stable',
+	category: 'Overlays',
+	ticket: '86bc0kn9u',
+	layers: { shell: true, core: true },
 	lead: 'A non-modal overlay anchored to its trigger. CorPopover extends the dialog primitive with side / align positioning and no backdrop, so the page stays interactive.',
 	importLine: "import { HlmPopoverContent } from '@forge-ui';",
-	engineLine: "import { CorPopover, CorPopoverTrigger } from '@forge-ui';",
+	coreLine: "import { CorPopover, CorPopoverTrigger } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';
 import { HlmButton, HlmPopoverContent } from '@forge-ui';
 import { CorPopover, CorPopoverContent, CorPopoverTrigger } from '@forge-ui';

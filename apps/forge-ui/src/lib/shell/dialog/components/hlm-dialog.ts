@@ -1,6 +1,6 @@
 import { Component, forwardRef, ViewEncapsulation } from '@angular/core';
-import { CorDialog, CorDialogOverlay } from '../../../engine';
-import { provideCorDialogDefaultOptions } from '../../../engine/dialog/cor-dialog-token';
+import { CorDialog, CorDialogOverlay } from '../../../core';
+import { provideCorDialogDefaultOptions } from '../../../core/dialog/cor-dialog-token';
 
 @Component({
 	selector: 'hlm-dialog',

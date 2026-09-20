@@ -13,9 +13,7 @@ import { DemoDialog, DemoDialogData } from './demo-dialog';
 			<button hlmButton appearance="outline" (click)="open({ closeOnBackdropClick: false })">
 				Backdrop click disabled
 			</button>
-			<button hlmButton appearance="outline" (click)="open({ disableClose: true })">
-				Escape & backdrop disabled
-			</button>
+			<button hlmButton appearance="outline" (click)="open({ disableClose: true })">Escape & backdrop disabled</button>
 		</docs-preview>
 	`,
 })

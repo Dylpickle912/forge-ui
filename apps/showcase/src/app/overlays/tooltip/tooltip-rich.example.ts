@@ -13,7 +13,7 @@ import { DocsPreview } from '../../shared/docs';
 			<hlm-tooltip>
 				<ng-template corTooltipContent>
 					<span class="font-medium">Deploy to production</span>
-					<span class="opacity-70"> · ⌘↵</span>
+					<span class="opacity-70">· ⌘↵</span>
 				</ng-template>
 				<button hlmButton color="primary" hlmTooltipTrigger position="below">Deploy</button>
 			</hlm-tooltip>

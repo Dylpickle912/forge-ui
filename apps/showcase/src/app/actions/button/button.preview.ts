@@ -10,14 +10,7 @@ import { ButtonStatesExample } from './button-states.example';
 @Component({
 	selector: 'app-button-preview',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [
-		DocsPage,
-		DocsSection,
-		ButtonBasicExample,
-		ButtonMatrixExample,
-		ButtonSizesExample,
-		ButtonStatesExample,
-	],
+	imports: [DocsPage, DocsSection, ButtonBasicExample, ButtonMatrixExample, ButtonSizesExample, ButtonStatesExample],
 	template: `
 		<docs-page [doc]="doc">
 			<app-button-basic-example />

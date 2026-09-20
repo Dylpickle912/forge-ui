@@ -8,10 +8,13 @@ import { ComponentDoc } from '../../shared/docs-model';
 export const BUTTON_DOC: ComponentDoc = {
 	id: 'button',
 	title: 'Button',
-	status: 'shipped',
+	status: 'stable',
+	category: 'Actions',
+	ticket: '86bc0kmkx',
+	layers: { shell: true, core: true },
 	lead: 'A directive, not a component — apply hlmButton to any <button> or <a> and pick appearance, color and size. Behaviour (disabled semantics, click suppression) comes from CorButton.',
 	importLine: "import { HlmButton } from '@forge-ui';",
-	engineLine: "import { CorButton } from '@forge-ui';",
+	coreLine: "import { CorButton } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';
 import { HlmButton } from '@forge-ui';
 

@@ -5,7 +5,7 @@ import {
 	CorPopoverSide,
 	CorPopoverTrigger,
 	HlmButton,
-	HlmPopoverContent
+	HlmPopoverContent,
 } from '@forge-ui';
 import { DocsPreview } from '../../shared/docs';
 

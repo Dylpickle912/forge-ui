@@ -10,7 +10,7 @@ import {
 	ViewContainerRef
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { CorDialogRef } from '../../../engine';
+import { CorDialogRef } from '../../../core';
 import { HLM_DIALOG_CONTEXT } from '../services/hlm-dialog.service';
 import { ClassValue } from 'clsx';
 import { hlm } from '../../../helpers/hlm';
@@ -62,6 +62,9 @@ export class HlmDialogPanel implements AfterViewInit {
 		if (!vcr || !this.component || this.isTemplate) return;
 		const ref = vcr.createComponent(this.component as Type<unknown>);
 		const el = ref.location.nativeElement as HTMLElement;
-		el.classList.add(hlm('contents', this._dynamicComponentClass ?? ''));
+		// classList.add takes one token per argument — hlm() returns a whole class string,
+		// and passing that straight in throws InvalidCharacterError on the first space.
+		const classes = hlm('contents', this._dynamicComponentClass ?? '').split(/\s+/).filter(Boolean);
+		if (classes.length) el.classList.add(...classes);
 	}
 }

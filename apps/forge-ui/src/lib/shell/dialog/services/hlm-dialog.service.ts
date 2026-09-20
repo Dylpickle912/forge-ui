@@ -4,7 +4,7 @@ import {
 	CorDialogService,
 	cssClassesToArray,
 	DEFAULT_COR_DIALOG_OPTIONS
-} from '../../../engine';
+} from '../../../core';
 import { inject, Injectable, InjectionToken, TemplateRef } from '@angular/core';
 import { ComponentType } from '@angular/cdk/overlay';
 import { hlmDialogOverlayClass } from '../directives/hlm-dialog-overlay';

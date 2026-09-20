@@ -7,7 +7,7 @@ import { injectHlmSidebarConfig } from '../hlm-sidebar.token'
 import { ClassValue } from 'clsx';
 import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
 import { resolveCssLengthPx } from '../utilities/hlm-sidebar-width.util';
-import { CorSheetContent } from '../../../engine';
+import { CorSheetContent } from '../../../core';
 import { NgTemplateOutlet } from '@angular/common';
 
 @Component({

@@ -8,10 +8,13 @@ import { ComponentDoc } from '../../shared/docs-model';
 export const TOOLTIP_DOC: ComponentDoc = {
 	id: 'tooltip',
 	title: 'Tooltip',
-	status: 'shipped',
-	lead: 'A short, hover- and focus-triggered label. The shell layer supplies delays and the tooltip surface tokens; the engine owns positioning, touch gestures and the describedby wiring.',
+	status: 'stable',
+	category: 'Overlays',
+	ticket: '86bc0kpdg',
+	layers: { shell: true, core: true },
+	lead: 'A short, hover- and focus-triggered label. The shell layer supplies delays and the tooltip surface tokens; the core layer owns positioning, touch gestures and the describedby wiring.',
 	importLine: "import { HlmTooltip, HlmTooltipTrigger } from '@forge-ui';",
-	engineLine: "import { CorTooltipTrigger } from '@forge-ui';",
+	coreLine: "import { CorTooltipTrigger } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';
 import { HlmButton, HlmTooltip, HlmTooltipTrigger } from '@forge-ui';
 import { CorTooltipDirective } from '@forge-ui';

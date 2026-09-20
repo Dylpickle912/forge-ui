@@ -11,9 +11,7 @@ import { DemoDialog, DemoDialogData } from './demo-dialog';
 	template: `
 		<docs-preview>
 			<button hlmButton color="primary" (click)="openStandard()">Open dialog</button>
-			<button hlmButton appearance="outline" color="error" (click)="openAlert()">
-				Destructive (alertdialog)
-			</button>
+			<button hlmButton appearance="outline" color="error" (click)="openAlert()">Destructive (alertdialog)</button>
 		</docs-preview>
 	`,
 })

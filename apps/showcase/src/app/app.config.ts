@@ -21,6 +21,6 @@ export const appConfig: ApplicationConfig = {
 			});
 
 			iconRegistryService.setDefaultIconSet('lucide');
-		})
+		}),
 	],
 };
