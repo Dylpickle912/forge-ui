@@ -25,3 +25,4 @@ export * from './hover-card/index';
 export * from './pagination/index';
 export * from './input-otp/index';
 export * from './carousel/index';
+export * from './resizable/index';
