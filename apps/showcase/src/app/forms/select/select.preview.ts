@@ -1,18 +1,22 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { DocsPage } from '../../shared/docs';
+import { DocsPage, DocsSection } from '../../shared/docs';
 import { SELECT_DOC } from './select.api';
+import { SelectBasicExample } from './select-basic.example';
+import { SelectStatesExample } from './select-states.example';
 
-/**
- * Routed page for Select. Nothing is implemented yet, so `<docs-page>` renders its
- * scaffold notice; add `select-*.example.ts` files beside this one and project them here
- * as the element comes together.
- */
+/** Routed page for Select: the examples here, then everything from `select.api.ts`. */
 @Component({
 	selector: 'app-select-preview',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [DocsPage],
+	imports: [DocsPage, DocsSection, SelectBasicExample, SelectStatesExample],
 	template: `
-		<docs-page [doc]="doc" />
+		<docs-page [doc]="doc">
+			<app-select-basic-example />
+
+			<docs-section heading="sizes & states">
+				<app-select-states-example />
+			</docs-section>
+		</docs-page>
 	`,
 })
 export class SelectPreview {
