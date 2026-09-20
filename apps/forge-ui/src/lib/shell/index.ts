@@ -28,3 +28,4 @@ export * from './accordion/index';
 export * from './avatar/index';
 export * from './breadcrumb/index';
 export * from './input-group/index';
+export * from './badge/index';

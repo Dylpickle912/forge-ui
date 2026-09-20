@@ -1,18 +1,22 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { DocsPage } from '../../shared/docs';
+import { DocsPage, DocsSection } from '../../shared/docs';
 import { BADGE_DOC } from './badge.api';
+import { BadgeBasicExample } from './badge-basic.example';
+import { BadgeVariantsExample } from './badge-variants.example';
 
-/**
- * Routed page for Badge. Nothing is implemented yet, so `<docs-page>` renders its
- * scaffold notice; add `badge-*.example.ts` files beside this one and project them here
- * as the element comes together.
- */
+/** Routed page for Badge: the examples here, then everything from `badge.api.ts`. */
 @Component({
 	selector: 'app-badge-preview',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [DocsPage],
+	imports: [DocsPage, DocsSection, BadgeBasicExample, BadgeVariantsExample],
 	template: `
-		<docs-page [doc]="doc" />
+		<docs-page [doc]="doc">
+			<app-badge-basic-example />
+
+			<docs-section heading="appearance × color">
+				<app-badge-variants-example />
+			</docs-section>
+		</docs-page>
 	`,
 })
 export class BadgePreview {
