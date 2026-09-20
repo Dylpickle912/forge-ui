@@ -30,3 +30,4 @@ export * from './breadcrumb/index';
 export * from './input-group/index';
 export * from './badge/index';
 export * from './separator/index';
+export * from './card/index';
