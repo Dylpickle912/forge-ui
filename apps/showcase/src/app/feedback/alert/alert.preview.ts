@@ -1,18 +1,22 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { DocsPage } from '../../shared/docs';
+import { DocsPage, DocsSection } from '../../shared/docs';
 import { ALERT_DOC } from './alert.api';
+import { AlertBasicExample } from './alert-basic.example';
+import { AlertLiveExample } from './alert-live.example';
 
-/**
- * Routed page for Alert. Nothing is implemented yet, so `<docs-page>` renders its
- * scaffold notice; add `alert-*.example.ts` files beside this one and project them here
- * as the element comes together.
- */
+/** Routed page for Alert: the examples here, then everything from `alert.api.ts`. */
 @Component({
 	selector: 'app-alert-preview',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [DocsPage],
+	imports: [DocsPage, DocsSection, AlertBasicExample, AlertLiveExample],
 	template: `
-		<docs-page [doc]="doc" />
+		<docs-page [doc]="doc">
+			<app-alert-basic-example />
+
+			<docs-section heading="when it appears, it gets a role">
+				<app-alert-live-example />
+			</docs-section>
+		</docs-page>
 	`,
 })
 export class AlertPreview {
