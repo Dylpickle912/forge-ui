@@ -14,3 +14,4 @@ export * from './form-field/index';
 export * from './checkbox/index';
 export * from './radio-group/index';
 export * from './toggle/index';
+export * from './toggle-group/index';
