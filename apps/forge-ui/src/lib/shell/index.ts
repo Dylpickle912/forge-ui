@@ -17,3 +17,4 @@ export * from './button-group/index';
 export * from './switch/index';
 export * from './toggle/index';
 export * from './toggle-group/index';
+export * from './tabs/index';
