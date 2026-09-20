@@ -1,18 +1,22 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { DocsPage } from '../../shared/docs';
+import { DocsPage, DocsSection } from '../../shared/docs';
 import { BUTTON_GROUP_DOC } from './button-group.api';
+import { ButtonGroupBasicExample } from './button-group-basic.example';
+import { ButtonGroupVariantsExample } from './button-group-variants.example';
 
-/**
- * Routed page for Button Group. Nothing is implemented yet, so `<docs-page>` renders its
- * scaffold notice; add `button-group-*.example.ts` files beside this one and project them here
- * as the element comes together.
- */
+/** Routed page for Button Group: the examples here, then everything from `button-group.api.ts`. */
 @Component({
 	selector: 'app-button-group-preview',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [DocsPage],
+	imports: [DocsPage, DocsSection, ButtonGroupBasicExample, ButtonGroupVariantsExample],
 	template: `
-		<docs-page [doc]="doc" />
+		<docs-page [doc]="doc">
+			<app-button-group-basic-example />
+
+			<docs-section heading="appearance, orientation & size">
+				<app-button-group-variants-example />
+			</docs-section>
+		</docs-page>
 	`,
 })
 export class ButtonGroupPreview {
