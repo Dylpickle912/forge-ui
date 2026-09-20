@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { HlmButton } from '@forge-ui';
-import { ComponentDoc, DocProp } from './docs-model';
+import { ComponentDoc, DOC_STATUS_META, DocProp } from './docs-model';
 import { DOC_ORDER } from './docs-registry';
 
 /**
@@ -98,15 +98,17 @@ export class DocsCode {
 	selector: 'docs-api-table',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	host: {
-		class:
-			'block overflow-x-auto rounded-pulsar-default border border-pulsar-border-color-subtle',
+		class: 'block overflow-x-auto rounded-pulsar-default border border-pulsar-border-color-subtle',
 	},
 	template: `
 		<div class="min-w-[560px]">
 			<div
 				class="grid grid-cols-[1.1fr_1.4fr_0.8fr_2fr] gap-3 border-b border-pulsar-border-color-subtle bg-pulsar-background-color-subtle px-4 py-2.5 text-[11px] tracking-[0.08em] uppercase text-pulsar-text-color-subtle"
 			>
-				<span>Name</span><span>Type</span><span>Default</span><span>Description</span>
+				<span>Name</span>
+				<span>Type</span>
+				<span>Default</span>
+				<span>Description</span>
 			</div>
 			@for (row of rows(); track row.name) {
 				<div
@@ -179,11 +181,97 @@ export class DocsA11yNotes {
 	public readonly notes = input.required<string[]>();
 }
 
+/**
+ * Stands in for the body of a page that has not been written yet: what the element is for,
+ * which layers it is planned to have, where its code will live and what to build next.
+ */
+@Component({
+	selector: 'docs-stub',
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	host: { class: 'block' },
+	template: `
+		@let d = doc();
+		<div
+			class="flex flex-col gap-4 rounded-pulsar-default border border-dashed border-pulsar-border-color-strong bg-pulsar-background-color-subtle px-6 py-7"
+		>
+			<div class="flex flex-col gap-1.5">
+				<h2 class="m-0 text-[15px] font-medium text-pulsar-text-color-strong">{{ headline() }}</h2>
+				<p class="m-0 max-w-[62ch] text-[13.5px] text-pulsar-text-color-subtle">{{ blurb() }}</p>
+			</div>
+
+			<div class="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-2">
+				@for (path of paths(); track path.dir) {
+					<div
+						class="rounded-pulsar-default border border-pulsar-border-color-subtle bg-pulsar-background-color-default px-3 py-2.5"
+					>
+						<div class="mb-1 text-[11px] tracking-[0.08em] uppercase text-pulsar-text-color-subtle">
+							{{ path.layer }}
+						</div>
+						<code class="font-mono text-xs break-all text-pulsar-text-color-default">{{ path.dir }}</code>
+					</div>
+				}
+			</div>
+
+			@if (d.ticket) {
+				<a
+					[href]="'https://app.clickup.com/t/' + d.ticket"
+					target="_blank"
+					rel="noreferrer"
+					class="self-start font-mono text-xs text-pulsar-primary-text no-underline hover:underline"
+				>
+					Track this element in ClickUp &#8599;
+				</a>
+			}
+		</div>
+	`,
+})
+export class DocsStub {
+	public readonly doc = input.required<ComponentDoc>();
+
+	protected readonly headline = computed(() =>
+		this.doc().status === 'undocumented' ? 'Shipped, but not documented yet' : 'Not implemented yet',
+	);
+
+	protected readonly blurb = computed(() =>
+		this.doc().status === 'undocumented'
+			? 'The code is in the library and usable today — this page still needs its examples, API table and guidance.'
+			: 'The directories below are scaffolded and empty. Implement the layers, then fill this page in with examples, an API table and guidance.',
+	);
+
+	/** The directories this element's code belongs in, derived from its layers and id. */
+	protected readonly paths = computed(() => {
+		const d = this.doc();
+		const layers = d.layers ?? { shell: true, core: false };
+		const rows: { layer: string; dir: string }[] = [];
+
+		if (layers.core) {
+			rows.push({ layer: 'Core — headless (Cor*)', dir: `apps/forge-ui/src/lib/core/${d.id}/` });
+		}
+		if (layers.shell) {
+			rows.push({ layer: 'Shell — styled (Hlm*)', dir: `apps/forge-ui/src/lib/shell/${d.id}/` });
+		}
+		if (d.category) {
+			rows.push({ layer: 'Docs', dir: `apps/showcase/src/app/${categoryDir(d.category)}/${d.id}/` });
+		}
+		return rows;
+	});
+}
+
+/** Sidebar group label to the directory it maps to on disk — `Date & time` → `date-time`. */
+export function categoryDir(label: string): string {
+	return label
+		.toLowerCase()
+		.replace(/&/g, '')
+		.trim()
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-|-$/g, '');
+}
+
 /** Full component page: header, projected demos, then everything derived from the doc. */
 @Component({
 	selector: 'docs-page',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [RouterLink, DocsSection, DocsCode, DocsApiTable, DocsGuidelines, DocsA11yNotes],
+	imports: [RouterLink, DocsSection, DocsCode, DocsApiTable, DocsGuidelines, DocsA11yNotes, DocsStub],
 	host: { class: 'block' },
 	template: `
 		@let d = doc();
@@ -191,55 +279,74 @@ export class DocsA11yNotes {
 			<header class="flex flex-col gap-2.5">
 				<div class="flex flex-wrap items-center gap-2">
 					<h1 class="m-0 text-3xl font-bold tracking-tight text-pulsar-text-color-heading">{{ d.title }}</h1>
-					<span [class]="statusClass()">{{ d.status }}</span>
+					<span [class]="statusClass()">{{ statusLabel() }}</span>
+					@if (d.category) {
+						<span class="font-mono text-xs text-pulsar-text-color-subtle">{{ d.category }}</span>
+					}
 				</div>
 				<p class="m-0 max-w-[62ch] text-base text-pulsar-text-color-subtle">{{ d.lead }}</p>
 				@if (d.importLine) {
 					<div class="mt-1 flex flex-wrap gap-1.5">
 						<code
 							class="rounded-pulsar-default border border-pulsar-border-color-subtle bg-pulsar-background-color-subtle px-2 py-1 font-mono text-xs text-pulsar-text-color-default"
-							>{{ d.importLine }}</code
 						>
-						@if (d.engineLine) {
+							{{ d.importLine }}
+						</code>
+						@if (d.coreLine) {
 							<code
 								class="rounded-pulsar-default border border-pulsar-border-color-subtle bg-pulsar-background-color-subtle px-2 py-1 font-mono text-xs text-pulsar-text-color-subtle"
-								>{{ d.engineLine }}</code
 							>
+								{{ d.coreLine }}
+							</code>
 						}
 					</div>
 				}
 			</header>
 
-			<!-- Live demos for this component. -->
+			<!-- Live examples for this element. -->
 			<div class="flex flex-col gap-8">
 				<ng-content />
 			</div>
 
-			<docs-section heading="Usage">
-				<docs-code [code]="d.code" [copyable]="true" />
-			</docs-section>
+			@if (isStub()) {
+				<docs-stub [doc]="d" />
+			}
 
-			<docs-section heading="API">
-				<docs-api-table [rows]="d.props" />
-			</docs-section>
+			@if (d.code) {
+				<docs-section heading="Usage">
+					<docs-code [code]="d.code" [copyable]="true" />
+				</docs-section>
+			}
 
-			<docs-guidelines [dos]="d.dos" [donts]="d.donts" />
+			@if (d.props?.length) {
+				<docs-section heading="API">
+					<docs-api-table [rows]="d.props ?? []" />
+				</docs-section>
+			}
 
-			<docs-section heading="Accessibility">
-				<docs-a11y-notes [notes]="d.a11y" />
-			</docs-section>
+			@if (d.dos?.length || d.donts?.length) {
+				<docs-guidelines [dos]="d.dos ?? []" [donts]="d.donts ?? []" />
+			}
+
+			@if (d.a11y?.length) {
+				<docs-section heading="Accessibility">
+					<docs-a11y-notes [notes]="d.a11y ?? []" />
+				</docs-section>
+			}
 
 			<nav class="flex justify-between gap-3 border-t border-pulsar-border-color-subtle pt-4 text-sm">
 				<a
 					[routerLink]="'/' + prev().id"
 					class="rounded-pulsar-default border border-pulsar-border-color-subtle px-2.5 py-2 text-pulsar-text-color-subtle no-underline hover:border-pulsar-border-color-strong"
-					>&#8592; {{ prev().title }}</a
 				>
+					&#8592; {{ prev().title }}
+				</a>
 				<a
 					[routerLink]="'/' + next().id"
 					class="rounded-pulsar-default border border-pulsar-border-color-subtle px-2.5 py-2 text-pulsar-text-color-subtle no-underline hover:border-pulsar-border-color-strong"
-					>{{ next().title }} &#8594;</a
 				>
+					{{ next().title }} &#8594;
+				</a>
 			</nav>
 		</div>
 	`,
@@ -247,14 +354,19 @@ export class DocsA11yNotes {
 export class DocsPage {
 	public readonly doc = input.required<ComponentDoc>();
 
-	protected readonly statusClass = computed(() => {
-		const shipped = this.doc().status === 'shipped';
-		return [
+	protected readonly statusLabel = computed(() => DOC_STATUS_META[this.doc().status].label);
+
+	protected readonly statusClass = computed(() =>
+		[
 			'rounded-pulsar-default border px-1.5 py-0.5 text-[11px] tracking-[0.08em] uppercase',
-			shipped
-				? 'border-pulsar-success-text text-pulsar-success-text'
-				: 'border-pulsar-border-color-default text-pulsar-text-color-subtle',
-		].join(' ');
+			DOC_STATUS_META[this.doc().status].pill,
+		].join(' '),
+	);
+
+	/** A page with no usage snippet and no API rows is a scaffold waiting to be filled in. */
+	protected readonly isStub = computed(() => {
+		const d = this.doc();
+		return !d.code && !d.props?.length;
 	});
 
 	private readonly index = computed(() => {

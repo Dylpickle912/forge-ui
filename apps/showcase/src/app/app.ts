@@ -16,6 +16,7 @@ import {
 	HlmButton,
 	provideShlSidebarConfig,
 } from '@forge-ui';
+import { DOC_STATUS_META, DOC_STATUSES, DocStatus } from './shared/docs-model';
 import { DOC_GROUPS } from './shared/docs-registry';
 import { ACCENTS, ShowcasePreferences } from './shared/showcase-preferences.service';
 
@@ -47,9 +48,7 @@ import { ACCENTS, ShowcasePreferences } from './shared/showcase-preferences.serv
 	template: `
 		<div hlmSidebarWrapper>
 			<hlm-sidebar collapsible="none" class="shrink-0 border-r border-pulsar-border-color-subtle">
-				<hlm-sidebar-header
-					class="flex-row items-center gap-2.5 border-b border-pulsar-border-color-subtle px-4 py-4"
-				>
+				<hlm-sidebar-header class="flex-row items-center gap-2.5 border-b border-pulsar-border-color-subtle px-4 py-4">
 					<div class="size-[22px] shrink-0 rounded-pulsar-default bg-pulsar-primary"></div>
 					<div class="flex flex-col leading-tight">
 						<span class="text-[13px] font-bold tracking-[0.14em] text-pulsar-text-color-strong">FORGE UI</span>
@@ -66,6 +65,21 @@ import { ACCENTS, ShowcasePreferences } from './shared/showcase-preferences.serv
 						(input)="onQuery($event)"
 						class="h-8 w-full rounded-pulsar-default border border-pulsar-border-color-subtle bg-pulsar-background-color-default px-2.5 text-[13px] text-pulsar-text-color-default outline-none placeholder:text-pulsar-text-color-subtle focus-visible:border-pulsar-primary-border-color-default focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-pulsar-primary"
 					/>
+					<div class="mt-2 flex flex-wrap gap-1">
+						@for (chip of statusChips(); track chip.status) {
+							<button
+								type="button"
+								[attr.aria-pressed]="chip.on"
+								[title]="chip.meta.meaning"
+								(click)="toggleStatus(chip.status)"
+								[class]="chipClass(chip.on)"
+							>
+								<span class="size-1.5 shrink-0 rounded-full" [class]="chip.meta.dot"></span>
+								<span>{{ chip.meta.label }}</span>
+								<span class="font-mono opacity-60">{{ chip.count }}</span>
+							</button>
+						}
+					</div>
 				</div>
 
 				<hlm-sidebar-content class="gap-4">
@@ -83,20 +97,21 @@ import { ACCENTS, ShowcasePreferences } from './shared/showcase-preferences.serv
 											[isActive]="link.isActive"
 											class="justify-between"
 										>
-											<span>{{ item.title }}</span>
-											@if (item.status === 'spec') {
-												<span
-													class="rounded-pulsar-default border border-pulsar-border-color-subtle px-1 font-mono text-[10px] text-pulsar-text-color-subtle"
-													>spec</span
-												>
-											}
+											<span class="truncate">{{ item.title }}</span>
+											<span
+												class="size-1.5 shrink-0 rounded-full"
+												[class]="statusMeta[item.status].dot"
+												[title]="statusMeta[item.status].label"
+											></span>
 										</a>
 									</li>
 								}
 							</ul>
 						</div>
 					} @empty {
-						<p class="px-2 text-[13px] text-pulsar-text-color-subtle">No components match “{{ query() }}”.</p>
+						<p class="px-2 text-[13px] text-pulsar-text-color-subtle">
+							Nothing matches the current search and filters.
+						</p>
 					}
 				</hlm-sidebar-content>
 			</hlm-sidebar>
@@ -144,6 +159,10 @@ export class App {
 
 	protected readonly accents = ACCENTS;
 	protected readonly query = signal('');
+	protected readonly statusMeta = DOC_STATUS_META;
+
+	/** Empty means "no filter" — every status shows. */
+	private readonly activeStatuses = signal<ReadonlySet<DocStatus>>(new Set());
 
 	/** Current route segment, shown in the header breadcrumb. */
 	private readonly url = toSignal(
@@ -155,18 +174,57 @@ export class App {
 	);
 	protected readonly crumb = computed(() => this.url().split('?')[0].replace(/^\//, '') || 'overview');
 
+	/** One chip per status, with how many elements currently sit at it. */
+	protected readonly statusChips = computed(() => {
+		const active = this.activeStatuses();
+		const counts = new Map<DocStatus, number>();
+		for (const group of DOC_GROUPS) {
+			for (const item of group.items) {
+				counts.set(item.status, (counts.get(item.status) ?? 0) + 1);
+			}
+		}
+		return DOC_STATUSES.filter((status) => counts.has(status)).map((status) => ({
+			status,
+			meta: DOC_STATUS_META[status],
+			count: counts.get(status) ?? 0,
+			on: active.has(status),
+		}));
+	});
+
 	protected readonly filteredGroups = computed(() => {
 		const q = this.query().trim().toLowerCase();
-		if (!q) return DOC_GROUPS;
+		const statuses = this.activeStatuses();
+		if (!q && statuses.size === 0) return DOC_GROUPS;
 
 		return DOC_GROUPS.map((group) => ({
 			label: group.label,
-			items: group.items.filter((item) => item.title.toLowerCase().includes(q)),
+			items: group.items.filter(
+				(item) =>
+					(!q || item.title.toLowerCase().includes(q) || item.id.includes(q)) &&
+					(statuses.size === 0 || statuses.has(item.status)),
+			),
 		})).filter((group) => group.items.length > 0);
 	});
 
 	protected onQuery(event: Event): void {
 		this.query.set((event.target as HTMLInputElement).value);
+	}
+
+	protected toggleStatus(status: DocStatus): void {
+		this.activeStatuses.update((current) => {
+			const next = new Set(current);
+			if (!next.delete(status)) next.add(status);
+			return next;
+		});
+	}
+
+	protected chipClass(on: boolean): string {
+		return [
+			'flex cursor-pointer items-center gap-1 rounded-pulsar-default border px-1.5 py-0.5 text-[11px]',
+			on
+				? 'border-pulsar-border-color-strong bg-pulsar-background-color-subtle text-pulsar-text-color-strong'
+				: 'border-pulsar-border-color-subtle text-pulsar-text-color-subtle',
+		].join(' ');
 	}
 
 	protected swatchClass(hex: string): string {

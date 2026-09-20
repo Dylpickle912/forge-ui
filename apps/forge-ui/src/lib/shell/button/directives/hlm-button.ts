@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { computed, Directive, input } from '@angular/core';
-import { CorButton } from '../../../engine';
+import { CorButton } from '../../../core';
 import { injectCorButtonConfig } from '../hlm-button.token';
 import { type ClassValue } from 'clsx';
 import { hlm } from '@forge-ui';

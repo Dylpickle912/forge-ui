@@ -1,5 +1,5 @@
 import { computed, Directive, input } from '@angular/core';
-import { CorSheetTitle } from '../../../engine';
+import { CorSheetTitle } from '../../../core';
 import { ClassValue } from 'clsx';
 import { hlm } from '../../../helpers/hlm';
 

@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { CorDialogFooter } from '../../../engine';
+import { CorDialogFooter } from '../../../core';
 import { ClassValue } from 'clsx';
 import { hlm } from '../../../helpers/hlm';
 

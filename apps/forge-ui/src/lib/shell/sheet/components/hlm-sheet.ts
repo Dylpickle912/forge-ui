@@ -1,6 +1,6 @@
 import { Component, forwardRef } from '@angular/core';
-import { CorDialog, CorSheet, CorSheetOverlay } from '../../../engine';
-import { provideCorDialogDefaultOptions } from '../../../engine/dialog/cor-dialog-token';
+import { CorDialog, CorSheet, CorSheetOverlay } from '../../../core';
+import { provideCorDialogDefaultOptions } from '../../../core/dialog/cor-dialog-token';
 
 @Component({
 	selector: 'hlm-sheet',

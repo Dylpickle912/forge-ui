@@ -10,7 +10,7 @@ import {
 	ViewContainerRef
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { CorDialogRef } from '../../../engine';
+import { CorDialogRef } from '../../../core';
 import { HLM_DIALOG_CONTEXT } from '../services/hlm-dialog.service';
 import { ClassValue } from 'clsx';
 import { hlm } from '../../../helpers/hlm';

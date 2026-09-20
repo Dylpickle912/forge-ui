@@ -8,10 +8,13 @@ import { ComponentDoc } from '../../shared/docs-model';
 export const SHEET_DOC: ComponentDoc = {
 	id: 'sheet',
 	title: 'Sheet',
-	status: 'shipped',
+	status: 'stable',
+	category: 'Overlays',
+	ticket: '86bc0knmq',
+	layers: { shell: true, core: true },
 	lead: 'An edge-anchored dialog. Same overlay machinery as Dialog, positioned against one side of the viewport and sized to its content.',
 	importLine: "import { HlmSheet, HlmSheetContent } from '@forge-ui';",
-	engineLine: "import { CorSheetContent } from '@forge-ui';",
+	coreLine: "import { CorSheetContent } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';
 import {
   HlmButton, HlmSheet, HlmSheetContent,

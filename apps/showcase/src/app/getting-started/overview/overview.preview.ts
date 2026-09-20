@@ -9,13 +9,7 @@ import { OverviewLibraryIndexExample } from './overview-library-index.example';
 @Component({
 	selector: 'app-overview-preview',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [
-		DocsPage,
-		DocsSection,
-		OverviewInstallExample,
-		OverviewLayersExample,
-		OverviewLibraryIndexExample,
-	],
+	imports: [DocsPage, DocsSection, OverviewInstallExample, OverviewLayersExample, OverviewLibraryIndexExample],
 	template: `
 		<docs-page [doc]="doc">
 			<docs-section heading="Install">

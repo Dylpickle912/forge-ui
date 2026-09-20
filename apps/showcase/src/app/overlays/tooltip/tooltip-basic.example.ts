@@ -9,9 +9,7 @@ import { DocsPreview } from '../../shared/docs';
 	imports: [HlmButton, HlmTooltipTrigger, DocsPreview],
 	template: `
 		<docs-preview>
-			<button hlmButton appearance="outline" hlmTooltip="Re-runs the last failed job" position="above">
-				Retry
-			</button>
+			<button hlmButton appearance="outline" hlmTooltip="Re-runs the last failed job" position="above">Retry</button>
 			<button hlmButton appearance="outline" size="icon" aria-label="Settings" hlmTooltip="Settings">
 				<span class="block size-2.5 rounded-[1px] bg-current"></span>
 			</button>
