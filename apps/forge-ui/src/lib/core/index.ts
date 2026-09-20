@@ -7,4 +7,5 @@ export * from './label/index';
 export * from './form-field/index';
 export * from './checkbox/index';
 export * from './radio-group/index';
+export * from './switch/index';
 export * from './toggle/index';
