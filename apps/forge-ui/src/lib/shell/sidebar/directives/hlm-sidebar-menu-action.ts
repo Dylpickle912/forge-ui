@@ -1,6 +1,6 @@
 import { booleanAttribute, computed, Directive, input } from '@angular/core';
 import { ClassValue } from 'clsx';
-import { hlm } from '@forge-ui';
+import { hlm } from '../../../helpers/hlm';
 import { BooleanInput } from '@angular/cdk/coercion';
 
 @Directive({

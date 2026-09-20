@@ -11,7 +11,9 @@ import {
 } from '@angular/core';
 import { ClassValue } from 'clsx';
 import { hlm } from '../../../helpers/hlm';
-import { HlmIcon, HlmSidebarService, injectHlmSidebarConfig } from '@forge-ui';
+import { HlmIcon } from '../../icons/components/hlm-icon';
+import { HlmSidebarService } from '../services/hlm-sidebar.service';
+import { injectHlmSidebarConfig } from '../hlm-sidebar.token';
 import { BooleanInput } from '@angular/cdk/coercion';
 
 const DRAG_THRESHOLD_PX = 3;
