@@ -1,18 +1,22 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { DocsPage } from '../../shared/docs';
+import { DocsPage, DocsSection } from '../../shared/docs';
 import { AVATAR_DOC } from './avatar.api';
+import { AvatarBasicExample } from './avatar-basic.example';
+import { AvatarSizesExample } from './avatar-sizes.example';
 
-/**
- * Routed page for Avatar. Nothing is implemented yet, so `<docs-page>` renders its
- * scaffold notice; add `avatar-*.example.ts` files beside this one and project them here
- * as the element comes together.
- */
+/** Routed page for Avatar: the examples here, then everything from `avatar.api.ts`. */
 @Component({
 	selector: 'app-avatar-preview',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [DocsPage],
+	imports: [DocsPage, DocsSection, AvatarBasicExample, AvatarSizesExample],
 	template: `
-		<docs-page [doc]="doc" />
+		<docs-page [doc]="doc">
+			<app-avatar-basic-example />
+
+			<docs-section heading="sizes & stacking">
+				<app-avatar-sizes-example />
+			</docs-section>
+		</docs-page>
 	`,
 })
 export class AvatarPreview {
