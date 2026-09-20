@@ -1,4 +1,4 @@
-import { computed, Directive, input } from '@angular/core';
+import { booleanAttribute, computed, Directive, input } from '@angular/core';
 import { ClassValue } from 'clsx';
 import { hlm } from '../../../helpers/hlm';
 import { BooleanInput } from '@angular/cdk/coercion';
