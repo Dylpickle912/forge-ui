@@ -22,7 +22,10 @@ export class CorDialogRef<ComponentType = any, DialogResult = any> {
 	) {	}
 
 	public close(result?: DialogResult, delay: number = this._options?.closeDelay ?? 0) {
-		if (!this.open || this._options?.disableClose) return;
+		// `disableClose` means the *user* cannot dismiss it by pressing Escape — that is gated
+		// where the key is handled. It must not block this, or a dialog that opts out of Escape
+		// also loses its own close buttons and becomes impossible to leave.
+		if (!this.open) return;
 
 		this._closing$.next();
 		this._open.set(false);

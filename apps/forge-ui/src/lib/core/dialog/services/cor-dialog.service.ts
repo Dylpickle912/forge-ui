@@ -78,7 +78,12 @@ export class CorDialogService {
 			positionStrategy,
 			scrollStrategy: options?.scrollStrategy,
 			restoreFocus: options?.restoreFocus,
-			disableClose: false,
+			// Always true, so the CDK never closes the dialog on its own. Dismissal is wired up
+			// below from our own options: the backdrop from closeOnBackdropClick, Escape from
+			// disableClose. With this left false the CDK closed on both regardless of what the
+			// caller asked for, which made closeOnBackdropClick: false and disableClose: true
+			// silently do nothing — an alert dialog could still be dismissed by clicking away.
+			disableClose: true,
 			autoFocus: options?.autoFocus ?? 'first-tabbable',
 			ariaDescribedBy: options?.ariaDescribedBy ?? `cor-dialog-description-${dialogId}`,
 			ariaLabelledBy: options?.ariaLabelledBy ?? `cor-dialog-title-${dialogId}`,
