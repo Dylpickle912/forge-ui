@@ -9,7 +9,7 @@ import {
 	HlmDialogService,
 	HlmDialogTitle,
 } from '@forge-ui';
-import { CorDialogClose } from '@forge-ui/engine';
+import { CorDialogClose } from '@forge-ui';
 import { DocsPage, DocsPreview, DocsSection } from '../shared/docs';
 import { DIALOG_DOC } from '../shared/docs-registry';
 

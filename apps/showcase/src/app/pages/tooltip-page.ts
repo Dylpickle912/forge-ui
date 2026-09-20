@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { HlmButton, HlmTooltip, HlmTooltipTrigger } from '@forge-ui';
-import { CorTooltipDirective, TooltipPosition } from '@forge-ui/engine';
+import { CorTooltipDirective, TooltipPosition } from '@forge-ui';
 import { DocsPage, DocsPreview, DocsSection } from '../shared/docs';
 import { TOOLTIP_DOC } from '../shared/docs-registry';
 

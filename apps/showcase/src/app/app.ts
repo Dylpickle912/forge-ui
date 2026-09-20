@@ -53,7 +53,7 @@ import { ACCENTS, ShowcasePreferences } from './shared/showcase-preferences.serv
 					<div class="size-[22px] shrink-0 rounded-pulsar-default bg-pulsar-primary"></div>
 					<div class="flex flex-col leading-tight">
 						<span class="text-[13px] font-bold tracking-[0.14em] text-pulsar-text-color-strong">FORGE UI</span>
-						<span class="font-mono text-[11px] text-pulsar-text-color-subtle">v0.0.0 · angular 21</span>
+						<span class="font-mono text-[11px] text-pulsar-text-color-subtle">v0.1.0 · Angular 21</span>
 					</div>
 				</hlm-sidebar-header>
 
@@ -64,7 +64,7 @@ import { ACCENTS, ShowcasePreferences } from './shared/showcase-preferences.serv
 						aria-label="Search components"
 						[value]="query()"
 						(input)="onQuery($event)"
-						class="h-8 w-full rounded-pulsar-default border border-pulsar-border-color-subtle bg-pulsar-background-color-default px-2.5 text-[13px] text-pulsar-text-color-default outline-none placeholder:text-pulsar-text-color-subtle focus-visible:border-pulsar-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-pulsar-primary"
+						class="h-8 w-full rounded-pulsar-default border border-pulsar-border-color-subtle bg-pulsar-background-color-default px-2.5 text-[13px] text-pulsar-text-color-default outline-none placeholder:text-pulsar-text-color-subtle focus-visible:border-pulsar-primary-border-color-default focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-pulsar-primary"
 					/>
 				</div>
 
