@@ -19,3 +19,4 @@ export * from './date-picker/index';
 export * from './collapsible/index';
 export * from './accordion/index';
 export * from './avatar/index';
+export * from './separator/index';
