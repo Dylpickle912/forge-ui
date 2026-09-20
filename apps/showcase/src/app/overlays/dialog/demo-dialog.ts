@@ -1,14 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { DIALOG_DATA } from '@angular/cdk/dialog';
 import {
+	CorDialogClose,
 	HlmButton,
 	HlmDialogContent,
-	HlmDialogDescription,
 	HlmDialogFooter,
 	HlmDialogHeader,
-	HlmDialogTitle,
+	HlmDialogTitle
 } from '@forge-ui';
-import { CorDialogClose } from '@forge-ui';
 
 export interface DemoDialogData {
 	title: string;
@@ -26,26 +25,25 @@ export interface DemoDialogData {
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [
 		HlmButton,
-		HlmDialogContent,
 		HlmDialogHeader,
 		HlmDialogFooter,
 		HlmDialogTitle,
-		HlmDialogDescription,
 		CorDialogClose,
+		HlmDialogContent
 	],
 	template: `
-		<hlm-dialog-content>
-			<hlm-dialog-header>
-				<h3 hlmDialogTitle>{{ data.title }}</h3>
-				<p hlmDialogDescription>{{ data.body }}</p>
-			</hlm-dialog-header>
-			<hlm-dialog-footer>
-				<button hlmButton appearance="outline" corDialogClose>Cancel</button>
-				<button hlmButton [color]="data.danger ? 'error' : 'primary'" corDialogClose>
-					{{ data.confirm }}
-				</button>
-			</hlm-dialog-footer>
-		</hlm-dialog-content>
+		<hlm-dialog-header>
+			<h3 hlmDialogTitle>{{ data.title }}</h3>
+		</hlm-dialog-header>
+		<div hlmDialogContent>
+			{{ data.body }}
+		</div>
+		<hlm-dialog-footer>
+			<button hlmButton appearance="outline" corDialogClose>Cancel</button>
+			<button hlmButton [color]="data.danger ? 'error' : 'primary'" corDialogClose>
+				{{ data.confirm }}
+			</button>
+		</hlm-dialog-footer>
 	`,
 })
 export class DemoDialog {
