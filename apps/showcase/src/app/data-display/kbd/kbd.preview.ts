@@ -1,18 +1,17 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { DocsPage } from '../../shared/docs';
 import { KBD_DOC } from './kbd.api';
+import { KbdBasicExample } from './kbd-basic.example';
 
-/**
- * Routed page for KBD. Nothing is implemented yet, so `<docs-page>` renders its
- * scaffold notice; add `kbd-*.example.ts` files beside this one and project them here
- * as the element comes together.
- */
+/** Routed page for KBD: the example here, then everything from `kbd.api.ts`. */
 @Component({
 	selector: 'app-kbd-preview',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [DocsPage],
+	imports: [DocsPage, KbdBasicExample],
 	template: `
-		<docs-page [doc]="doc" />
+		<docs-page [doc]="doc">
+			<app-kbd-basic-example />
+		</docs-page>
 	`,
 })
 export class KbdPreview {
