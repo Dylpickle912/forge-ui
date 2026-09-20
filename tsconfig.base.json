@@ -38,9 +38,6 @@
     "paths": {
       "@forge-ui": [
         "./apps/forge-ui/src/index.ts"
-      ],
-      "@forge-ui/engine": [
-        "./apps/forge-ui/src/lib/engine/index.ts"
       ]
     }
   },

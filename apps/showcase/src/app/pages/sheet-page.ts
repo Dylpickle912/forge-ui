@@ -8,7 +8,7 @@ import {
 	HlmSheetHeader,
 	HlmSheetTitle,
 } from '@forge-ui';
-import { CorDialogClose, CorDialogTrigger, CorSheetContent } from '@forge-ui/engine';
+import { CorDialogClose, CorDialogTrigger, CorSheetContent } from '@forge-ui';
 import { DocsPage, DocsPreview, DocsSection } from '../shared/docs';
 import { SHEET_DOC } from '../shared/docs-registry';
 

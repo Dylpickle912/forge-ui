@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { HlmButton, HlmPopoverContent } from '@forge-ui';
-import { CorPopover, CorPopoverAlign, CorPopoverContent, CorPopoverSide, CorPopoverTrigger } from '@forge-ui/engine';
+import { CorPopover, CorPopoverAlign, CorPopoverContent, CorPopoverSide, CorPopoverTrigger } from '@forge-ui';
 import { DocsPage, DocsPreview, DocsSection } from '../shared/docs';
 import { POPOVER_DOC } from '../shared/docs-registry';
 

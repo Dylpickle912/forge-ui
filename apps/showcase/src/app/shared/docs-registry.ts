@@ -15,7 +15,7 @@ export const OVERVIEW_DOC: ComponentDoc = {
 	status: 'shipped',
 	lead: 'An Angular component library in two layers: headless behaviour primitives and Tailwind-styled shells built on top of them. Fork of spartan, trimmed to just the components.',
 	importLine: "import { HlmButton } from '@forge-ui';",
-	engineLine: "import { CorButton } from '@forge-ui/engine';",
+	engineLine: "import { CorButton } from '@forge-ui';",
 	code: `// standalone component, tree-shakeable imports
 import { Component } from '@angular/core';
 import { HlmButton, HlmIcon } from '@forge-ui';
@@ -71,7 +71,7 @@ export const BUTTON_DOC: ComponentDoc = {
 	status: 'shipped',
 	lead: 'A directive, not a component — apply hlmButton to any <button> or <a> and pick appearance, color and size. Behaviour (disabled semantics, click suppression) comes from CorButton.',
 	importLine: "import { HlmButton } from '@forge-ui';",
-	engineLine: "import { CorButton } from '@forge-ui/engine';",
+	engineLine: "import { CorButton } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';
 import { HlmButton } from '@forge-ui';
 
@@ -136,7 +136,7 @@ export const DIALOG_DOC: ComponentDoc = {
 	status: 'shipped',
 	lead: 'Modal surface built on the CDK overlay. Open it declaratively with corDialogTriggerFor or imperatively through HlmDialogService, which wraps your component in a styled panel.',
 	importLine: "import { HlmDialogService } from '@forge-ui';",
-	engineLine: "import { CorDialogRef } from '@forge-ui/engine';",
+	engineLine: "import { CorDialogRef } from '@forge-ui';",
 	code: `import { Component, inject } from '@angular/core';
 import { HlmButton, HlmDialogService } from '@forge-ui';
 import { EditProfile } from './edit-profile';
@@ -213,13 +213,13 @@ export const SHEET_DOC: ComponentDoc = {
 	status: 'shipped',
 	lead: 'An edge-anchored dialog. Same overlay machinery as Dialog, positioned against one side of the viewport and sized to its content.',
 	importLine: "import { HlmSheet, HlmSheetContent } from '@forge-ui';",
-	engineLine: "import { CorSheetContent } from '@forge-ui/engine';",
+	engineLine: "import { CorSheetContent } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';
 import {
   HlmButton, HlmSheet, HlmSheetContent,
   HlmSheetHeader, HlmSheetTitle, HlmSheetDescription,
 } from '@forge-ui';
-import { CorDialogTrigger, CorSheetContent } from '@forge-ui/engine';
+import { CorDialogTrigger, CorSheetContent } from '@forge-ui';
 
 @Component({
   selector: 'app-demo',
@@ -286,10 +286,10 @@ export const POPOVER_DOC: ComponentDoc = {
 	status: 'shipped',
 	lead: 'A non-modal overlay anchored to its trigger. CorPopover extends the dialog primitive with side / align positioning and no backdrop, so the page stays interactive.',
 	importLine: "import { HlmPopoverContent } from '@forge-ui';",
-	engineLine: "import { CorPopover, CorPopoverTrigger } from '@forge-ui/engine';",
+	engineLine: "import { CorPopover, CorPopoverTrigger } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';
 import { HlmButton, HlmPopoverContent } from '@forge-ui';
-import { CorPopover, CorPopoverContent, CorPopoverTrigger } from '@forge-ui/engine';
+import { CorPopover, CorPopoverContent, CorPopoverTrigger } from '@forge-ui';
 
 @Component({
   selector: 'app-demo',
@@ -350,10 +350,10 @@ export const TOOLTIP_DOC: ComponentDoc = {
 	status: 'shipped',
 	lead: 'A short, hover- and focus-triggered label. The shell layer supplies delays and the tooltip surface tokens; the engine owns positioning, touch gestures and the describedby wiring.',
 	importLine: "import { HlmTooltip, HlmTooltipTrigger } from '@forge-ui';",
-	engineLine: "import { CorTooltipTrigger } from '@forge-ui/engine';",
+	engineLine: "import { CorTooltipTrigger } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';
 import { HlmButton, HlmTooltip, HlmTooltipTrigger } from '@forge-ui';
-import { CorTooltipDirective } from '@forge-ui/engine';
+import { CorTooltipDirective } from '@forge-ui';
 
 @Component({
   selector: 'app-demo',
