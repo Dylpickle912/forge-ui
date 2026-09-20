@@ -1,18 +1,22 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { DocsPage } from '../../shared/docs';
+import { DocsPage, DocsSection } from '../../shared/docs';
 import { BREADCRUMB_DOC } from './breadcrumb.api';
+import { BreadcrumbBasicExample } from './breadcrumb-basic.example';
+import { BreadcrumbCollapsedExample } from './breadcrumb-collapsed.example';
 
-/**
- * Routed page for Breadcrumb. Nothing is implemented yet, so `<docs-page>` renders its
- * scaffold notice; add `breadcrumb-*.example.ts` files beside this one and project them here
- * as the element comes together.
- */
+/** Routed page for Breadcrumb: the examples here, then everything from `breadcrumb.api.ts`. */
 @Component({
 	selector: 'app-breadcrumb-preview',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [DocsPage],
+	imports: [DocsPage, DocsSection, BreadcrumbBasicExample, BreadcrumbCollapsedExample],
 	template: `
-		<docs-page [doc]="doc" />
+		<docs-page [doc]="doc">
+			<app-breadcrumb-basic-example />
+
+			<docs-section heading="collapsing a long trail">
+				<app-breadcrumb-collapsed-example />
+			</docs-section>
+		</docs-page>
 	`,
 })
 export class BreadcrumbPreview {
