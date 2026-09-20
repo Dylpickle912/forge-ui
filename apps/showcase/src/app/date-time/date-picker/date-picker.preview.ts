@@ -1,18 +1,22 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { DocsPage } from '../../shared/docs';
+import { DocsPage, DocsSection } from '../../shared/docs';
 import { DATE_PICKER_DOC } from './date-picker.api';
+import { DatePickerBasicExample } from './date-picker-basic.example';
+import { DatePickerStatesExample } from './date-picker-states.example';
 
-/**
- * Routed page for Date Picker. Nothing is implemented yet, so `<docs-page>` renders its
- * scaffold notice; add `date-picker-*.example.ts` files beside this one and project them here
- * as the element comes together.
- */
+/** Routed page for Date Picker: the examples here, then everything from `date-picker.api.ts`. */
 @Component({
 	selector: 'app-date-picker-preview',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [DocsPage],
+	imports: [DocsPage, DocsSection, DatePickerBasicExample, DatePickerStatesExample],
 	template: `
-		<docs-page [doc]="doc" />
+		<docs-page [doc]="doc">
+			<app-date-picker-basic-example />
+
+			<docs-section heading="bounds, sizes & states">
+				<app-date-picker-states-example />
+			</docs-section>
+		</docs-page>
 	`,
 })
 export class DatePickerPreview {
