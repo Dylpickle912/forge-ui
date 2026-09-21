@@ -303,6 +303,16 @@ export function categoryDir(label: string): string {
 				}
 			</header>
 
+			@if (d.notes?.length) {
+				<div
+					class="flex flex-col gap-1.5 rounded-forge-default border border-forge-warning-text/40 bg-forge-warning-background-transparent px-3.5 py-3 text-sm text-forge-text-color-default"
+				>
+					@for (note of d.notes ?? []; track note) {
+						<p class="m-0">{{ note }}</p>
+					}
+				</div>
+			}
+
 			<!-- Live examples for this element. -->
 			<div class="flex flex-col gap-8">
 				<ng-content />

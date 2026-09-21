@@ -1,34 +1,56 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { type ClassValue } from 'clsx';
 import { BrnDatePicker } from '../../../brain/date-picker/brn-date-picker';
+import { BrnDateGranularity, BrnHourCycle } from '../../../brain/date-field/brn-date-field-parts';
 import { BRN_FORM_FIELD_STATE } from '../../../brain/form-field/brn-form-field-state';
 import { BrnPopover } from '../../../brain/popover/brn-popover';
 import { BrnPopoverContent } from '../../../brain/popover/brn-popover-content';
 import { BrnPopoverTrigger } from '../../../brain/popover/brn-popover-trigger';
 import { HlmCalendar } from '../../calendar/components/hlm-calendar';
-import { selectTriggerVariants, type SelectTriggerVariants } from '../../select/directives/hlm-select';
+import { HlmDateField } from '../../date-field/components/hlm-date-field';
+import { HlmInputGroup, HlmInputGroupButton } from '../../input-group/directives/hlm-input-group';
 import { hlm } from '../../../helpers/hlm';
 
 /**
- * An input-shaped trigger that opens a calendar in a popover.
+ * A date you can type or pick: a segmented field with a calendar button welded to the end of
+ * it, opening the calendar in a popover.
  *
- * Assembled rather than left to the consumer: a date picker is always the same three pieces
- * wired the same way, and making everyone re-wire a popover, a trigger and a calendar invites
- * each use to get the ARIA slightly different. The pieces stay exported, so an unusual layout
- * can still compose them by hand.
+ * Assembled rather than left to the consumer: a date picker is always the same pieces wired
+ * the same way, and making everyone re-wire a field, a popover, a trigger and a calendar
+ * invites each use to get the ARIA slightly different. The pieces stay exported, so an unusual
+ * layout can still compose them by hand.
  *
- * The trigger borrows the Select trigger's variants, so a date field and a select sitting in
- * the same form are the same height and share one focus treatment.
+ * Both halves edit one value. Typing a complete date moves the calendar to it; picking a day
+ * fills the segments and keeps whatever time was already there.
  */
 @Component({
 	selector: 'hlm-date-picker',
 	exportAs: 'hlmDatePicker',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [BrnPopover, BrnPopoverContent, BrnPopoverTrigger, HlmCalendar],
+	imports: [
+		BrnPopover,
+		BrnPopoverContent,
+		BrnPopoverTrigger,
+		HlmCalendar,
+		HlmDateField,
+		HlmInputGroup,
+		HlmInputGroupButton,
+	],
 	hostDirectives: [
 		{
 			directive: BrnDatePicker,
-			inputs: ['value', 'min', 'max', 'weekStartsOn', 'locale', 'dateDisabled', 'displayFormat', 'disabled'],
+			inputs: [
+				'value',
+				'min',
+				'max',
+				'weekStartsOn',
+				'locale',
+				'dateDisabled',
+				'displayFormat',
+				'granularity',
+				'hourCycle',
+				'disabled',
+			],
 			outputs: ['valueChange', 'changed'],
 		},
 	],
@@ -54,47 +76,72 @@ import { hlm } from '../../../helpers/hlm';
 			</div>
 		</brn-popover>
 
-		<button
-			type="button"
-			[class]="triggerClass()"
-			[disabled]="picker.disabled()"
-			[attr.aria-label]="ariaLabel()"
-			[brnPopoverTriggerFor]="popover"
-		>
-			<span [class]="picker.label() ? '' : 'text-forge-text-color-subtle'">
-				{{ picker.label() ?? placeholder() }}
-			</span>
-			<span aria-hidden="true" class="text-forge-text-color-subtle">▾</span>
-		</button>
+		<div hlmInputGroup #group [size]="size()" [error]="invalid()">
+			<hlm-date-field
+				[value]="picker.value()"
+				[min]="picker.min()"
+				[max]="picker.max()"
+				[locale]="picker.locale()"
+				[granularity]="picker.granularity()"
+				[hourCycle]="picker.hourCycle()"
+				[disabled]="picker.disabled()"
+				[attr.aria-label]="labelledBy() ? null : label()"
+				[attr.aria-labelledby]="labelledBy() ?? null"
+				(changed)="picker.setValue($event)"
+			/>
+
+			<button
+				hlmInputGroupButton
+				type="button"
+				[disabled]="picker.disabled()"
+				[attr.aria-label]="openLabel()"
+				[brnPopoverTriggerFor]="popover"
+				[brnPopoverAttachTo]="group"
+			>
+				<svg
+					aria-hidden="true"
+					viewBox="0 0 16 16"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.3"
+					class="size-4"
+				>
+					<rect x="2" y="3.25" width="12" height="10.5" rx="1.5" />
+					<path d="M2 6.5h12M5.5 2v2.5M10.5 2v2.5" stroke-linecap="round" />
+				</svg>
+			</button>
+		</div>
 	`,
 })
 export class HlmDatePicker {
 	protected readonly picker = inject(BrnDatePicker, { self: true });
 	private readonly _field = inject(BRN_FORM_FIELD_STATE, { optional: true });
-	private readonly _calendar = viewChild(HlmCalendar);
 
-	public readonly placeholder = input('Pick a date');
-	public readonly size = input<SelectTriggerVariants['size']>('default');
-	public readonly error = input<SelectTriggerVariants['error']>(false);
+	/** The field's accessible name. The segments name themselves; this names the group. */
+	public readonly label = input('Date');
+	/**
+	 * The id of a visible label to be named by instead.
+	 *
+	 * A segmented field is not a labelable element, so a `<label for>` pointing at it does
+	 * nothing at all — the name has to come across as aria-labelledby.
+	 */
+	public readonly labelledBy = input<string | undefined>(undefined);
+	/** The calendar button's accessible name. */
+	public readonly openLabel = input('Open calendar');
+	public readonly size = input<'sm' | 'default' | 'lg'>('default');
+	public readonly error = input(false);
 
 	protected readonly invalid = computed(() => this.error() || (this._field?.invalid() ?? false));
 
-	/** Names the control and reads out the current value, which the caret glyph cannot. */
-	protected readonly ariaLabel = computed(() => {
-		const label = this.picker.label();
-		return label ? `${this.placeholder()}: ${label}` : this.placeholder();
-	});
-
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
-	protected readonly hostClass = computed(() => hlm('inline-block', this.userClass()));
+	protected readonly hostClass = computed(() => hlm('inline-block min-w-[14rem]', this.userClass()));
 
-	protected readonly triggerClass = computed(() =>
-		hlm(selectTriggerVariants({ size: this.size(), error: this.invalid() }), 'min-w-[12rem]'),
-	);
-
-	/** Choosing a day is the whole interaction, so the overlay closes with it. */
+	/** Choosing a day is the whole point of the overlay, so it closes with the choice. */
 	protected onPicked(date: Date | null, popover: BrnPopover): void {
 		this.picker.select(date);
 		popover.close();
 	}
 }
+
+/** Kept for the granularity types, so callers can annotate their own inputs. */
+export type { BrnDateGranularity, BrnHourCycle };
