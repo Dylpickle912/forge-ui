@@ -74,3 +74,6 @@ apps/app/src/public/data/manual-install-snippets/
 
 # Playwright MCP session artefacts (console logs and page snapshots)
 .playwright-mcp/
+
+# Scratch output from tools/run-verify.mjs
+.verify-out/

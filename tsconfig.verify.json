@@ -1,0 +1,24 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "bundler",
+    "target": "es2022",
+    "outDir": ".verify-out",
+    "noEmit": false,
+    "skipLibCheck": true,
+    "types": [
+      "node"
+    ],
+    "paths": {
+      "@forge-ui": [
+        "./apps/forge-ui/src/lib/brain/calendar-system/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "tools/verify-systems.ts",
+    "apps/forge-ui/src/lib/brain/calendar-system/*.ts",
+    "apps/showcase/src/app/shared/harptos-calendar.ts"
+  ]
+}

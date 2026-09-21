@@ -10,7 +10,8 @@
     "serve:showcase": "nx serve showcase",
     "test": "jest",
     "format": "oxfmt",
-    "format:check": "oxfmt --check"
+    "format:check": "oxfmt --check",
+    "verify:calendars": "node tools/run-verify.mjs"
   },
   "dependencies": {
     "@angular/animations": "21.2.16",
