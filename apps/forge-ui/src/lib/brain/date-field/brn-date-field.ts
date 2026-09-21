@@ -40,6 +40,7 @@ import {
 	valueToSegments,
 } from './brn-date-field-parts';
 import { BRN_CALENDAR_SYSTEM, type BrnCalendarSystem } from '../calendar-system/brn-calendar-system';
+import { BRN_SEGMENTED_FIELD, type BrnSegmentedField } from './brn-segmented-field';
 import { BrnGregorianCalendar } from '../calendar-system/brn-gregorian-calendar';
 
 /**
@@ -63,6 +64,10 @@ import { BrnGregorianCalendar } from '../calendar-system/brn-gregorian-calendar'
 			useExisting: forwardRef(() => BrnDateField),
 			multi: true,
 		},
+		{
+			provide: BRN_SEGMENTED_FIELD,
+			useExisting: forwardRef(() => BrnDateField),
+		},
 	],
 	host: {
 		role: 'group',
@@ -73,7 +78,7 @@ import { BrnGregorianCalendar } from '../calendar-system/brn-gregorian-calendar'
 		'(paste)': 'onPaste($event)',
 	},
 })
-export class BrnDateField implements ControlValueAccessor {
+export class BrnDateField implements ControlValueAccessor, BrnSegmentedField {
 	private readonly _host = inject<ElementRef<HTMLElement>>(ElementRef);
 	private readonly _injectedSystem = inject(BRN_CALENDAR_SYSTEM, { optional: true });
 
@@ -510,7 +515,8 @@ export class BrnDateField implements ControlValueAccessor {
 })
 export class BrnDateSegment implements OnInit, OnDestroy {
 	private readonly _el = inject<ElementRef<HTMLElement>>(ElementRef);
-	public readonly field = inject(BrnDateField);
+	/** Whichever segmented field this sits in — a date one, or a time one. */
+	public readonly field = inject(BRN_SEGMENTED_FIELD);
 
 	public readonly type = input.required<BrnDateSegmentType>({ alias: 'brnDateSegment' });
 
