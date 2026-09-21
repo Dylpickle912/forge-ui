@@ -36,12 +36,12 @@ const EPOCH_YEAR = 1;
 const ORDINALS = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth'];
 
 export class HarptosCalendar implements BrnCalendarSystem {
-	public readonly id = 'harptos';
+	public readonly id: string = 'harptos';
 	/** A tenday, not a week. */
-	public readonly weekLength = 10;
-	public readonly hoursInDay = 24;
-	public readonly minutesInHour = 60;
-	public readonly secondsInMinute = 60;
+	public readonly weekLength: number = 10;
+	public readonly hoursInDay: number = 24;
+	public readonly minutesInHour: number = 60;
+	public readonly secondsInMinute: number = 60;
 
 	public periods(year: number): readonly BrnYearPeriod[] {
 		return [
