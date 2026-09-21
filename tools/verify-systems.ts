@@ -6,6 +6,7 @@
  */
 import { BrnGregorianCalendar, dateFromDay, dayFromDate } from '../apps/forge-ui/src/lib/brain/calendar-system/brn-gregorian-calendar';
 import { HarptosCalendar, isShieldmeetYear } from '../apps/showcase/src/app/shared/harptos-calendar';
+import { clampTime, formatTime, secondsToSegments } from '../apps/forge-ui/src/lib/brain/time-field/brn-time-field-parts';
 import {
 	clampToBounds,
 	compareValues,
@@ -157,6 +158,25 @@ check('bounds: a day before the minimum clamps to it', clampToBounds(10, 20, 30)
 check('bounds: a day after the maximum clamps to it', clampToBounds(40, 20, 30) === 30, String(clampToBounds(40, 20, 30)));
 check('bounds: an instant is ordered by day first, then time', compareValues({ day: 5, time: 10 }, { day: 5, time: 20 }) < 0 && compareValues({ day: 6, time: 0 }, { day: 5, time: 99 }) > 0);
 check('bounds: a bare day compares as midnight of it', compareValues(5, { day: 5, time: 1 }) < 0 && sameValue(5, { day: 5, time: 0 }));
+
+
+// ---------------------------------------------------------------- times of day
+
+/** Intl separates AM and PM with a narrow no-break space in some ICU builds, a plain one in others. */
+const plain = (text: string) => text.replace(/[  ]/g, ' ');
+
+check('time-of-day: a 24-hour clock formats plainly', formatTime(g, 16 * 3600 + 45 * 60, 'minute', 24) === '16:45', formatTime(g, 16 * 3600 + 45 * 60, 'minute', 24));
+check('time-of-day: a 12-hour clock carries the half of the day', plain(formatTime(g, 16 * 3600 + 45 * 60, 'minute', 12)) === '04:45 PM', formatTime(g, 16 * 3600 + 45 * 60, 'minute', 12));
+check('time-of-day: midnight is 12 AM, not 0 AM', plain(formatTime(g, 0, 'minute', 12)) === '12:00 AM', formatTime(g, 0, 'minute', 12));
+check('time-of-day: noon is 12 PM', plain(formatTime(g, 12 * 3600, 'minute', 12)) === '12:00 PM', formatTime(g, 12 * 3600, 'minute', 12));
+check('time-of-day: seconds show at that granularity', formatTime(g, 2 * 3600 + 5 * 60 + 9, 'second', 24) === '02:05:09', formatTime(g, 2 * 3600 + 5 * 60 + 9, 'second', 24));
+
+check('time-of-day: a twenty-hour day formats its own hours', formatTime(short, 10 * 100 * 100, 'minute', 24) === '10:00', formatTime(short, 10 * 100 * 100, 'minute', 24));
+const shortTimeSegs = secondsToSegments(short, 19 * 100 * 100 + 99 * 100 + 99, 'second', 24);
+check('time-of-day: and reads its last instant back as 19:99:99', shortTimeSegs.hour === 19 && shortTimeSegs.minute === 99 && shortTimeSegs.second === 99, JSON.stringify(shortTimeSegs));
+
+check('time-of-day: clamping is a comparison, not a calendar question', clampTime(8 * 3600, 9 * 3600, 17 * 3600) === 9 * 3600 && clampTime(20 * 3600, 9 * 3600, 17 * 3600) === 17 * 3600);
+check('time-of-day: an in-range time is left alone', clampTime(12 * 3600, 9 * 3600, 17 * 3600) === 12 * 3600);
 
 console.log(`\n${failed === 0 ? 'all checks passed' : failed + ' FAILED'}`);
 process.exit(failed ? 1 : 0);

@@ -18,6 +18,8 @@ export * from './switch/index';
 export * from './toggle/index';
 export * from './toggle-group/index';
 export * from './tabs/index';
+export * from './time-field/index';
+export * from './time-picker/index';
 export * from './menu/index';
 export * from './select/index';
 export * from './alert-dialog/index';
