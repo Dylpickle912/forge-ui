@@ -24,9 +24,14 @@ export class CorPopoverTrigger extends CorDialogTrigger {
 	constructor() {
 		super();
 
-		if (!this._corDialog) return;
-		this._corDialog.mutableAttachTo.set(this._host.nativeElement);
-		this._corDialog.mutableCloseOnOutsidePointerEvents.set(true);
+		// No early return when there is no popover above this button in the tree: a trigger
+		// commonly sits beside the popover it opens and names it with corPopoverTriggerFor,
+		// and bailing out here skipped the effect below that wires that form up — the button
+		// was left attached to nothing and clicking it did nothing at all.
+		if (this._corDialog) {
+			this._corDialog.mutableAttachTo.set(this._host.nativeElement);
+			this._corDialog.mutableCloseOnOutsidePointerEvents.set(true);
+		}
 
 		effect(() => {
 			const attachToValue = this.corPopoverAttachTo();

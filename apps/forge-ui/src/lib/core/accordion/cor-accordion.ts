@@ -146,6 +146,12 @@ export class CorAccordionItem implements OnInit, OnDestroy {
 	public readonly disabled = computed(() => this.disabledInput() || (this._accordion?.disabled() ?? false));
 
 	public readonly contentId = `cor-accordion-content-${nextId++}`;
+	/**
+	 * The header's id, so the region it opens can be labelled by it. A signal because the
+	 * trigger replaces it with an id the author put on the button, and the region's binding
+	 * has to follow that.
+	 */
+	public readonly triggerId = signal(`cor-accordion-trigger-${nextId++}`);
 
 	public readonly open = computed(() => this._accordion?.isOpen(this.value()) ?? false);
 
@@ -181,6 +187,7 @@ export class CorAccordionItem implements OnInit, OnDestroy {
 		type: 'button',
 		'[attr.aria-expanded]': 'item.open()',
 		'[attr.aria-controls]': 'item.contentId',
+		'[id]': 'item.triggerId()',
 		'[attr.data-state]': 'item.open() ? "open" : "closed"',
 		'[attr.data-disabled]': 'item.disabled() || null',
 		'[attr.disabled]': 'item.disabled() || null',
@@ -190,6 +197,14 @@ export class CorAccordionItem implements OnInit, OnDestroy {
 export class CorAccordionTrigger implements OnInit {
 	protected readonly item = inject(CorAccordionItem);
 	private readonly _el = inject<ElementRef<HTMLElement>>(ElementRef);
+
+	constructor() {
+		// Read the authored id in the constructor, before the host binding has written the
+		// generated one over it — an id in the template is the author's, and anything else on
+		// the page pointing at it must keep working.
+		const authored = this._el.nativeElement.id;
+		if (authored) this.item.triggerId.set(authored);
+	}
 
 	public ngOnInit(): void {
 		this.item.header = this._el.nativeElement;
@@ -203,6 +218,7 @@ export class CorAccordionTrigger implements OnInit {
 	host: {
 		role: 'region',
 		'[id]': 'item.contentId',
+		'[attr.aria-labelledby]': 'item.triggerId()',
 		'[attr.data-state]': 'item.open() ? "open" : "closed"',
 		'[hidden]': '!item.open()',
 	},

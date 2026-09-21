@@ -60,7 +60,9 @@ export class CorMenuTrigger extends CorPopoverTrigger {
 		const menu = this.corMenuTriggerFor();
 		if (!menu) return;
 
-		if (menu.state() !== 'open') menu.open();
+		// stateComputed, not state: state is the controlled-mode input and stays null unless a
+		// caller drives it, so guarding on it would re-open a menu that is already open.
+		if (menu.stateComputed() !== 'open') menu.open();
 		// Wait for the panel to exist before reaching into it.
 		queueMicrotask(() => menu.focusEdge(edge));
 	}

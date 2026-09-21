@@ -218,8 +218,14 @@ export class CorCommandList {
 export class CorCommandItem implements OnInit, OnDestroy {
 	private readonly _el = inject<ElementRef<HTMLElement>>(ElementRef);
 	protected readonly command = inject(CorCommand);
+	/** The enclosing group, if there is one, so it can hide itself when nothing here matches. */
+	private readonly _group = inject(CorCommandGroup, { optional: true, skipSelf: true });
 
-	public readonly id = `cor-command-item-${nextId++}`;
+	/**
+	 * An id the author already put on the element wins, so an `id` in the template is not
+	 * silently overwritten by the one generated here for `aria-activedescendant`.
+	 */
+	public readonly id = this._el.nativeElement.id || `cor-command-item-${nextId++}`;
 
 	public get element(): HTMLElement {
 		return this._el.nativeElement;
@@ -242,10 +248,12 @@ export class CorCommandItem implements OnInit, OnDestroy {
 
 	public ngOnInit(): void {
 		this.command.register(this);
+		this._group?.register(this);
 	}
 
 	public ngOnDestroy(): void {
 		this.command.unregister(this);
+		this._group?.unregister(this);
 	}
 
 	public scrollIntoView(): void {
@@ -253,7 +261,15 @@ export class CorCommandItem implements OnInit, OnDestroy {
 	}
 }
 
-/** A heading over a run of items. Hidden when filtering leaves its group empty. */
+/**
+ * A heading over a run of items, hidden when filtering leaves the group empty — so a label is
+ * never left floating over empty space.
+ *
+ * Emptiness is derived from the items that registered with this group, not by querying the
+ * DOM for visible options. A DOM query runs before Angular has applied the new `hidden`
+ * attributes, so it reads the previous render: filtering to a term that matched exactly one
+ * group hid every group, including the one with the match in it.
+ */
 @Directive({
 	selector: '[corCommandGroup]',
 	exportAs: 'corCommandGroup',
@@ -263,16 +279,15 @@ export class CorCommandItem implements OnInit, OnDestroy {
 	},
 })
 export class CorCommandGroup {
-	private readonly _el = inject<ElementRef<HTMLElement>>(ElementRef);
-	protected readonly command = inject(CorCommand);
+	private readonly _members = signal<readonly CorCommandItem[]>([]);
 
-	/**
-	 * A group with nothing left in it is hidden, so filtering does not leave a heading
-	 * floating over an empty space.
-	 */
-	protected readonly isEmpty = computed(() => {
-		// Depend on the visible set so this recomputes as the query changes.
-		this.command.visible();
-		return !this._el.nativeElement.querySelector('[role="option"]:not([hidden])');
-	});
+	public register(item: CorCommandItem): void {
+		this._members.update((current) => [...current, item]);
+	}
+
+	public unregister(item: CorCommandItem): void {
+		this._members.update((current) => current.filter((entry) => entry !== item));
+	}
+
+	protected readonly isEmpty = computed(() => !this._members().some((item) => item.matches()));
 }

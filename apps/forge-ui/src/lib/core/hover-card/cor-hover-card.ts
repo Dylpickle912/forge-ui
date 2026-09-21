@@ -61,7 +61,7 @@ export class CorHoverCard extends CorPopover {
 
 	public scheduleOpen(): void {
 		clearTimeout(this._closeTimer);
-		if (this.state() === 'open') return;
+		if (this.stateComputed() === 'open') return;
 
 		this._openTimer = setTimeout(() => this.open(), this.showDelay());
 	}
@@ -69,7 +69,7 @@ export class CorHoverCard extends CorPopover {
 	/** Focus opens at once: tabbing here is already a commitment, unlike drifting past. */
 	public openImmediately(): void {
 		this.cancelTimers();
-		if (this.state() !== 'open') this.open();
+		if (this.stateComputed() !== 'open') this.open();
 	}
 
 	public scheduleClose(): void {
@@ -88,8 +88,8 @@ export class CorHoverCard extends CorPopover {
 	selector: '[corHoverCardTrigger]',
 	exportAs: 'corHoverCardTrigger',
 	host: {
-		'[attr.aria-expanded]': 'card()?.state() === "open" ? "true" : "false"',
-		'[attr.data-state]': 'card()?.state() ?? "closed"',
+		'[attr.aria-expanded]': 'card()?.stateComputed() === "open" ? "true" : "false"',
+		'[attr.data-state]': 'card()?.stateComputed() ?? "closed"',
 		'(mouseenter)': 'card()?.scheduleOpen()',
 		'(mouseleave)': 'card()?.scheduleClose()',
 		'(focusin)': 'card()?.openImmediately()',
