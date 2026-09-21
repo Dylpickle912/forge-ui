@@ -54,7 +54,7 @@ import { DocsPreview } from '../../shared/docs';
 				<button hlmButton appearance="outline" id="ack-trigger" [brnDialogTriggerFor]="notice">
 					Show notice
 				</button>
-				<span class="font-mono text-xs text-pulsar-text-color-subtle">acknowledged = {{ seen() }}</span>
+				<span class="font-mono text-xs text-forge-text-color-subtle">acknowledged = {{ seen() }}</span>
 			</div>
 		</docs-preview>
 	`,

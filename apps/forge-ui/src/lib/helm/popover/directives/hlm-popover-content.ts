@@ -23,7 +23,7 @@ export class HlmPopoverContent {
 
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() => hlm(
-		'flex flex-col h-max max-h-screen bg-pulsar-popover-background-color text-pulsar-popover-foreground-color relative w-72 max-w-screen overflow-auto rounded-pulsar-default p-4 shadow-md outline outline-pulsar-border-color-default',
+		'flex flex-col h-max max-h-screen bg-forge-popover-background-color text-forge-popover-foreground-color relative w-72 max-w-screen overflow-auto rounded-forge-default p-4 shadow-md outline outline-forge-border-color-default',
 		this.userClass(),
 	));
 }

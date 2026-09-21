@@ -12,8 +12,8 @@ import { DocsPreview } from '../../shared/docs';
 			<div class="flex w-full max-w-[26rem] flex-col gap-5">
 				<div class="flex flex-col gap-2">
 					<div class="flex items-baseline justify-between text-sm">
-						<span id="prog-label" class="text-pulsar-text-color-default">Uploading assets</span>
-						<span class="font-mono text-xs text-pulsar-text-color-subtle">{{ value() }}%</span>
+						<span id="prog-label" class="text-forge-text-color-default">Uploading assets</span>
+						<span class="font-mono text-xs text-forge-text-color-subtle">{{ value() }}%</span>
 					</div>
 					<hlm-progress id="prog-determinate" [value]="value()" aria-labelledby="prog-label" />
 					<div class="flex gap-2">
@@ -23,7 +23,7 @@ import { DocsPreview } from '../../shared/docs';
 				</div>
 
 				<div class="flex flex-col gap-2">
-					<span class="text-sm text-pulsar-text-color-default">Connecting — size unknown</span>
+					<span class="text-sm text-forge-text-color-default">Connecting — size unknown</span>
 					<hlm-progress id="prog-indeterminate" [value]="null" aria-label="Connecting" />
 				</div>
 			</div>

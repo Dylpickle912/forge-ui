@@ -101,7 +101,7 @@ export class HlmFormField {
 	});
 
 	protected readonly messageClass = computed(() =>
-		hlm('text-xs leading-relaxed', this.message() ? 'text-pulsar-error-text' : 'text-pulsar-text-color-subtle'),
+		hlm('text-xs leading-relaxed', this.message() ? 'text-forge-error-text' : 'text-forge-text-color-subtle'),
 	);
 
 	/** Published to the projected control through BRN_FORM_FIELD_STATE. */

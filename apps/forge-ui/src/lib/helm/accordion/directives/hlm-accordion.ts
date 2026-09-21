@@ -27,7 +27,7 @@ import { hlm } from '../../../helpers/hlm';
 export class HlmAccordion {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
-		hlm('flex w-full flex-col divide-y divide-pulsar-border-color-subtle', this.userClass()),
+		hlm('flex w-full flex-col divide-y divide-forge-border-color-subtle', this.userClass()),
 	);
 }
 
@@ -64,8 +64,8 @@ export class HlmAccordionTrigger {
 	protected readonly computedClass = computed(() =>
 		hlm(
 			[
-				'flex w-full cursor-pointer items-center justify-between gap-2 rounded-pulsar-default',
-				'py-3 text-start text-sm font-medium text-pulsar-text-color-default',
+				'flex w-full cursor-pointer items-center justify-between gap-2 rounded-forge-default',
+				'py-3 text-start text-sm font-medium text-forge-text-color-default',
 				'hover:underline',
 				'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
 				'[&_[data-chevron]]:shrink-0 [&_[data-chevron]]:transition-transform [&_[data-chevron]]:duration-150',
@@ -89,6 +89,6 @@ export class HlmAccordionTrigger {
 export class HlmAccordionContent {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
-		hlm('pb-3 text-sm text-pulsar-text-color-subtle', this.userClass()),
+		hlm('pb-3 text-sm text-forge-text-color-subtle', this.userClass()),
 	);
 }

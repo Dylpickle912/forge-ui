@@ -17,16 +17,16 @@ import { ELEMENT_INDEX } from '../../shared/docs-registry';
 			<div class="flex flex-col gap-2">
 				<div class="flex items-baseline gap-2">
 					<span class="size-1.5 shrink-0 rounded-full" [class]="bucket.meta.dot"></span>
-					<h3 class="m-0 text-[13px] font-medium text-pulsar-text-color-strong">{{ bucket.meta.label }}</h3>
-					<span class="font-mono text-xs text-pulsar-text-color-subtle">{{ bucket.items.length }}</span>
-					<span class="text-xs text-pulsar-text-color-subtle">{{ bucket.meta.meaning }}</span>
+					<h3 class="m-0 text-[13px] font-medium text-forge-text-color-strong">{{ bucket.meta.label }}</h3>
+					<span class="font-mono text-xs text-forge-text-color-subtle">{{ bucket.items.length }}</span>
+					<span class="text-xs text-forge-text-color-subtle">{{ bucket.meta.meaning }}</span>
 				</div>
 				<div class="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-2">
 					@for (doc of bucket.items; track doc.id) {
 						<a
 							[routerLink]="'/' + doc.id"
 							[title]="doc.title + ' — ' + bucket.meta.label"
-							class="flex items-center justify-between gap-2 rounded-pulsar-default border border-pulsar-border-color-subtle bg-pulsar-background-color-default px-3 py-2.5 font-mono text-[13px] text-pulsar-text-color-default no-underline hover:border-pulsar-border-color-strong"
+							class="flex items-center justify-between gap-2 rounded-forge-default border border-forge-border-color-subtle bg-forge-background-color-default px-3 py-2.5 font-mono text-[13px] text-forge-text-color-default no-underline hover:border-forge-border-color-strong"
 						>
 							<span class="truncate">{{ doc.id }}</span>
 							<span class="size-1.5 shrink-0 rounded-full" [class]="bucket.meta.dot"></span>

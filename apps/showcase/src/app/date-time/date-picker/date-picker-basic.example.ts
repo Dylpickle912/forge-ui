@@ -12,7 +12,7 @@ import { DocsPreview } from '../../shared/docs';
 			<div class="flex flex-col gap-1.5">
 				<label hlmLabel for="dp-starts">Starts on</label>
 				<hlm-date-picker id="dp-starts" [(value)]="date" />
-				<span class="font-mono text-xs text-pulsar-text-color-subtle">
+				<span class="font-mono text-xs text-forge-text-color-subtle">
 					value = {{ date() ? iso(date()!) : 'null' }}
 				</span>
 			</div>

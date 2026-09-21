@@ -13,7 +13,7 @@ import { DocsPreview } from '../../shared/docs';
 	template: `
 		<docs-preview layout="start">
 			<div class="flex flex-col gap-2">
-				<span class="text-xs tracking-[0.08em] uppercase text-pulsar-text-color-subtle">
+				<span class="text-xs tracking-[0.08em] uppercase text-forge-text-color-subtle">
 					weekdays only, next 3 months
 				</span>
 				<hlm-calendar
@@ -26,7 +26,7 @@ import { DocsPreview } from '../../shared/docs';
 			</div>
 
 			<div class="flex flex-col gap-2">
-				<span class="text-xs tracking-[0.08em] uppercase text-pulsar-text-color-subtle">
+				<span class="text-xs tracking-[0.08em] uppercase text-forge-text-color-subtle">
 					week starts Sunday
 				</span>
 				<hlm-calendar id="cal-sunday" [weekStartsOn]="0" [(value)]="other" />

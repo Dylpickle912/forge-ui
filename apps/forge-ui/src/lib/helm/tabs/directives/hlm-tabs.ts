@@ -35,8 +35,8 @@ export class HlmTabs {
 export const tabListVariants = cva('flex gap-1', {
 	variants: {
 		orientation: {
-			horizontal: 'flex-row border-b border-pulsar-border-color-subtle',
-			vertical: 'flex-col border-e border-pulsar-border-color-subtle pe-2',
+			horizontal: 'flex-row border-b border-forge-border-color-subtle',
+			vertical: 'flex-col border-e border-forge-border-color-subtle pe-2',
 		},
 	},
 	defaultVariants: {
@@ -67,20 +67,20 @@ export class HlmTabList {
 export const tabVariants = cva(
 	[
 		'relative inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap',
-		'px-3 py-1.5 text-sm font-medium text-pulsar-text-color-subtle',
-		'hover:text-pulsar-text-color-default',
-		'data-[state=active]:text-pulsar-text-color-strong',
+		'px-3 py-1.5 text-sm font-medium text-forge-text-color-subtle',
+		'hover:text-forge-text-color-default',
+		'data-[state=active]:text-forge-text-color-strong',
 		'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
 		// The active marker sits on the element rather than on a moving indicator, so a tab
 		// that is scrolled into view is already marked instead of waiting for a transition.
-		'after:absolute after:bg-pulsar-primary after:opacity-0 data-[state=active]:after:opacity-100',
+		'after:absolute after:bg-forge-primary after:opacity-0 data-[state=active]:after:opacity-100',
 		FOCUS_OUTLINE,
 	].join(' '),
 	{
 		variants: {
 			orientation: {
-				horizontal: 'rounded-t-pulsar-default after:inset-x-0 after:-bottom-px after:h-0.5',
-				vertical: 'rounded-s-pulsar-default justify-start after:inset-y-0 after:-end-2 after:w-0.5',
+				horizontal: 'rounded-t-forge-default after:inset-x-0 after:-bottom-px after:h-0.5',
+				vertical: 'rounded-s-forge-default justify-start after:inset-y-0 after:-end-2 after:w-0.5',
 			},
 		},
 		defaultVariants: {
@@ -119,6 +119,6 @@ export class HlmTab {
 export class HlmTabPanel {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
-		hlm('flex-1 text-sm text-pulsar-text-color-default focus-visible:outline-none', this.userClass()),
+		hlm('flex-1 text-sm text-forge-text-color-default focus-visible:outline-none', this.userClass()),
 	);
 }

@@ -14,7 +14,7 @@ import { DocsPreview } from '../../shared/docs';
 		<docs-preview>
 			<div class="flex w-full flex-col gap-8">
 				<div class="flex flex-col gap-2">
-					<h3 class="m-0 text-xs tracking-[0.08em] uppercase text-pulsar-text-color-subtle">
+					<h3 class="m-0 text-xs tracking-[0.08em] uppercase text-forge-text-color-subtle">
 						manual activation
 					</h3>
 					<div hlmTabs id="tabs-manual" activationMode="manual" [(value)]="report">
@@ -30,7 +30,7 @@ import { DocsPreview } from '../../shared/docs';
 				</div>
 
 				<div class="flex flex-col gap-2">
-					<h3 class="m-0 text-xs tracking-[0.08em] uppercase text-pulsar-text-color-subtle">vertical</h3>
+					<h3 class="m-0 text-xs tracking-[0.08em] uppercase text-forge-text-color-subtle">vertical</h3>
 					<div hlmTabs id="tabs-vertical" orientation="vertical" [(value)]="section">
 						<div hlmTabList orientation="vertical">
 							<button hlmTab id="tab-general" orientation="vertical" value="general">General</button>

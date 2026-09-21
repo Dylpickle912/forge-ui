@@ -9,9 +9,9 @@ import { hlm } from '../../../helpers/hlm';
 export const radioVariants = cva(
 	[
 		'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full border p-0',
-		'border-pulsar-border-color-strong bg-pulsar-background-color-default text-pulsar-primary',
-		'data-[state=checked]:border-pulsar-primary',
-		'data-[disabled]:cursor-not-allowed data-[disabled]:border-pulsar-border-color-subtle data-[disabled]:bg-pulsar-background-color-disabled data-[disabled]:text-pulsar-text-color-disabled',
+		'border-forge-border-color-strong bg-forge-background-color-default text-forge-primary',
+		'data-[state=checked]:border-forge-primary',
+		'data-[disabled]:cursor-not-allowed data-[disabled]:border-forge-border-color-subtle data-[disabled]:bg-forge-background-color-disabled data-[disabled]:text-forge-text-color-disabled',
 		FOCUS_OUTLINE,
 	].join(' '),
 	{
@@ -22,7 +22,7 @@ export const radioVariants = cva(
 				lg: 'size-5',
 			},
 			error: {
-				true: 'border-pulsar-error-text focus-visible:outline-pulsar-error',
+				true: 'border-forge-error-text focus-visible:outline-forge-error',
 				false: '',
 			},
 		},

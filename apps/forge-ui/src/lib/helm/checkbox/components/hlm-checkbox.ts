@@ -8,12 +8,12 @@ import { hlm } from '../../../helpers/hlm';
 
 export const checkboxVariants = cva(
 	[
-		'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-pulsar-default border p-0',
-		'border-pulsar-border-color-strong bg-pulsar-background-color-default text-pulsar-primary-background-text',
-		'data-[state=checked]:border-pulsar-primary data-[state=checked]:bg-pulsar-primary',
-		'data-[state=indeterminate]:border-pulsar-primary data-[state=indeterminate]:bg-pulsar-primary',
-		'data-[disabled]:cursor-not-allowed data-[disabled]:border-pulsar-border-color-subtle data-[disabled]:bg-pulsar-background-color-disabled data-[disabled]:text-pulsar-text-color-disabled',
-		'data-[disabled]:data-[state=checked]:bg-pulsar-background-color-disabled',
+		'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-forge-default border p-0',
+		'border-forge-border-color-strong bg-forge-background-color-default text-forge-primary-background-text',
+		'data-[state=checked]:border-forge-primary data-[state=checked]:bg-forge-primary',
+		'data-[state=indeterminate]:border-forge-primary data-[state=indeterminate]:bg-forge-primary',
+		'data-[disabled]:cursor-not-allowed data-[disabled]:border-forge-border-color-subtle data-[disabled]:bg-forge-background-color-disabled data-[disabled]:text-forge-text-color-disabled',
+		'data-[disabled]:data-[state=checked]:bg-forge-background-color-disabled',
 		FOCUS_OUTLINE,
 	].join(' '),
 	{
@@ -24,7 +24,7 @@ export const checkboxVariants = cva(
 				lg: 'size-5',
 			},
 			error: {
-				true: 'border-pulsar-error-text focus-visible:outline-pulsar-error',
+				true: 'border-forge-error-text focus-visible:outline-forge-error',
 				false: '',
 			},
 		},

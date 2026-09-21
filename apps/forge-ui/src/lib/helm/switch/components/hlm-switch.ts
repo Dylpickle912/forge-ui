@@ -9,9 +9,9 @@ import { hlm } from '../../../helpers/hlm';
 export const switchVariants = cva(
 	[
 		'inline-flex shrink-0 cursor-pointer items-center rounded-full border border-transparent p-[2px]',
-		'bg-pulsar-background-color-strong transition-colors',
-		'data-[state=checked]:bg-pulsar-primary',
-		'data-[disabled]:cursor-not-allowed data-[disabled]:bg-pulsar-background-color-disabled data-[disabled]:border-pulsar-border-color-subtle',
+		'bg-forge-background-color-strong transition-colors',
+		'data-[state=checked]:bg-forge-primary',
+		'data-[disabled]:cursor-not-allowed data-[disabled]:bg-forge-background-color-disabled data-[disabled]:border-forge-border-color-subtle',
 		FOCUS_OUTLINE,
 	].join(' '),
 	{
@@ -22,7 +22,7 @@ export const switchVariants = cva(
 				lg: 'h-6 w-11',
 			},
 			error: {
-				true: 'border-pulsar-error-text focus-visible:outline-pulsar-error',
+				true: 'border-forge-error-text focus-visible:outline-forge-error',
 				false: '',
 			},
 		},
@@ -35,7 +35,7 @@ export const switchVariants = cva(
 
 /** The travelling knob. Sized off the track so the three sizes stay proportional. */
 const thumbVariants = cva(
-	'pointer-events-none block rounded-full bg-pulsar-core shadow-sm transition-transform duration-150',
+	'pointer-events-none block rounded-full bg-forge-core shadow-sm transition-transform duration-150',
 	{
 		variants: {
 			size: {

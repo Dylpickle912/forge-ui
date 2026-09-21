@@ -20,7 +20,7 @@ export class HlmCommand {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
 		hlm(
-			'flex w-full flex-col overflow-hidden rounded-pulsar-default border border-pulsar-border-color-subtle bg-pulsar-background-color-default',
+			'flex w-full flex-col overflow-hidden rounded-forge-default border border-forge-border-color-subtle bg-forge-background-color-default',
 			this.userClass(),
 		),
 	);
@@ -43,7 +43,7 @@ export class HlmCommandInput {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
 		hlm(
-			'w-full border-0 border-b border-pulsar-border-color-subtle bg-transparent px-3 py-2.5 text-sm text-pulsar-text-color-default outline-none placeholder:text-pulsar-text-color-subtle',
+			'w-full border-0 border-b border-forge-border-color-subtle bg-transparent px-3 py-2.5 text-sm text-forge-text-color-default outline-none placeholder:text-forge-text-color-subtle',
 			this.userClass(),
 		),
 	);
@@ -80,9 +80,9 @@ export class HlmCommandItem {
 	protected readonly computedClass = computed(() =>
 		hlm(
 			[
-				'flex cursor-pointer items-center gap-2 rounded-pulsar-default px-2 py-1.5 text-sm',
-				'text-pulsar-text-color-default',
-				'data-[active]:bg-pulsar-primary-background-transparent data-[active]:text-pulsar-primary-text',
+				'flex cursor-pointer items-center gap-2 rounded-forge-default px-2 py-1.5 text-sm',
+				'text-forge-text-color-default',
+				'data-[active]:bg-forge-primary-background-transparent data-[active]:text-forge-primary-text',
 				'aria-disabled:pointer-events-none aria-disabled:opacity-50',
 			].join(' '),
 			this.userClass(),
@@ -111,7 +111,7 @@ export class HlmCommandGroup {
 export class HlmCommandGroupLabel {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
-		hlm('px-2 py-1 text-xs font-medium text-pulsar-text-color-subtle', this.userClass()),
+		hlm('px-2 py-1 text-xs font-medium text-forge-text-color-subtle', this.userClass()),
 	);
 }
 
@@ -124,6 +124,6 @@ export class HlmCommandGroupLabel {
 export class HlmCommandEmpty {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
-		hlm('px-3 py-6 text-center text-sm text-pulsar-text-color-subtle', this.userClass()),
+		hlm('px-3 py-6 text-center text-sm text-forge-text-color-subtle', this.userClass()),
 	);
 }

@@ -28,8 +28,8 @@ import { DocsPreview } from '../../shared/docs';
 						<span class="line-through">S</span>
 					</button>
 				</div>
-				<p class="m-0 text-sm text-pulsar-text-color-default" [class]="sampleClass()">The quick brown fox.</p>
-				<span class="font-mono text-xs text-pulsar-text-color-subtle">value = [{{ marks().join(', ') }}]</span>
+				<p class="m-0 text-sm text-forge-text-color-default" [class]="sampleClass()">The quick brown fox.</p>
+				<span class="font-mono text-xs text-forge-text-color-subtle">value = [{{ marks().join(', ') }}]</span>
 			</div>
 		</docs-preview>
 	`,

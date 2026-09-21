@@ -70,10 +70,10 @@ export class HlmPaginationLink {
 	protected readonly computedClass = computed(() =>
 		hlm(
 			[
-				'inline-flex h-8 min-w-8 cursor-pointer items-center justify-center gap-1 rounded-pulsar-default px-2',
-				'border border-transparent text-sm text-pulsar-text-color-default no-underline',
-				'hover:bg-pulsar-core-inverse/5',
-				'data-[active]:border-pulsar-border-color-default data-[active]:bg-pulsar-background-color-subtle data-[active]:font-medium',
+				'inline-flex h-8 min-w-8 cursor-pointer items-center justify-center gap-1 rounded-forge-default px-2',
+				'border border-transparent text-sm text-forge-text-color-default no-underline',
+				'hover:bg-forge-core-inverse/5',
+				'data-[active]:border-forge-border-color-default data-[active]:bg-forge-background-color-subtle data-[active]:font-medium',
 				'disabled:pointer-events-none disabled:opacity-40',
 				'aria-disabled:pointer-events-none aria-disabled:opacity-40',
 				FOCUS_OUTLINE,
@@ -100,6 +100,6 @@ export class HlmPaginationLink {
 export class HlmPaginationEllipsis {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
-		hlm('inline-flex h-8 min-w-8 select-none items-center justify-center text-pulsar-text-color-subtle', this.userClass()),
+		hlm('inline-flex h-8 min-w-8 select-none items-center justify-center text-forge-text-color-subtle', this.userClass()),
 	);
 }

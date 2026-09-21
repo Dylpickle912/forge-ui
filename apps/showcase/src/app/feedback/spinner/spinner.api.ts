@@ -24,7 +24,7 @@ import { HlmButton, HlmSpinner } from '@forge-ui';
     <hlm-spinner class="text-2xl">Loading projects</hlm-spinner>
 
     <button hlmButton color="primary" disabled>
-      <hlm-spinner class="text-pulsar-primary-background-text" />
+      <hlm-spinner class="text-forge-primary-background-text" />
       Deploying
     </button>
   \`,

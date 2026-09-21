@@ -28,7 +28,7 @@ const COLUMNS = ['Status', 'Assignee', 'Due date', 'Labels'];
 						<div hlmMenuLabel>Visible columns</div>
 						@for (column of columns; track column) {
 							<button hlmMenuItem keepOpen [id]="'mk-' + column" (selected)="toggle(column)">
-								<span class="w-4 text-pulsar-primary-text">{{ visible().includes(column) ? '✓' : '' }}</span>
+								<span class="w-4 text-forge-primary-text">{{ visible().includes(column) ? '✓' : '' }}</span>
 								{{ column }}
 							</button>
 						}
@@ -38,7 +38,7 @@ const COLUMNS = ['Status', 'Assignee', 'Due date', 'Labels'];
 				<button hlmButton appearance="outline" id="mk-trigger" [brnMenuTriggerFor]="columnsMenu">
 					Columns
 				</button>
-				<span class="font-mono text-xs text-pulsar-text-color-subtle">[{{ visible().join(', ') }}]</span>
+				<span class="font-mono text-xs text-forge-text-color-subtle">[{{ visible().join(', ') }}]</span>
 			</div>
 		</docs-preview>
 	`,

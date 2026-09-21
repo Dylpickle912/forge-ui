@@ -7,10 +7,10 @@ import { hlm } from '../../../helpers/hlm';
 
 export const toggleVariants = cva(
 	[
-		'inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-pulsar-default',
-		'text-sm font-medium whitespace-nowrap text-pulsar-text-color-default',
-		'hover:bg-pulsar-core-inverse/5',
-		'data-[state=on]:bg-pulsar-primary-background-transparent data-[state=on]:text-pulsar-primary-text',
+		'inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-forge-default',
+		'text-sm font-medium whitespace-nowrap text-forge-text-color-default',
+		'hover:bg-forge-core-inverse/5',
+		'data-[state=on]:bg-forge-primary-background-transparent data-[state=on]:text-forge-primary-text',
 		'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
 		FOCUS_OUTLINE,
 	].join(' '),
@@ -18,7 +18,7 @@ export const toggleVariants = cva(
 		variants: {
 			appearance: {
 				ghost: 'border border-transparent',
-				outline: 'border border-pulsar-border-color-default data-[state=on]:border-pulsar-primary',
+				outline: 'border border-forge-border-color-default data-[state=on]:border-forge-primary',
 			},
 			size: {
 				default: 'h-8 min-w-8 px-2.5',

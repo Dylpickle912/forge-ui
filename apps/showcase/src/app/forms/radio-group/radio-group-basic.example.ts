@@ -16,7 +16,7 @@ const PLANS = [
 	template: `
 		<docs-preview>
 			<div class="flex w-full max-w-[24rem] flex-col gap-3">
-				<h3 id="rg-plan-label" class="m-0 text-sm font-medium text-pulsar-text-color-strong">Plan</h3>
+				<h3 id="rg-plan-label" class="m-0 text-sm font-medium text-forge-text-color-strong">Plan</h3>
 				<hlm-radio-group [(value)]="plan" aria-labelledby="rg-plan-label">
 					@for (option of plans; track option.value) {
 						<div class="flex items-start gap-2.5">
@@ -30,12 +30,12 @@ const PLANS = [
 								<label hlmLabel [for]="'rg-' + option.value" [disabled]="!!option.disabled">
 									{{ option.label }}
 								</label>
-								<span class="text-xs text-pulsar-text-color-subtle">{{ option.hint }}</span>
+								<span class="text-xs text-forge-text-color-subtle">{{ option.hint }}</span>
 							</div>
 						</div>
 					}
 				</hlm-radio-group>
-				<span class="font-mono text-xs text-pulsar-text-color-subtle">value = {{ plan() }}</span>
+				<span class="font-mono text-xs text-forge-text-color-subtle">value = {{ plan() }}</span>
 			</div>
 		</docs-preview>
 	`,

@@ -13,7 +13,7 @@ import { DocsPreview } from '../../shared/docs';
 			<button hlmButton color="primary">default · 32px</button>
 			<button hlmButton color="primary" size="lg">lg · 40px</button>
 
-			<span class="h-7 w-px bg-pulsar-border-color-subtle"></span>
+			<span class="h-7 w-px bg-forge-border-color-subtle"></span>
 
 			<button hlmButton appearance="outline" size="icon-sm" aria-label="Icon button, small">
 				<span class="block size-2 rounded-[1px] bg-current"></span>

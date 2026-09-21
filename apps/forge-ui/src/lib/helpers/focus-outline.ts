@@ -9,8 +9,8 @@
  * and render no focus indicator at all, however wide the outline is.
  */
 export const FOCUS_OUTLINE =
-	'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-pulsar-primary';
+	'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-forge-primary';
 
 /** Same indicator, tinted for a control that is in an error state. */
 export const FOCUS_OUTLINE_ERROR =
-	'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-pulsar-error';
+	'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-forge-error';

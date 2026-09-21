@@ -63,18 +63,18 @@ export class HlmSidebarRail implements OnDestroy {
 
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() => hlm(
-		'hover:after;bg-pulsar-border-color-default absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 transition-all ease-linear group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:left-1/2 after:w-[2px] sm:flex',
+		'hover:after;bg-forge-border-color-default absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 transition-all ease-linear group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:left-1/2 after:w-[2px] sm:flex',
 		'group-data-[side=left]:cursor-w-resize group-data-[side=right]:cursor-e-resize',
 		'[[data-side=left]_&]:-right-4 [[data-side=right]_&]:left-0',
 		'[[data-side=left]_&]:cursor-w-resize [[data-side=right]_&]:cursor-e-resize',
 		'[[data-side=left][data-state=collapsed]_&]:cursor-e-resize [[data-side=right][data-state=collapsed]_&]:cursor-w-resize',
-		'hover:group-data-[collapsible=offcanvas]:bg-pulsar-background-color-subtle group-data-[collapsible=offcanvas]:translate-x-0 group-data-[collapsible=offcanvas]:after:left-full',
+		'hover:group-data-[collapsible=offcanvas]:bg-forge-background-color-subtle group-data-[collapsible=offcanvas]:translate-x-0 group-data-[collapsible=offcanvas]:after:left-full',
 		'[[data-collapsible=offcanvas]_&]:translate-x-0',
 		'[[data-side=left][data-collapsible=offcanvas]_&]:right-auto [[data-side=left][data-collapsible=offcanvas]_&]:left-(--sidebar-width)',
 		'[[data-side=right][data-collapsible=offcanvas]_&]:left-auto [[data-side=right][data-collapsible=offcanvas]_&]:right-(--sidebar-width)',
 		'touch-none [[data-resizing]_&]:transition-none!',
 		'data-[resizing]:after:bg-core-inverse/5',
-		'focus-visible:outline-pulsar-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-none',
+		'focus-visible:outline-forge-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-none',
 		this.userClass(),
 	));
 

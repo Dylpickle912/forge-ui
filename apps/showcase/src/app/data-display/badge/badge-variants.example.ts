@@ -15,7 +15,7 @@ const COLORS: NonNullable<BadgeVariants['color']>[] = ['default', 'primary', 'su
 			<div class="flex flex-col gap-3">
 				@for (appearance of appearances; track appearance) {
 					<div class="flex flex-wrap items-center gap-2">
-						<span class="w-16 font-mono text-xs text-pulsar-text-color-subtle">{{ appearance }}</span>
+						<span class="w-16 font-mono text-xs text-forge-text-color-subtle">{{ appearance }}</span>
 						@for (color of colors; track color) {
 							<span hlmBadge [appearance]="appearance" [color]="color">{{ color }}</span>
 						}

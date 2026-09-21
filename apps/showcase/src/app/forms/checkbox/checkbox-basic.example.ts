@@ -13,7 +13,7 @@ import { DocsPreview } from '../../shared/docs';
 				<hlm-checkbox id="cb-terms" [(checked)]="accepted" />
 				<label hlmLabel for="cb-terms">I accept the terms</label>
 			</div>
-			<span class="font-mono text-xs text-pulsar-text-color-subtle">checked = {{ accepted() }}</span>
+			<span class="font-mono text-xs text-forge-text-color-subtle">checked = {{ accepted() }}</span>
 		</docs-preview>
 	`,
 })

@@ -8,9 +8,9 @@ export const itemVariants = cva('flex w-full items-center gap-3 text-start', {
 	variants: {
 		appearance: {
 			plain: '',
-			outline: 'rounded-pulsar-default border border-pulsar-border-color-subtle',
+			outline: 'rounded-forge-default border border-forge-border-color-subtle',
 			/** Separated by rules rather than boxes, for a dense list. */
-			divided: 'border-b border-pulsar-border-color-subtle last:border-b-0',
+			divided: 'border-b border-forge-border-color-subtle last:border-b-0',
 		},
 		size: {
 			default: 'px-3 py-2.5 text-sm',
@@ -18,7 +18,7 @@ export const itemVariants = cva('flex w-full items-center gap-3 text-start', {
 			lg: 'px-4 py-3 text-base',
 		},
 		interactive: {
-			true: ['cursor-pointer hover:bg-pulsar-core-inverse/5', FOCUS_OUTLINE].join(' '),
+			true: ['cursor-pointer hover:bg-forge-core-inverse/5', FOCUS_OUTLINE].join(' '),
 			false: '',
 		},
 	},
@@ -78,7 +78,7 @@ export class HlmItem {
 export class HlmItemMedia {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
-		hlm('flex shrink-0 items-center justify-center text-pulsar-text-color-subtle', this.userClass()),
+		hlm('flex shrink-0 items-center justify-center text-forge-text-color-subtle', this.userClass()),
 	);
 }
 
@@ -110,7 +110,7 @@ export class HlmItemContent {
 export class HlmItemTitle {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
-		hlm('m-0 truncate font-medium text-pulsar-text-color-strong', this.userClass()),
+		hlm('m-0 truncate font-medium text-forge-text-color-strong', this.userClass()),
 	);
 }
 
@@ -123,7 +123,7 @@ export class HlmItemTitle {
 export class HlmItemDescription {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
-		hlm('m-0 truncate text-xs text-pulsar-text-color-subtle', this.userClass()),
+		hlm('m-0 truncate text-xs text-forge-text-color-subtle', this.userClass()),
 	);
 }
 

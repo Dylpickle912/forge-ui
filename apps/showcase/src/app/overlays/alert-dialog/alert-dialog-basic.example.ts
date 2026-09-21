@@ -56,7 +56,7 @@ import { DocsPreview } from '../../shared/docs';
 				<button hlmButton color="error" id="ad-trigger" [brnDialogTriggerFor]="confirm">
 					Delete workspace
 				</button>
-				<span class="font-mono text-xs text-pulsar-text-color-subtle">answer = {{ last() }}</span>
+				<span class="font-mono text-xs text-forge-text-color-subtle">answer = {{ last() }}</span>
 			</div>
 		</docs-preview>
 	`,

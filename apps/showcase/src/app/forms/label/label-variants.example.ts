@@ -13,13 +13,13 @@ import { DocsPreview } from '../../shared/docs';
 			<label hlmLabel color="subtle">Subtle</label>
 			<label hlmLabel color="error">Error</label>
 
-			<span class="h-4 w-px bg-pulsar-border-color-subtle"></span>
+			<span class="h-4 w-px bg-forge-border-color-subtle"></span>
 
 			<label hlmLabel size="sm">Small</label>
 			<label hlmLabel>Default</label>
 			<label hlmLabel size="lg">Large</label>
 
-			<span class="h-4 w-px bg-pulsar-border-color-subtle"></span>
+			<span class="h-4 w-px bg-forge-border-color-subtle"></span>
 
 			<label hlmLabel>Required <span data-required aria-hidden="true">*</span></label>
 		</docs-preview>

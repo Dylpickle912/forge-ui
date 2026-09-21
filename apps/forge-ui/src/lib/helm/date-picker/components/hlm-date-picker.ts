@@ -39,7 +39,7 @@ import { hlm } from '../../../helpers/hlm';
 		<brn-popover #popover side="bottom" align="start" [sideOffset]="6">
 			<div
 				*brnPopoverContent
-				class="overflow-hidden rounded-pulsar-default bg-pulsar-popover-background-color shadow-md outline outline-pulsar-border-color-default"
+				class="overflow-hidden rounded-forge-default bg-forge-popover-background-color shadow-md outline outline-forge-border-color-default"
 			>
 				<hlm-calendar
 					[value]="picker.value()"
@@ -61,10 +61,10 @@ import { hlm } from '../../../helpers/hlm';
 			[attr.aria-label]="ariaLabel()"
 			[brnPopoverTriggerFor]="popover"
 		>
-			<span [class]="picker.label() ? '' : 'text-pulsar-text-color-subtle'">
+			<span [class]="picker.label() ? '' : 'text-forge-text-color-subtle'">
 				{{ picker.label() ?? placeholder() }}
 			</span>
-			<span aria-hidden="true" class="text-pulsar-text-color-subtle">▾</span>
+			<span aria-hidden="true" class="text-forge-text-color-subtle">▾</span>
 		</button>
 	`,
 })

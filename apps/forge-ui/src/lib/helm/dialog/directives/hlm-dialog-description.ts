@@ -12,5 +12,5 @@ import { hlm } from '../../../helpers/hlm';
 })
 export class HlmDialogDescription {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
-	protected readonly computedClass = computed(() => hlm('text-pulsar-text-color-subtle text-sm', this.userClass()));
+	protected readonly computedClass = computed(() => hlm('text-forge-text-color-subtle text-sm', this.userClass()));
 }

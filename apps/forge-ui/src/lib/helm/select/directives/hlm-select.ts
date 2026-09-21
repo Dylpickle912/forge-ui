@@ -10,10 +10,10 @@ import { hlm } from '../../../helpers/hlm';
 
 export const selectTriggerVariants = cva(
 	[
-		'flex w-full cursor-pointer items-center justify-between gap-2 rounded-pulsar-default border',
-		'border-pulsar-border-color-default bg-pulsar-background-color-default text-start text-pulsar-text-color-default',
-		'hover:border-pulsar-border-color-strong',
-		'data-[disabled]:cursor-not-allowed data-[disabled]:border-pulsar-border-color-subtle data-[disabled]:bg-pulsar-background-color-disabled data-[disabled]:text-pulsar-text-color-disabled',
+		'flex w-full cursor-pointer items-center justify-between gap-2 rounded-forge-default border',
+		'border-forge-border-color-default bg-forge-background-color-default text-start text-forge-text-color-default',
+		'hover:border-forge-border-color-strong',
+		'data-[disabled]:cursor-not-allowed data-[disabled]:border-forge-border-color-subtle data-[disabled]:bg-forge-background-color-disabled data-[disabled]:text-forge-text-color-disabled',
 		FOCUS_OUTLINE,
 	].join(' '),
 	{
@@ -24,7 +24,7 @@ export const selectTriggerVariants = cva(
 				lg: 'h-10 px-3 text-base',
 			},
 			error: {
-				true: 'border-pulsar-error-text hover:border-pulsar-error-text focus-visible:outline-pulsar-error',
+				true: 'border-forge-error-text hover:border-forge-error-text focus-visible:outline-forge-error',
 				false: '',
 			},
 		},
@@ -83,7 +83,7 @@ export class HlmSelectContent {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
 		hlm(
-			'flex max-h-[16rem] min-w-[8rem] max-w-screen flex-col gap-0.5 overflow-auto rounded-pulsar-default bg-pulsar-popover-background-color p-1 text-pulsar-popover-foreground-color shadow-md outline outline-pulsar-border-color-default',
+			'flex max-h-[16rem] min-w-[8rem] max-w-screen flex-col gap-0.5 overflow-auto rounded-forge-default bg-forge-popover-background-color p-1 text-forge-popover-foreground-color shadow-md outline outline-forge-border-color-default',
 			this.userClass(),
 		),
 	);
@@ -103,9 +103,9 @@ export class HlmSelectOption {
 	protected readonly computedClass = computed(() =>
 		hlm(
 			[
-				'flex w-full cursor-pointer items-center gap-2 rounded-pulsar-default px-2 py-1.5 text-start text-sm',
-				'text-pulsar-popover-foreground-color',
-				'focus:bg-pulsar-primary-background-transparent focus:text-pulsar-primary-text',
+				'flex w-full cursor-pointer items-center gap-2 rounded-forge-default px-2 py-1.5 text-start text-sm',
+				'text-forge-popover-foreground-color',
+				'focus:bg-forge-primary-background-transparent focus:text-forge-primary-text',
 				'data-[state=checked]:font-medium',
 				'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
 				FOCUS_OUTLINE,

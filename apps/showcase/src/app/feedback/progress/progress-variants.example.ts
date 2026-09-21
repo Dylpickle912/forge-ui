@@ -14,16 +14,16 @@ import { DocsPreview } from '../../shared/docs';
 				<hlm-progress id="prog-md" [value]="55" aria-label="Default" />
 				<hlm-progress id="prog-lg" size="lg" [value]="80" aria-label="Large" />
 
-				<div class="h-px w-full bg-pulsar-border-color-subtle"></div>
+				<div class="h-px w-full bg-forge-border-color-subtle"></div>
 
 				<hlm-progress color="success" [value]="100" aria-label="Complete" />
 				<hlm-progress color="warning" [value]="92" aria-label="Nearly at your limit" />
 				<hlm-progress id="prog-error" color="error" [value]="41" aria-label="Stalled" />
 
-				<div class="h-px w-full bg-pulsar-border-color-subtle"></div>
+				<div class="h-px w-full bg-forge-border-color-subtle"></div>
 
 				<div class="flex flex-col gap-1.5">
-					<span class="text-sm text-pulsar-text-color-default">Step 7 of 12</span>
+					<span class="text-sm text-forge-text-color-default">Step 7 of 12</span>
 					<hlm-progress
 						id="prog-steps"
 						[value]="7"

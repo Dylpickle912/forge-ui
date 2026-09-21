@@ -22,7 +22,7 @@ import { HlmScrollArea } from '@forge-ui';
   imports: [HlmScrollArea],
   template: \`
     <!-- it needs a height; a scroll area with no constraint has nothing to scroll -->
-    <div hlmScrollArea class="h-48 rounded-pulsar-default border p-4">
+    <div hlmScrollArea class="h-48 rounded-forge-default border p-4">
       <!-- a long list -->
     </div>
 

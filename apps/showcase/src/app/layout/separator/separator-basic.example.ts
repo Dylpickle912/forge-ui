@@ -11,13 +11,13 @@ import { DocsPreview } from '../../shared/docs';
 		<docs-preview>
 			<div class="flex w-full max-w-[26rem] flex-col gap-4">
 				<div>
-					<h4 class="m-0 text-sm font-medium text-pulsar-text-color-strong">Forge UI</h4>
-					<p class="m-0 text-sm text-pulsar-text-color-subtle">An Angular component library.</p>
+					<h4 class="m-0 text-sm font-medium text-forge-text-color-strong">Forge UI</h4>
+					<p class="m-0 text-sm text-forge-text-color-subtle">An Angular component library.</p>
 				</div>
 
 				<div hlmSeparator id="sep-decorative"></div>
 
-				<div class="flex h-5 items-center gap-3 text-sm text-pulsar-text-color-default">
+				<div class="flex h-5 items-center gap-3 text-sm text-forge-text-color-default">
 					<span>Docs</span>
 					<div hlmSeparator orientation="vertical" id="sep-vertical"></div>
 					<span>Source</span>
@@ -27,7 +27,7 @@ import { DocsPreview } from '../../shared/docs';
 
 				<div hlmSeparator [decorative]="false" id="sep-semantic"></div>
 
-				<p class="m-0 text-xs text-pulsar-text-color-subtle">
+				<p class="m-0 text-xs text-forge-text-color-subtle">
 					The rule above is semantic — it separates the description from the actions.
 				</p>
 			</div>

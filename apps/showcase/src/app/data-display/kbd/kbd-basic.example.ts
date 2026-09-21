@@ -9,7 +9,7 @@ import { DocsPreview } from '../../shared/docs';
 	imports: [HlmKbd, HlmKbdGroup, DocsPreview],
 	template: `
 		<docs-preview>
-			<div class="flex flex-col gap-4 text-sm text-pulsar-text-color-default">
+			<div class="flex flex-col gap-4 text-sm text-forge-text-color-default">
 				<div class="flex items-center gap-2">
 					Press <kbd hlmKbd id="kbd-esc">Esc</kbd> to close.
 				</div>

@@ -21,11 +21,11 @@ import { HlmAspectRatio } from '@forge-ui';
   selector: 'app-demo',
   imports: [HlmAspectRatio],
   template: \`
-    <div hlmAspectRatio class="rounded-pulsar-default border">
+    <div hlmAspectRatio class="rounded-forge-default border">
       <img src="/cover.jpg" alt="" />
     </div>
 
-    <div hlmAspectRatio="1" class="rounded-pulsar-default border">
+    <div hlmAspectRatio="1" class="rounded-forge-default border">
       <img src="/avatar.jpg" alt="" />
     </div>
 

@@ -47,7 +47,7 @@ export class Demo {}`,
 	],
 	dos: [
 		'Import from the deep entry point you need so unused components tree-shake out.',
-		'Theme through the --theme-pulsar-* CSS variables rather than overriding component classes.',
+		'Theme through the --theme-forge-* CSS variables rather than overriding component classes.',
 		'Reach for the cor* core layer when you have your own design system.',
 	],
 	donts: [

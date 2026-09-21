@@ -24,8 +24,8 @@ const CASES = [
 			<div class="flex w-full max-w-[32rem] flex-col gap-2">
 				@for (item of rows; track item.label) {
 					<div class="flex items-center justify-between gap-4 text-sm">
-						<span class="text-pulsar-text-color-subtle">{{ item.label }}</span>
-						<span class="font-mono text-xs text-pulsar-text-color-default">{{ item.slots }}</span>
+						<span class="text-forge-text-color-subtle">{{ item.label }}</span>
+						<span class="font-mono text-xs text-forge-text-color-default">{{ item.slots }}</span>
 					</div>
 				}
 			</div>

@@ -25,10 +25,10 @@ import { DocsPreview } from '../../shared/docs';
 			</div>
 
 			<div hlmCard padding="none" id="card-bleed" class="overflow-hidden">
-				<div class="h-20 bg-pulsar-primary-background-transparent"></div>
+				<div class="h-20 bg-forge-primary-background-transparent"></div>
 				<div class="flex flex-col gap-1 p-4">
 					<h3 hlmCardTitle>padding="none"</h3>
-					<p class="m-0 text-sm text-pulsar-text-color-subtle">For a full-bleed image above the text.</p>
+					<p class="m-0 text-sm text-forge-text-color-subtle">For a full-bleed image above the text.</p>
 				</div>
 			</div>
 		</docs-preview>

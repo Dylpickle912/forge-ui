@@ -13,7 +13,7 @@ import { hlm } from '../../../helpers/hlm';
 export class HlmSheetDescription {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() => hlm(
-		'text-pulsar-text-color-subtle text-sm',
+		'text-forge-text-color-subtle text-sm',
 		this.userClass(),
 	));
 }

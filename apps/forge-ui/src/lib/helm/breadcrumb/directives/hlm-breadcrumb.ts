@@ -43,7 +43,7 @@ export class HlmBreadcrumbList {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
 		hlm(
-			'm-0 flex list-none flex-wrap items-center gap-1.5 p-0 text-sm text-pulsar-text-color-subtle',
+			'm-0 flex list-none flex-wrap items-center gap-1.5 p-0 text-sm text-forge-text-color-subtle',
 			this.userClass(),
 		),
 	);
@@ -75,8 +75,8 @@ export class HlmBreadcrumbLink {
 	protected readonly computedClass = computed(() =>
 		hlm(
 			[
-				'rounded-pulsar-default text-pulsar-text-color-subtle no-underline',
-				'hover:text-pulsar-text-color-default hover:underline',
+				'rounded-forge-default text-forge-text-color-subtle no-underline',
+				'hover:text-forge-text-color-default hover:underline',
 				FOCUS_OUTLINE,
 			].join(' '),
 			this.userClass(),
@@ -101,7 +101,7 @@ export class HlmBreadcrumbLink {
 export class HlmBreadcrumbPage {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
-		hlm('font-medium text-pulsar-text-color-strong', this.userClass()),
+		hlm('font-medium text-forge-text-color-strong', this.userClass()),
 	);
 }
 
@@ -124,7 +124,7 @@ export class HlmBreadcrumbPage {
 export class HlmBreadcrumbSeparator {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
-		hlm('select-none text-pulsar-text-color-subtle', this.userClass()),
+		hlm('select-none text-forge-text-color-subtle', this.userClass()),
 	);
 }
 
@@ -145,6 +145,6 @@ export class HlmBreadcrumbSeparator {
 export class HlmBreadcrumbEllipsis {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
-		hlm('inline-flex select-none items-center text-pulsar-text-color-subtle', this.userClass()),
+		hlm('inline-flex select-none items-center text-forge-text-color-subtle', this.userClass()),
 	);
 }

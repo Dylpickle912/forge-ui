@@ -43,7 +43,7 @@ import { NgTemplateOutlet } from '@angular/common';
 					data-slot="sidebar"
 					data-sidebar="sidebar"
 					data-mobile="true"
-					class="bg-pulsar-background-color-subtle text-pulsar-text-color-default h-[calc(100%-var(--sidebar-distance-from-top)-var(--sidebar-distance-from-bottom))] top-(--sidebar-distance-from-top) w-(--sidebar-width) []&>button]:hidden p-2"
+					class="bg-forge-background-color-subtle text-forge-text-color-default h-[calc(100%-var(--sidebar-distance-from-top)-var(--sidebar-distance-from-bottom))] top-(--sidebar-distance-from-top) w-(--sidebar-width) []&>button]:hidden p-2"
 					[style.--sidebar-width]="sidebarService.sidebarWidth()"
 					[style.--sidebar-distance-from-top]="distanceFromTop"
 					[style.--sidebar-distance-from-bottom]="distanceFromBottom">
@@ -106,7 +106,7 @@ export class HlmSidebar {
 
 	public readonly sidebarContainerClass = input<ClassValue>('');
 	protected readonly sidebarContainerComputedClass = computed(() => hlm(
-		'absolute inset=y-0 z-10 h-full w-[var(--sidebar-width)] transition-[left,right,width] duration-200 ease-linear border-pulsar-border-color-default',
+		'absolute inset=y-0 z-10 h-full w-[var(--sidebar-width)] transition-[left,right,width] duration-200 ease-linear border-forge-border-color-default',
 		'[[data-resizing]_&]:transition-none!',
 		'block top-0',
 		this.side() === 'left'
@@ -121,15 +121,15 @@ export class HlmSidebar {
 	protected readonly computedClass = computed(() => {
 		let classes: string;
 		if ((!this.isMobile() && this.collapsible() === 'none') || (this.isMobile() && this.collapsibleMobile() === 'none')) {
-			classes = 'text-pulsar-text-color-default flex h-full flex-col';
+			classes = 'text-forge-text-color-default flex h-full flex-col';
 		} else if ((!this.isMobile() && this.variant() === 'overlay') || (this.isMobile() && this.variantMobile() === 'overlay')) {
-			classes = 'block text-pulsar-text-color-default group peer';
+			classes = 'block text-forge-text-color-default group peer';
 		} else {
-			classes = 'text-pulsar-text-color-default group peer block';
+			classes = 'text-forge-text-color-default group peer block';
 		}
 		return hlm(
 			classes,
-			'relative h-full data-[variant=sidebar]:bg-pulsar-background-color-subtle data-[variant=floating]:bg-pulsar-background-color-subtle',
+			'relative h-full data-[variant=sidebar]:bg-forge-background-color-subtle data-[variant=floating]:bg-forge-background-color-subtle',
 			'data-[variant=floating]:absolute data-[variant=floating]:z-10',
 			this.side() === 'left' ? 'data-[variant=floating]:left-0' : 'data-[variant=floating]:right-0',
 			this.userClass(),

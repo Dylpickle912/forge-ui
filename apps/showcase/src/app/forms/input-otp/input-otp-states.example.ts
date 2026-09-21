@@ -28,7 +28,7 @@ import { DocsPreview } from '../../shared/docs';
 			<div class="flex flex-col gap-1.5">
 				<label hlmLabel for="otp-error" color="error">Incorrect code</label>
 				<hlm-input-otp id="otp-error" [length]="6" [error]="true" [value]="'123456'" ariaLabel="Code" />
-				<span class="text-xs text-pulsar-error-text">That code has expired.</span>
+				<span class="text-xs text-forge-error-text">That code has expired.</span>
 			</div>
 
 			<div class="flex flex-col gap-1.5">

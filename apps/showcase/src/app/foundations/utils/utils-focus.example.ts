@@ -16,12 +16,12 @@ import { DocsPreview } from '../../shared/docs';
 	template: `
 		<docs-preview layout="start">
 			<div class="flex flex-col gap-1.5">
-				<span class="text-xs text-pulsar-text-color-subtle">FOCUS_OUTLINE</span>
+				<span class="text-xs text-forge-text-color-subtle">FOCUS_OUTLINE</span>
 				<button type="button" [class]="good" id="utils-focus-good">Tab to me</button>
 			</div>
 
 			<div class="flex flex-col gap-1.5">
-				<span class="text-xs text-pulsar-text-color-subtle">outline-none + focus-visible:outline-2</span>
+				<span class="text-xs text-forge-text-color-subtle">outline-none + focus-visible:outline-2</span>
 				<button type="button" [class]="bad" id="utils-focus-bad">Then me</button>
 			</div>
 		</docs-preview>
@@ -29,11 +29,11 @@ import { DocsPreview } from '../../shared/docs';
 })
 export class UtilsFocusExample {
 	private readonly base =
-		'h-8 cursor-pointer rounded-pulsar-default border border-pulsar-border-color-default bg-pulsar-background-color-default px-3 text-sm text-pulsar-text-color-default';
+		'h-8 cursor-pointer rounded-forge-default border border-forge-border-color-default bg-forge-background-color-default px-3 text-sm text-forge-text-color-default';
 
 	protected readonly good = hlm(this.base, FOCUS_OUTLINE);
 	protected readonly bad = hlm(
 		this.base,
-		'outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pulsar-primary',
+		'outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-primary',
 	);
 }

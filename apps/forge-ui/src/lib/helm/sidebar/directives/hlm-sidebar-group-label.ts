@@ -13,7 +13,7 @@ import { hlm } from '../../../helpers/hlm';
 export class HlmSidebarGroupLabel {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() => hlm(
-		'text-pulsar-text-color-subtle outline-pulsar-primary flex h-8 shrink-0 items-center rounded-pulsar-default px-2 text-xs font-medium transition-[margin,opa] duration-200 ease-linear focus-visible:outline-2',
+		'text-forge-text-color-subtle outline-forge-primary flex h-8 shrink-0 items-center rounded-forge-default px-2 text-xs font-medium transition-[margin,opa] duration-200 ease-linear focus-visible:outline-2',
 		'group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 group-data-[collapsible=icon]:-z-1',
 		this.userClass(),
 	));

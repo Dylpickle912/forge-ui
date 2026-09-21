@@ -30,7 +30,7 @@ import { DocsPreview } from '../../shared/docs';
 			<div class="flex flex-col gap-1.5">
 				<label hlmLabel for="dp-error" color="error">Required</label>
 				<hlm-date-picker id="dp-error" [error]="true" placeholder="No date chosen" />
-				<span class="text-xs text-pulsar-error-text">Pick a start date.</span>
+				<span class="text-xs text-forge-error-text">Pick a start date.</span>
 			</div>
 
 			<div class="flex flex-col gap-1.5">

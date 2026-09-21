@@ -52,7 +52,7 @@ import { hlm } from '../../../helpers/hlm';
 
 			<!-- aria-live so paging with the buttons is announced; the grid's own label repeats
 			     it for anyone arrowing across a month boundary. -->
-			<div class="text-sm font-medium text-pulsar-text-color-strong" aria-live="polite">
+			<div class="text-sm font-medium text-forge-text-color-strong" aria-live="polite">
 				{{ calendar.monthLabel() }}
 			</div>
 
@@ -73,7 +73,7 @@ import { hlm } from '../../../helpers/hlm';
 					@for (day of calendar.weekdays(); track $index) {
 						<th
 							scope="col"
-							class="size-8 text-center text-xs font-normal text-pulsar-text-color-subtle"
+							class="size-8 text-center text-xs font-normal text-forge-text-color-subtle"
 							[attr.abbr]="day"
 						>
 							{{ day }}
@@ -114,14 +114,14 @@ export class HlmCalendar {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
 		hlm(
-			'inline-block rounded-pulsar-default border border-pulsar-border-color-subtle bg-pulsar-background-color-default p-3',
+			'inline-block rounded-forge-default border border-forge-border-color-subtle bg-forge-background-color-default p-3',
 			this.userClass(),
 		),
 	);
 
 	protected readonly navClass = computed(() =>
 		hlm(
-			'inline-flex size-7 cursor-pointer items-center justify-center rounded-pulsar-default border border-pulsar-border-color-default text-pulsar-text-color-default hover:bg-pulsar-core-inverse/5 disabled:pointer-events-none disabled:opacity-50',
+			'inline-flex size-7 cursor-pointer items-center justify-center rounded-forge-default border border-forge-border-color-default text-forge-text-color-default hover:bg-forge-core-inverse/5 disabled:pointer-events-none disabled:opacity-50',
 			FOCUS_OUTLINE,
 		),
 	);
@@ -142,18 +142,18 @@ export class HlmCalendar {
 
 	protected dayClass(inMonth: boolean, selected: boolean, isToday: boolean): string {
 		return hlm(
-			'inline-flex size-8 cursor-pointer items-center justify-center rounded-pulsar-default text-sm',
-			'hover:bg-pulsar-core-inverse/5',
+			'inline-flex size-8 cursor-pointer items-center justify-center rounded-forge-default text-sm',
+			'hover:bg-forge-core-inverse/5',
 			'disabled:pointer-events-none disabled:opacity-40',
 			FOCUS_OUTLINE,
 			'focus-visible:outline-offset-[-2px]',
 			// Days borrowed from the neighbouring months stay visible but recede, so the month
 			// being shown still reads as a block.
-			inMonth ? 'text-pulsar-text-color-default' : 'text-pulsar-text-color-subtle',
+			inMonth ? 'text-forge-text-color-default' : 'text-forge-text-color-subtle',
 			// Today is marked with an underline rather than a fill, so it cannot be mistaken for
 			// the selection when both land on the same day.
-			isToday && !selected ? 'font-medium underline decoration-pulsar-primary underline-offset-4' : '',
-			selected ? 'bg-pulsar-primary text-pulsar-primary-background-text hover:bg-pulsar-primary' : '',
+			isToday && !selected ? 'font-medium underline decoration-forge-primary underline-offset-4' : '',
+			selected ? 'bg-forge-primary text-forge-primary-background-text hover:bg-forge-primary' : '',
 		);
 	}
 

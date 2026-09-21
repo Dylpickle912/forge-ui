@@ -32,7 +32,7 @@ export class HlmHoverCardContent {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
 		hlm(
-			'flex w-64 max-w-screen flex-col gap-2 rounded-pulsar-default bg-pulsar-popover-background-color p-4 text-sm text-pulsar-popover-foreground-color shadow-md outline outline-pulsar-border-color-default',
+			'flex w-64 max-w-screen flex-col gap-2 rounded-forge-default bg-forge-popover-background-color p-4 text-sm text-forge-popover-foreground-color shadow-md outline outline-forge-border-color-default',
 			this.userClass(),
 		),
 	);

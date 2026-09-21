@@ -38,7 +38,7 @@ import { DocsPreview } from '../../shared/docs';
 		<docs-preview>
 			<article class="w-full max-w-[42rem]">
 				<h1 hlmH1 id="ty-h1">Forge UI</h1>
-				<p hlmLead id="ty-lead">An Angular component library in two layers, built on the Pulsar tokens.</p>
+				<p hlmLead id="ty-lead">An Angular component library in two layers, built on the Forge tokens.</p>
 
 				<h2 hlmH2 id="ty-h2">Installing</h2>
 				<p hlmP>

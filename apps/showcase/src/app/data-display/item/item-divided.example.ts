@@ -26,7 +26,7 @@ const ISSUES = [
 	template: `
 		<docs-preview>
 			<ul
-				class="m-0 flex w-full max-w-[30rem] list-none flex-col rounded-pulsar-default border border-pulsar-border-color-subtle p-0"
+				class="m-0 flex w-full max-w-[30rem] list-none flex-col rounded-forge-default border border-forge-border-color-subtle p-0"
 			>
 				@for (issue of issues; track issue.id) {
 					<li hlmItem appearance="divided" [id]="'issue-' + issue.id">
@@ -34,7 +34,7 @@ const ISSUES = [
 							<a
 								hlmItemTitle
 								href="#/overview"
-								class="text-pulsar-text-color-strong no-underline hover:underline"
+								class="text-forge-text-color-strong no-underline hover:underline"
 							>
 								{{ issue.title }}
 							</a>

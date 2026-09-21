@@ -31,10 +31,10 @@ const SLIDES = [
 							hlmCarouselItem
 							[id]="'car-slide-' + slide.id"
 							[attr.aria-label]="slide.title + ', slide ' + slide.id + ' of ' + slides.length"
-							class="flex w-56 flex-col gap-1 rounded-pulsar-default border border-pulsar-border-color-subtle p-4"
+							class="flex w-56 flex-col gap-1 rounded-forge-default border border-forge-border-color-subtle p-4"
 						>
-							<span class="text-sm font-medium text-pulsar-text-color-strong">{{ slide.title }}</span>
-							<span class="text-xs text-pulsar-text-color-subtle">{{ slide.body }}</span>
+							<span class="text-sm font-medium text-forge-text-color-strong">{{ slide.title }}</span>
+							<span class="text-xs text-forge-text-color-subtle">{{ slide.body }}</span>
 						</div>
 					}
 				</div>
@@ -84,7 +84,7 @@ export class CarouselBasicExample {
 	protected dotClass(active: boolean): string {
 		return [
 			'size-2 cursor-pointer rounded-full border-0 p-0',
-			active ? 'bg-pulsar-primary' : 'bg-pulsar-border-color-strong',
+			active ? 'bg-forge-primary' : 'bg-forge-border-color-strong',
 		].join(' ');
 	}
 }

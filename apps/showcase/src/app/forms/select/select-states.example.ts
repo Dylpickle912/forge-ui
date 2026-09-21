@@ -42,7 +42,7 @@ import { DocsPreview } from '../../shared/docs';
 					</div>
 				</brn-select>
 				<button hlmSelectTrigger id="sel-empty" [brnSelectTriggerFor]="empty">
-					<span [class]="empty.selectedLabel() ? '' : 'text-pulsar-text-color-subtle'">
+					<span [class]="empty.selectedLabel() ? '' : 'text-forge-text-color-subtle'">
 						{{ empty.selectedLabel() ?? 'Nothing chosen' }}
 					</span>
 				</button>
@@ -56,9 +56,9 @@ import { DocsPreview } from '../../shared/docs';
 					</div>
 				</brn-select>
 				<button hlmSelectTrigger id="sel-error" [error]="true" [brnSelectTriggerFor]="bad">
-					<span class="text-pulsar-text-color-subtle">Required</span>
+					<span class="text-forge-text-color-subtle">Required</span>
 				</button>
-				<span class="text-xs text-pulsar-error-text">Choose an option.</span>
+				<span class="text-xs text-forge-error-text">Choose an option.</span>
 			</div>
 
 			<div class="flex flex-col gap-1.5">

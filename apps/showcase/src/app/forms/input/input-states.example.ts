@@ -12,7 +12,7 @@ import { DocsPreview } from '../../shared/docs';
 			<div class="flex flex-col gap-1.5">
 				<label hlmLabel for="input-error" color="error">Email</label>
 				<input hlmInput id="input-error" [error]="true" value="not-an-email" />
-				<span class="text-xs text-pulsar-error-text">Enter a valid email address.</span>
+				<span class="text-xs text-forge-error-text">Enter a valid email address.</span>
 			</div>
 			<div class="flex flex-col gap-1.5">
 				<label hlmLabel for="input-disabled" disabled>Billing plan</label>

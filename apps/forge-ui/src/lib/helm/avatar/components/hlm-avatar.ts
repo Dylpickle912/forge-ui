@@ -5,7 +5,7 @@ import { BrnAvatar, BrnAvatarFallback, BrnAvatarImage } from '../../../brain/ava
 import { hlm } from '../../../helpers/hlm';
 
 export const avatarVariants = cva(
-	'relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-pulsar-background-color-strong align-middle',
+	'relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-forge-background-color-strong align-middle',
 	{
 		variants: {
 			size: {
@@ -16,7 +16,7 @@ export const avatarVariants = cva(
 			},
 			shape: {
 				circle: 'rounded-full',
-				square: 'rounded-pulsar-default',
+				square: 'rounded-forge-default',
 			},
 		},
 		defaultVariants: {
@@ -86,7 +86,7 @@ export class HlmAvatarFallback {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
 		hlm(
-			'flex size-full select-none items-center justify-center font-medium text-pulsar-text-color-subtle uppercase',
+			'flex size-full select-none items-center justify-center font-medium text-forge-text-color-subtle uppercase',
 			this.userClass(),
 		),
 	);

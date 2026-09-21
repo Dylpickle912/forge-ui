@@ -103,191 +103,191 @@
 	--default-font-family: var(--font-sans);
 	--default-mono-font-family: var(--font-mono);
 
-	--theme-pulsar-font-sans: 'Roboto', sans-serif;
-	--font-sans: var(--theme-pulsar-font-sans);
+	--theme-forge-font-sans: 'Roboto', sans-serif;
+	--font-sans: var(--theme-forge-font-sans);
 
-	--theme-pulsar-core: var(--color-white);
-	--theme-pulsar-core-inverse: var(--color-black);
+	--theme-forge-core: var(--color-white);
+	--theme-forge-core-inverse: var(--color-black);
 
-	--pulsar-color-neutral-0: #fff;
-	--pulsar-color-neutral-10: #fbfafd;
-	--pulsar-color-neutral-50: #ececef;
-	--pulsar-color-neutral-100: #dcdcde;
-	--pulsar-color-neutral-200: #bfbfc3;
-	--pulsar-color-neutral-300: #a4a3a8;
-	--pulsar-color-neutral-400: #89888d;
-	--pulsar-color-neutral-500: #737278;
-	--pulsar-color-neutral-600: #626168;
-	--pulsar-color-neutral-700: #4c4b51;
-	--pulsar-color-neutral-800: #3a383f;
-	--pulsar-color-neutral-900: #28272d;
-	--pulsar-color-neutral-950: #18171d;
-	--pulsar-color-neutral-1000: #050506;
+	--forge-color-neutral-0: #fff;
+	--forge-color-neutral-10: #fbfafd;
+	--forge-color-neutral-50: #ececef;
+	--forge-color-neutral-100: #dcdcde;
+	--forge-color-neutral-200: #bfbfc3;
+	--forge-color-neutral-300: #a4a3a8;
+	--forge-color-neutral-400: #89888d;
+	--forge-color-neutral-500: #737278;
+	--forge-color-neutral-600: #626168;
+	--forge-color-neutral-700: #4c4b51;
+	--forge-color-neutral-800: #3a383f;
+	--forge-color-neutral-900: #28272d;
+	--forge-color-neutral-950: #18171d;
+	--forge-color-neutral-1000: #050506;
 
-	--theme-pulsar-background-color-default: var(--pulsar-color-neutral-0);
-	--theme-pulsar-background-color-subtle: #f1f0f3;
-	--theme-pulsar-background-color-strong: var(--pulsar-color-neutral-50);
-	--theme-pulsar-background-color-disabled: var(--pulsar-color-neutral-10);
-	--theme-pulsar-background-color-overlap: var(--pulsar-color-neutral-0);
-	--theme-pulsar-background-color-section: var(--pulsar-color-neutral-0);
+	--theme-forge-background-color-default: var(--forge-color-neutral-0);
+	--theme-forge-background-color-subtle: #f1f0f3;
+	--theme-forge-background-color-strong: var(--forge-color-neutral-50);
+	--theme-forge-background-color-disabled: var(--forge-color-neutral-10);
+	--theme-forge-background-color-overlap: var(--forge-color-neutral-0);
+	--theme-forge-background-color-section: var(--forge-color-neutral-0);
 
-	--theme-pulsar-input-background: rgba(97, 95, 255, 2.5);
-	--theme-pulsar-input-background-autofill: rgba(224, 223, 255);
+	--theme-forge-input-background: rgba(97, 95, 255, 2.5);
+	--theme-forge-input-background-autofill: rgba(224, 223, 255);
 
-	--theme-pulsar-tooltip-background-color: #36353b;
-	--theme-pulsar-tooltip-foreground-color: var(--pulsar-color-neutral-0);
+	--theme-forge-tooltip-background-color: #36353b;
+	--theme-forge-tooltip-foreground-color: var(--forge-color-neutral-0);
 
-	--theme-pulsar-popover-background-color: #f6f6f6;
-	--theme-pulsar-popover-foreground-color: var(--pulsar-color-neutral-800);
+	--theme-forge-popover-background-color: #f6f6f6;
+	--theme-forge-popover-foreground-color: var(--forge-color-neutral-800);
 
-	--theme-pulsar-border-color-default: var(--pulsar-color-neutral-200);
-	--theme-pulsar-border-color-subtle: var(--pulsar-color-neutral-100);
-	--theme-pulsar-border-color-strong: var(--pulsar-color-neutral-300);
-	--theme-pulsar-border-color-transparent: transparent;
+	--theme-forge-border-color-default: var(--forge-color-neutral-200);
+	--theme-forge-border-color-subtle: var(--forge-color-neutral-100);
+	--theme-forge-border-color-strong: var(--forge-color-neutral-300);
+	--theme-forge-border-color-transparent: transparent;
 
-	--theme-pulsar-text-color-default: var(--pulsar-color-neutral-800);
-	--theme-pulsar-text-color-subtle: var(--pulsar-color-neutral-400);
-	--theme-pulsar-text-color-strong: var(--pulsar-color-neutral-950);
-	--theme-pulsar-text-color-heading: var(--pulsar-color-neutral-950);
-	--theme-pulsar-text-color-disabled: var(--pulsar-color-neutral-400);
+	--theme-forge-text-color-default: var(--forge-color-neutral-800);
+	--theme-forge-text-color-subtle: var(--forge-color-neutral-400);
+	--theme-forge-text-color-strong: var(--forge-color-neutral-950);
+	--theme-forge-text-color-heading: var(--forge-color-neutral-950);
+	--theme-forge-text-color-disabled: var(--forge-color-neutral-400);
 
-	--theme-pulsar-content-primary: var(--color-zinc-950);
-	--theme-pulsar-content-secondary: var(--color-zinc-500);
-	--theme-pulsar-content-tertiary: var(--color-zinc-400);
-	--theme-pulsar-content-inverse-primary: var(--color-white);
-	--theme-pulsar-content-inverse-secondary: var(--color-zinc-400);
-	--theme-pulsar-content-inverse-tertiary: var(--color-zinc-500);
+	--theme-forge-content-primary: var(--color-zinc-950);
+	--theme-forge-content-secondary: var(--color-zinc-500);
+	--theme-forge-content-tertiary: var(--color-zinc-400);
+	--theme-forge-content-inverse-primary: var(--color-white);
+	--theme-forge-content-inverse-secondary: var(--color-zinc-400);
+	--theme-forge-content-inverse-tertiary: var(--color-zinc-500);
 
-	--theme-pulsar-background-primary: var(--color-white);
-	--theme-pulsar-background-secondary: var(--color-zinc-50);
-	--theme-pulsar-background-tertiary: var(--color-zinc-200);
-	--theme-pulsar-background-inverse-primary: var(--color-zinc-900);
-	--theme-pulsar-background-inverse-secondary: var(--color-zinc-800);
-	--theme-pulsar-background-inverse-tertiary: var(--color-zinc-600);
+	--theme-forge-background-primary: var(--color-white);
+	--theme-forge-background-secondary: var(--color-zinc-50);
+	--theme-forge-background-tertiary: var(--color-zinc-200);
+	--theme-forge-background-inverse-primary: var(--color-zinc-900);
+	--theme-forge-background-inverse-secondary: var(--color-zinc-800);
+	--theme-forge-background-inverse-tertiary: var(--color-zinc-600);
 
-	--theme-pulsar-border-hover: var(--color-zinc-400);
-	--theme-pulsar-focus-border: var(--color-zinc-400);
+	--theme-forge-border-hover: var(--color-zinc-400);
+	--theme-forge-focus-border: var(--color-zinc-400);
 
-	--theme-pulsar-primary: rgba(97, 95, 255);
-	--theme-pulsar-primary-background: var(--theme-pulsar-primary);
-	--theme-pulsar-primary-background-hover: rgba(97, 95, 255, 0.9);
-	--theme-pulsar-primary-background-transparent: rgba(97, 95, 255, 0.1);
-	--theme-pulsar-primary-background-transparent-hover: rgba(97, 95, 255, 0.15);
-	--theme-pulsar-primary-background-text: var(--color-white);
-	--theme-pulsar-primary-text: rgba(124, 134, 255);
+	--theme-forge-primary: rgba(97, 95, 255);
+	--theme-forge-primary-background: var(--theme-forge-primary);
+	--theme-forge-primary-background-hover: rgba(97, 95, 255, 0.9);
+	--theme-forge-primary-background-transparent: rgba(97, 95, 255, 0.1);
+	--theme-forge-primary-background-transparent-hover: rgba(97, 95, 255, 0.15);
+	--theme-forge-primary-background-text: var(--color-white);
+	--theme-forge-primary-text: rgba(124, 134, 255);
 
-	--theme-pulsar-success: rgba(27, 133, 94);
-	--theme-pulsar-success-background: var(--theme-pulsar-success);
-	--theme-pulsar-success-background-hover: rgba(27, 133, 94, 0.9);
-	--theme-pulsar-success-background-transparent: rgba(21, 106, 75, 0.1);
-	--theme-pulsar-success-background-transparent-hover: rgba(21, 106, 75, 0.15);
-	--theme-pulsar-success-background-text: var(--color-white);
-	--theme-pulsar-success-text: rgba(10, 118, 78);
+	--theme-forge-success: rgba(27, 133, 94);
+	--theme-forge-success-background: var(--theme-forge-success);
+	--theme-forge-success-background-hover: rgba(27, 133, 94, 0.9);
+	--theme-forge-success-background-transparent: rgba(21, 106, 75, 0.1);
+	--theme-forge-success-background-transparent-hover: rgba(21, 106, 75, 0.15);
+	--theme-forge-success-background-text: var(--color-white);
+	--theme-forge-success-text: rgba(10, 118, 78);
 
-	--theme-pulsar-error: rgba(224, 32, 110);
-	--theme-pulsar-error-background: var(--theme-pulsar-error);
-	--theme-pulsar-error-background-hover: rgba(224, 34, 110, 0.8);
-	--theme-pulsar-error-background-transparent: rgba(179, 27, 88, 0.1);
-	--theme-pulsar-error-background-transparent-hover: rgba(179, 27, 88, 0.15);
-	--theme-pulsar-error-background-text: var(--color-white);
-	--theme-pulsar-error-text: rgba(207, 14, 91);
+	--theme-forge-error: rgba(224, 32, 110);
+	--theme-forge-error-background: var(--theme-forge-error);
+	--theme-forge-error-background-hover: rgba(224, 34, 110, 0.8);
+	--theme-forge-error-background-transparent: rgba(179, 27, 88, 0.1);
+	--theme-forge-error-background-transparent-hover: rgba(179, 27, 88, 0.15);
+	--theme-forge-error-background-text: var(--color-white);
+	--theme-forge-error-text: rgba(207, 14, 91);
 
-	--theme-pulsar-warning: rgba(255, 153, 0);
-	--theme-pulsar-warning-background: var(--theme-pulsar-warning);
-	--theme-pulsar-warning-background-hover: rgba(255, 153, 0, 0.9);
-	--theme-pulsar-warning-background-transparent: rgba(204, 122, 0, 0.1);
-	--theme-pulsar-warning-background-transparent-hover: rgba(204, 122, 0, 0.15);
-	--theme-pulsar-warning-background-text: var(--color-black);
-	--theme-pulsar-warning-text: rgba(181, 81, 13);
+	--theme-forge-warning: rgba(255, 153, 0);
+	--theme-forge-warning-background: var(--theme-forge-warning);
+	--theme-forge-warning-background-hover: rgba(255, 153, 0, 0.9);
+	--theme-forge-warning-background-transparent: rgba(204, 122, 0, 0.1);
+	--theme-forge-warning-background-transparent-hover: rgba(204, 122, 0, 0.15);
+	--theme-forge-warning-background-text: var(--color-black);
+	--theme-forge-warning-text: rgba(181, 81, 13);
 
-	--theme-pulsar-info: rgba(56, 113, 220);
-	--theme-pulsar-info-background: var(--theme-pulsar-info);
-	--theme-pulsar-info-background-hover: rgba(56, 113, 220, 0.9);
-	--theme-pulsar-info-background-transparent: rgba(44, 90, 176, 0.1);
-	--theme-pulsar-info-background-transparent-hover: rgba(44, 90, 176, 0.15);
-	--theme-pulsar-info-background-text: var(--color-white);
-	--theme-pulsar-info-text: rgba(31, 98, 224);
+	--theme-forge-info: rgba(56, 113, 220);
+	--theme-forge-info-background: var(--theme-forge-info);
+	--theme-forge-info-background-hover: rgba(56, 113, 220, 0.9);
+	--theme-forge-info-background-transparent: rgba(44, 90, 176, 0.1);
+	--theme-forge-info-background-transparent-hover: rgba(44, 90, 176, 0.15);
+	--theme-forge-info-background-text: var(--color-white);
+	--theme-forge-info-text: rgba(31, 98, 224);
 
-	--theme-pulsar-scrollbar-thumb: rgba(0, 0, 0, 0.2);
-	--theme-pulsar-scrollbar-thumb-hover: rgba(0, 0, 0, 0.3);
-	--theme-pulsar-scrollbar-track: transparent;
+	--theme-forge-scrollbar-thumb: rgba(0, 0, 0, 0.2);
+	--theme-forge-scrollbar-thumb-hover: rgba(0, 0, 0, 0.3);
+	--theme-forge-scrollbar-track: transparent;
 
-	--theme-pulsar-border-radius-default: var(--radius-xs);
+	--theme-forge-border-radius-default: var(--radius-xs);
 }
 
 :root.dark {
 	color-scheme: dark;
 
-	--theme-pulsar-core: var(--color-black);
-	--theme-pulsar-core-inverse: var(--color-white);
+	--theme-forge-core: var(--color-black);
+	--theme-forge-core-inverse: var(--color-white);
 
-	--theme-pulsar-background-color-default: var(--pulsar-color-neutral-950);
-	--theme-pulsar-background-color-subtle: var(--pulsar-color-neutral-900);
-	--theme-pulsar-background-color-strong: var(--pulsar-color-neutral-800);
-	--theme-pulsar-background-color-disabled: var(--pulsar-color-neutral-900);
-	--theme-pulsar-background-color-overlap: var(--pulsar-color-neutral-900);
-	--theme-pulsar-background-color-section: var(--pulsar-color-neutral-800);
+	--theme-forge-background-color-default: var(--forge-color-neutral-950);
+	--theme-forge-background-color-subtle: var(--forge-color-neutral-900);
+	--theme-forge-background-color-strong: var(--forge-color-neutral-800);
+	--theme-forge-background-color-disabled: var(--forge-color-neutral-900);
+	--theme-forge-background-color-overlap: var(--forge-color-neutral-900);
+	--theme-forge-background-color-section: var(--forge-color-neutral-800);
 
-	--theme-pulsar-input-background: rgba(97, 95, 255, 5);
-	--theme-pulsar--input-background-autofill: rgba(47, 47, 84);
+	--theme-forge-input-background: rgba(97, 95, 255, 5);
+	--theme-forge--input-background-autofill: rgba(47, 47, 84);
 
-	--theme-pulsar-tooltip-background-color: #ecebed;
-	--theme-pulsar-tooltip-foreground-color: var(--pulsar-color-neutral-1000);
+	--theme-forge-tooltip-background-color: #ecebed;
+	--theme-forge-tooltip-foreground-color: var(--forge-color-neutral-1000);
 
-	--theme-pulsar-popover-background-color: #313036;
-	--theme-pulsar-popover-foreground-color: var(--pulsar-color-neutral-50);
+	--theme-forge-popover-background-color: #313036;
+	--theme-forge-popover-foreground-color: var(--forge-color-neutral-50);
 
-	--theme-pulsar-border-color-default: var(--pulsar-color-neutral-700);
-	--theme-pulsar-border-color-subtle: var(--pulsar-color-neutral-800);
-	--theme-pulsar-border-color-strong: var(--pulsar-color-neutral-600);
+	--theme-forge-border-color-default: var(--forge-color-neutral-700);
+	--theme-forge-border-color-subtle: var(--forge-color-neutral-800);
+	--theme-forge-border-color-strong: var(--forge-color-neutral-600);
 
-	--theme-pulsar-text-color-default: var(--pulsar-color-neutral-50);
-	--theme-pulsar-text-color-subtle: var(--pulsar-color-neutral-300);
-	--theme-pulsar-text-color-strong: var(--pulsar-color-neutral-0);
-	--theme-pulsar-text-color-heading: var(--pulsar-color-neutral-0);
+	--theme-forge-text-color-default: var(--forge-color-neutral-50);
+	--theme-forge-text-color-subtle: var(--forge-color-neutral-300);
+	--theme-forge-text-color-strong: var(--forge-color-neutral-0);
+	--theme-forge-text-color-heading: var(--forge-color-neutral-0);
 
-	--theme-pulsar-content-primary: var(--color-white);
-	--theme-pulsar-content-secondary: var(--color-zinc-400);
-	--theme-pulsar-content-tertiary: var(--color-zinc-500);
-	--theme-pulsar-content-inverse-primary: var(--color-black);
-	--theme-pulsar-content-inverse-secondary: var(--color-zinc-300);
+	--theme-forge-content-primary: var(--color-white);
+	--theme-forge-content-secondary: var(--color-zinc-400);
+	--theme-forge-content-tertiary: var(--color-zinc-500);
+	--theme-forge-content-inverse-primary: var(--color-black);
+	--theme-forge-content-inverse-secondary: var(--color-zinc-300);
 
-	--theme-pulsar-background-primary: var(--color-zinc-900);
-	--theme-pulsar-background-secondary: var(--color-zinc-800);
-	--theme-pulsar-background-tertiary: var(--color-zinc-700);
-	--theme-pulsar-background-inverse-primary: var(--color-white);
-	--theme-pulsar-background-inverse-secondary: var(--color-zinc-400);
-	--theme-pulsar-background-inverse-tertiary: var(--color-zinc-200);
+	--theme-forge-background-primary: var(--color-zinc-900);
+	--theme-forge-background-secondary: var(--color-zinc-800);
+	--theme-forge-background-tertiary: var(--color-zinc-700);
+	--theme-forge-background-inverse-primary: var(--color-white);
+	--theme-forge-background-inverse-secondary: var(--color-zinc-400);
+	--theme-forge-background-inverse-tertiary: var(--color-zinc-200);
 
-	--theme-pulsar-border-hover: var(--color-zinc-500);
-	--theme-pulsar-focus-border: var(--color-zinc-700);
+	--theme-forge-border-hover: var(--color-zinc-500);
+	--theme-forge-focus-border: var(--color-zinc-700);
 
-	--theme-pulsar-success: rgba(26, 127, 75);
-	--theme-pulsar-success-background-hover: rgba(26, 127, 75, 0.9);
-	--theme-pulsar-success-background-transparent: rgba(60, 146, 102, 0.1);
-	--theme-pulsar-success-background-transparent-hover: rgba(60, 146, 102, 0.15);
-	--theme-pulsar-success-text: rgba(108, 207, 142);
+	--theme-forge-success: rgba(26, 127, 75);
+	--theme-forge-success-background-hover: rgba(26, 127, 75, 0.9);
+	--theme-forge-success-background-transparent: rgba(60, 146, 102, 0.1);
+	--theme-forge-success-background-transparent-hover: rgba(60, 146, 102, 0.15);
+	--theme-forge-success-text: rgba(108, 207, 142);
 
-	--theme-pulsar-error: rgba(209, 14, 92);
-	--theme-pulsar-error-background-hover: rgba(209, 14, 92, 0.9);
-	--theme-pulsar-error-background-transparent: rgba(215, 50, 116, 0.1);
-	--theme-pulsar-error-background-transparent-hover: rgba(215, 50, 116, 0.15);
-	--theme-pulsar-error-text: rgba(255, 82, 134);
+	--theme-forge-error: rgba(209, 14, 92);
+	--theme-forge-error-background-hover: rgba(209, 14, 92, 0.9);
+	--theme-forge-error-background-transparent: rgba(215, 50, 116, 0.1);
+	--theme-forge-error-background-transparent-hover: rgba(215, 50, 116, 0.15);
+	--theme-forge-error-text: rgba(255, 82, 134);
 
-	--theme-pulsar-warning: rgba(255, 153, 0);
-	--theme-pulsar-warning-background-hover: rgba(255, 153, 0, 0.9);
-	--theme-pulsar-warning-background-transparent: rgba(255, 168, 38, 0.1);
-	--theme-pulsar-warning-background-transparent-hover: rgba(255, 168, 38, 0.15);
-	--theme-pulsar-warning-text: rgba(251, 173, 55);
+	--theme-forge-warning: rgba(255, 153, 0);
+	--theme-forge-warning-background-hover: rgba(255, 153, 0, 0.9);
+	--theme-forge-warning-background-transparent: rgba(255, 168, 38, 0.1);
+	--theme-forge-warning-background-transparent-hover: rgba(255, 168, 38, 0.15);
+	--theme-forge-warning-text: rgba(251, 173, 55);
 
-	--theme-pulsar-info: rgba(61, 113, 217);
-	--theme-pulsar-info-background-hover: rgba(61, 113, 217, 0.9);
-	--theme-pulsar-info-background-transparent: rgba(90, 134, 222, 0.1);
-	--theme-pulsar-info-background-transparent-hover: rgba(90, 134, 222, 0.15);
-	--theme-pulsar-info-text: rgba(110, 159, 255);
+	--theme-forge-info: rgba(61, 113, 217);
+	--theme-forge-info-background-hover: rgba(61, 113, 217, 0.9);
+	--theme-forge-info-background-transparent: rgba(90, 134, 222, 0.1);
+	--theme-forge-info-background-transparent-hover: rgba(90, 134, 222, 0.15);
+	--theme-forge-info-text: rgba(110, 159, 255);
 
-	--theme-pulsar-scrollbar-thumb: rgba(255, 255, 255, 0.2);
-	--theme-pulsar-scrollbar-thumb-hover: rgba(255, 255, 255, 0.3);
+	--theme-forge-scrollbar-thumb: rgba(255, 255, 255, 0.2);
+	--theme-forge-scrollbar-thumb-hover: rgba(255, 255, 255, 0.3);
 
 	::-webkit-calendar-picker-indicator {
 		filter: invert(1);
@@ -307,16 +307,16 @@
 ::-webkit-scrollbar {
 	width: 0.25rem;
 	height: 0.25rem;
-	background-color: var(--theme-pulsar-scrollbar-track);
+	background-color: var(--theme-forge-scrollbar-track);
 }
 
 ::-webkit-scrollbar-thumb {
-	background: var(--theme-pulsar-scrollbar-thumb);
+	background: var(--theme-forge-scrollbar-thumb);
 	border-radius: 1px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-	background: var(--theme-pulsar-scrollbar-thumb-hover);
+	background: var(--theme-forge-scrollbar-thumb-hover);
 }
 
 /** TYPOGRAPHY **/
@@ -326,7 +326,7 @@
 }
 
 .hlm-h2 {
-	@apply border-pulsar-border-color-default border-b pb-2 text-3xl font-semibold tracking-tight transition-colors first:mt-0;
+	@apply border-forge-border-color-default border-b pb-2 text-3xl font-semibold tracking-tight transition-colors first:mt-0;
 }
 
 .hlm-h3 {
@@ -342,7 +342,7 @@
 }
 
 .hlm-lead {
-	@apply text-xl text-pulsar-text-color-subtle;
+	@apply text-xl text-forge-text-color-subtle;
 }
 
 .hlm-large {
@@ -350,7 +350,7 @@
 }
 
 .hlm-blockquote {
-	@apply mt-6 border-pulsar-border-color-default border-l-2 pl-6 italic;
+	@apply mt-6 border-forge-border-color-default border-l-2 pl-6 italic;
 }
 
 .hlm-code {
@@ -362,7 +362,7 @@
 }
 
 .hlm-muted {
-	@apply text-sm text-pulsar-text-color-subtle;
+	@apply text-sm text-forge-text-color-subtle;
 }
 
 .hlm-ul {
@@ -370,115 +370,115 @@
 }
 
 @theme forge {
-	--font-sans: var(--theme-pulsar-font-sans);
+	--font-sans: var(--theme-forge-font-sans);
 
-	--color-pulsar-color-neutral-0: var(--pulsar-color-neutral-0);
-	--color-pulsar-color-neutral-10: var(--pulsar-color-neutral-10);
-	--color-pulsar-color-neutral-50: var(--pulsar-color-neutral-50);
-	--color-pulsar-color-neutral-100: var(--pulsar-color-neutral-100);
-	--color-pulsar-color-neutral-200: var(--pulsar-color-neutral-200);
-	--color-pulsar-color-neutral-300: var(--pulsar-color-neutral-300);
-	--color-pulsar-color-neutral-400: var(--pulsar-color-neutral-400);
-	--color-pulsar-color-neutral-500: var(--pulsar-color-neutral-500);
-	--color-pulsar-color-neutral-600: var(--pulsar-color-neutral-600);
-	--color-pulsar-color-neutral-700: var(--pulsar-color-neutral-700);
-	--color-pulsar-color-neutral-800: var(--pulsar-color-neutral-800);
-	--color-pulsar-color-neutral-900: var(--pulsar-color-neutral-900);
-	--color-pulsar-color-neutral-950: var(--pulsar-color-neutral-950);
-	--color-pulsar-color-neutral-1000: var(--pulsar-color-neutral-1000);
+	--color-forge-color-neutral-0: var(--forge-color-neutral-0);
+	--color-forge-color-neutral-10: var(--forge-color-neutral-10);
+	--color-forge-color-neutral-50: var(--forge-color-neutral-50);
+	--color-forge-color-neutral-100: var(--forge-color-neutral-100);
+	--color-forge-color-neutral-200: var(--forge-color-neutral-200);
+	--color-forge-color-neutral-300: var(--forge-color-neutral-300);
+	--color-forge-color-neutral-400: var(--forge-color-neutral-400);
+	--color-forge-color-neutral-500: var(--forge-color-neutral-500);
+	--color-forge-color-neutral-600: var(--forge-color-neutral-600);
+	--color-forge-color-neutral-700: var(--forge-color-neutral-700);
+	--color-forge-color-neutral-800: var(--forge-color-neutral-800);
+	--color-forge-color-neutral-900: var(--forge-color-neutral-900);
+	--color-forge-color-neutral-950: var(--forge-color-neutral-950);
+	--color-forge-color-neutral-1000: var(--forge-color-neutral-1000);
 
-	--color-pulsar-core: var(--theme-pulsar-core);
-	--color-pulsar-core-inverse: var(--theme-pulsar-core-inverse);
+	--color-forge-core: var(--theme-forge-core);
+	--color-forge-core-inverse: var(--theme-forge-core-inverse);
 
-	--color-pulsar-background-color-default: var(--theme-pulsar-background-color-default);
-	--color-pulsar-background-color-subtle: var(--theme-pulsar-background-color-subtle);
-	--color-pulsar-background-color-strong: var(--theme-pulsar-background-color-strong);
-	--color-pulsar-background-color-disabled: var(--theme-pulsar-background-color-disabled);
-	--color-pulsar-background-color-overlap: var(--theme-pulsar-background-color-overlap);
-	--color-pulsar-background-color-section: var(--theme-pulsar-background-color-section);
+	--color-forge-background-color-default: var(--theme-forge-background-color-default);
+	--color-forge-background-color-subtle: var(--theme-forge-background-color-subtle);
+	--color-forge-background-color-strong: var(--theme-forge-background-color-strong);
+	--color-forge-background-color-disabled: var(--theme-forge-background-color-disabled);
+	--color-forge-background-color-overlap: var(--theme-forge-background-color-overlap);
+	--color-forge-background-color-section: var(--theme-forge-background-color-section);
 
-	--color-pulsar-input-background: var(--theme-pulsar-input-background);
-	--color-pulsar-input-background-autofill: var(--theme-pulsar-input-background-autofill);
+	--color-forge-input-background: var(--theme-forge-input-background);
+	--color-forge-input-background-autofill: var(--theme-forge-input-background-autofill);
 
-	--color-pulsar-tooltip-background-color: var(--theme-pulsar-tooltip-background-color);
-	--color-pulsar-tooltip-foreground-color: var(--theme-pulsar-tooltip-foreground-color);
+	--color-forge-tooltip-background-color: var(--theme-forge-tooltip-background-color);
+	--color-forge-tooltip-foreground-color: var(--theme-forge-tooltip-foreground-color);
 
-	--color-pulsar-popover-background-color: var(--theme-pulsar-popover-background-color);
-	--color-pulsar-popover-foreground-color: var(--theme-pulsar-popover-foreground-color);
+	--color-forge-popover-background-color: var(--theme-forge-popover-background-color);
+	--color-forge-popover-foreground-color: var(--theme-forge-popover-foreground-color);
 
-	--color-pulsar-border-color-default: var(--theme-pulsar-border-color-default);
-	--color-pulsar-border-color-subtle: var(--theme-pulsar-border-color-subtle);
-	--color-pulsar-border-color-strong: var(--theme-pulsar-border-color-strong);
-	--color-pulsar-border-color-transparent: var(--theme-pulsar-border-color-transparent);
+	--color-forge-border-color-default: var(--theme-forge-border-color-default);
+	--color-forge-border-color-subtle: var(--theme-forge-border-color-subtle);
+	--color-forge-border-color-strong: var(--theme-forge-border-color-strong);
+	--color-forge-border-color-transparent: var(--theme-forge-border-color-transparent);
 
-	--color-pulsar-text-color-default: var(--theme-pulsar-text-color-default);
-	--color-pulsar-text-color-subtle: var(--theme-pulsar-text-color-subtle);
-	--color-pulsar-text-color-strong: var(--theme-pulsar-text-color-strong);
-	--color-pulsar-text-color-heading: var(--theme-pulsar-text-color-heading);
-	--color-pulsar-text-color-disabled: var(--theme-pulsar-text-color-disabled);
+	--color-forge-text-color-default: var(--theme-forge-text-color-default);
+	--color-forge-text-color-subtle: var(--theme-forge-text-color-subtle);
+	--color-forge-text-color-strong: var(--theme-forge-text-color-strong);
+	--color-forge-text-color-heading: var(--theme-forge-text-color-heading);
+	--color-forge-text-color-disabled: var(--theme-forge-text-color-disabled);
 
-	--color-pulsar-content-primary: var(--theme-pulsar-content-primary);
-	--color-pulsar-content-secondary: var(--theme-pulsar-content-secondary);
-	--color-pulsar-content-tertiary: var(--theme-pulsar-content-tertiary);
-	--color-pulsar-content-inverse-primary: var(--theme-pulsar-content-inverse-primary);
-	--color-pulsar-content-inverse-secondary: var(--theme-pulsar-content-inverse-secondary);
-	--color-pulsar-content-inverse-tertiary: var(--theme-pulsar-content-inverse-tertiary);
+	--color-forge-content-primary: var(--theme-forge-content-primary);
+	--color-forge-content-secondary: var(--theme-forge-content-secondary);
+	--color-forge-content-tertiary: var(--theme-forge-content-tertiary);
+	--color-forge-content-inverse-primary: var(--theme-forge-content-inverse-primary);
+	--color-forge-content-inverse-secondary: var(--theme-forge-content-inverse-secondary);
+	--color-forge-content-inverse-tertiary: var(--theme-forge-content-inverse-tertiary);
 
-	--color-pulsar-background-primary: var(--theme-pulsar-background-primary);
-	--color-pulsar-background-secondary: var(--theme-pulsar-background-secondary);
-	--color-pulsar-background-tertiary: var(--theme-pulsar-background-tertiary);
-	--color-pulsar-background-inverse-primary: var(--theme-pulsar-background-inverse-primary);
-	--color-pulsar-background-inverse-secondary: var(--theme-pulsar-background-inverse-secondary);
-	--color-pulsar-background-inverse-tertiary: var(--theme-pulsar-background-inverse-tertiary);
+	--color-forge-background-primary: var(--theme-forge-background-primary);
+	--color-forge-background-secondary: var(--theme-forge-background-secondary);
+	--color-forge-background-tertiary: var(--theme-forge-background-tertiary);
+	--color-forge-background-inverse-primary: var(--theme-forge-background-inverse-primary);
+	--color-forge-background-inverse-secondary: var(--theme-forge-background-inverse-secondary);
+	--color-forge-background-inverse-tertiary: var(--theme-forge-background-inverse-tertiary);
 
-	--color-pulsar-border-hover: var(--theme-pulsar-border-hover);
-	--color-pulsar-focus-border: var(--theme-pulsar-focus-border);
+	--color-forge-border-hover: var(--theme-forge-border-hover);
+	--color-forge-focus-border: var(--theme-forge-focus-border);
 
-	--color-pulsar-primary: var(--theme-pulsar-primary);
-	--color-pulsar-primary-background: var(--theme-pulsar-primary-background);
-	--color-pulsar-primary-background-hover: var(--theme-pulsar-primary-background-hover);
-	--color-pulsar-primary-background-transparent: var(--theme-pulsar-primary-background-transparent);
-	--color-pulsar-primary-background-transparent-hover: var(--theme-pulsar-primary-background-transparent-hover);
-	--color-pulsar-primary-background-text: var(--theme-pulsar-primary-background-text);
-	--color-pulsar-primary-text: var(--theme-pulsar-primary-text);
+	--color-forge-primary: var(--theme-forge-primary);
+	--color-forge-primary-background: var(--theme-forge-primary-background);
+	--color-forge-primary-background-hover: var(--theme-forge-primary-background-hover);
+	--color-forge-primary-background-transparent: var(--theme-forge-primary-background-transparent);
+	--color-forge-primary-background-transparent-hover: var(--theme-forge-primary-background-transparent-hover);
+	--color-forge-primary-background-text: var(--theme-forge-primary-background-text);
+	--color-forge-primary-text: var(--theme-forge-primary-text);
 
-	--color-pulsar-success: var(--theme-pulsar-success);
-	--color-pulsar-success-background: var(--theme-pulsar-success-background);
-	--color-pulsar-success-background-hover: var(--theme-pulsar-success-background-hover);
-	--color-pulsar-success-background-transparent: var(--theme-pulsar-success-background-transparent);
-	--color-pulsar-success-background-transparent-hover: var(--theme-pulsar-success-background-transparent-hover);
-	--color-pulsar-success-background-text: var(--theme-pulsar-success-background-text);
-	--color-pulsar-success-text: var(--theme-pulsar-success-text);
+	--color-forge-success: var(--theme-forge-success);
+	--color-forge-success-background: var(--theme-forge-success-background);
+	--color-forge-success-background-hover: var(--theme-forge-success-background-hover);
+	--color-forge-success-background-transparent: var(--theme-forge-success-background-transparent);
+	--color-forge-success-background-transparent-hover: var(--theme-forge-success-background-transparent-hover);
+	--color-forge-success-background-text: var(--theme-forge-success-background-text);
+	--color-forge-success-text: var(--theme-forge-success-text);
 
-	--color-pulsar-error: var(--theme-pulsar-error);
-	--color-pulsar-error-background: var(--theme-pulsar-error-background);
-	--color-pulsar-error-background-hover: var(--theme-pulsar-error-background-hover);
-	--color-pulsar-error-background-transparent: var(--theme-pulsar-error-background-transparent);
-	--color-pulsar-error-background-transparent-hover: var(--theme-pulsar-error-background-transparent-hover);
-	--color-pulsar-error-background-text: var(--theme-pulsar-error-background-text);
-	--color-pulsar-error-text: var(--theme-pulsar-error-text);
+	--color-forge-error: var(--theme-forge-error);
+	--color-forge-error-background: var(--theme-forge-error-background);
+	--color-forge-error-background-hover: var(--theme-forge-error-background-hover);
+	--color-forge-error-background-transparent: var(--theme-forge-error-background-transparent);
+	--color-forge-error-background-transparent-hover: var(--theme-forge-error-background-transparent-hover);
+	--color-forge-error-background-text: var(--theme-forge-error-background-text);
+	--color-forge-error-text: var(--theme-forge-error-text);
 
-	--color-pulsar-warning: var(--theme-pulsar-warning);
-	--color-pulsar-warning-background: var(--theme-pulsar-warning-background);
-	--color-pulsar-warning-background-hover: var(--theme-pulsar-warning-background-hover);
-	--color-pulsar-warning-background-transparent: var(--theme-pulsar-warning-background-transparent);
-	--color-pulsar-warning-background-transparent-hover: var(--theme-pulsar-warning-background-transparent-hover);
-	--color-pulsar-warning-background-text: var(--theme-pulsar-warning-background-text);
-	--color-pulsar-warning-text: var(--theme-pulsar-warning-text);
+	--color-forge-warning: var(--theme-forge-warning);
+	--color-forge-warning-background: var(--theme-forge-warning-background);
+	--color-forge-warning-background-hover: var(--theme-forge-warning-background-hover);
+	--color-forge-warning-background-transparent: var(--theme-forge-warning-background-transparent);
+	--color-forge-warning-background-transparent-hover: var(--theme-forge-warning-background-transparent-hover);
+	--color-forge-warning-background-text: var(--theme-forge-warning-background-text);
+	--color-forge-warning-text: var(--theme-forge-warning-text);
 
-	--color-pulsar-info: var(--theme-pulsar-info);
-	--color-pulsar-info-background: var(--theme-pulsar-info-background);
-	--color-pulsar-info-background-hover: var(--theme-pulsar-info-background-hover);
-	--color-pulsar-info-background-transparent: var(--theme-pulsar-info-background-transparent);
-	--color-pulsar-info-background-transparent-hover: var(--theme-pulsar-info-background-transparent-hover);
-	--color-pulsar-info-background-text: var(--theme-pulsar-info-background-text);
-	--color-pulsar-info-text: var(--theme-pulsar-info-text);
+	--color-forge-info: var(--theme-forge-info);
+	--color-forge-info-background: var(--theme-forge-info-background);
+	--color-forge-info-background-hover: var(--theme-forge-info-background-hover);
+	--color-forge-info-background-transparent: var(--theme-forge-info-background-transparent);
+	--color-forge-info-background-transparent-hover: var(--theme-forge-info-background-transparent-hover);
+	--color-forge-info-background-text: var(--theme-forge-info-background-text);
+	--color-forge-info-text: var(--theme-forge-info-text);
 
-	--radius-pulsar-default: var(--theme-pulsar-border-radius-default);
+	--radius-forge-default: var(--theme-forge-border-radius-default);
 
-	--color-pulsar-scrollbar-thumb: var(--theme-pulsar-scrollbar-thumb);
-	--color-pulsar-scrollbar-track: var(--theme-pulsar-scrollbar-track);
-	--color-pulsar-scrollbar-thumb-hover: var(--theme-pulsar-scrollbar-thumb-hover);
+	--color-forge-scrollbar-thumb: var(--theme-forge-scrollbar-thumb);
+	--color-forge-scrollbar-track: var(--theme-forge-scrollbar-track);
+	--color-forge-scrollbar-thumb-hover: var(--theme-forge-scrollbar-thumb-hover);
 
 	--animate-indeterminate: indeterminate 4s ease-in-out infinite;
 	@keyframes indeterminate {

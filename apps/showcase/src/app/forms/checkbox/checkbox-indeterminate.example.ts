@@ -20,7 +20,7 @@ const SCOPES = ['Read issues', 'Write issues', 'Manage members'] as const;
 					<label hlmLabel for="cb-all">All scopes</label>
 				</div>
 
-				<div class="flex flex-col gap-2.5 border-l border-pulsar-border-color-subtle pl-4">
+				<div class="flex flex-col gap-2.5 border-l border-forge-border-color-subtle pl-4">
 					@for (scope of scopes; track scope; let i = $index) {
 						<div class="flex items-center gap-2.5">
 							<hlm-checkbox [id]="'cb-' + i" [checked]="values()[i]" (changed)="toggleOne(i, $event)" />

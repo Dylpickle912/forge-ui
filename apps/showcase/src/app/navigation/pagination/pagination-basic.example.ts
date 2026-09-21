@@ -48,7 +48,7 @@ import { DocsPreview } from '../../shared/docs';
 						</li>
 					</ol>
 				</nav>
-				<span class="font-mono text-xs text-pulsar-text-color-subtle">page = {{ page() }} of 20</span>
+				<span class="font-mono text-xs text-forge-text-color-subtle">page = {{ page() }} of 20</span>
 			</div>
 		</docs-preview>
 	`,
