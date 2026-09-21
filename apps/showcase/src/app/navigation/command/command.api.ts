@@ -11,25 +11,25 @@ export const COMMAND_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Navigation',
 	ticket: '86bc0kmu7',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'A searchable command palette: a filter box over a grouped list, keyboard-first throughout. A combobox rather than a menu, because focus has to stay in the input while the user types.',
 	importLine: "import { HlmCommand, HlmCommandInput, HlmCommandItem } from '@forge-ui';",
-	coreLine: "import { CorCommand } from '@forge-ui';",
+	brainLine: "import { BrnCommand } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';
 import {
   HlmCommand, HlmCommandEmpty, HlmCommandGroup, HlmCommandGroupLabel,
   HlmCommandInput, HlmCommandItem, HlmCommandList,
 } from '@forge-ui';
-import { CorCommand } from '@forge-ui';
+import { BrnCommand } from '@forge-ui';
 
 @Component({
   selector: 'app-demo',
   imports: [
     HlmCommand, HlmCommandInput, HlmCommandList, HlmCommandGroup,
-    HlmCommandGroupLabel, HlmCommandItem, HlmCommandEmpty, CorCommand,
+    HlmCommandGroupLabel, HlmCommandItem, HlmCommandEmpty, BrnCommand,
   ],
   template: \`
-    <div hlmCommand #c="corCommand">
+    <div hlmCommand #c="brnCommand">
       <input hlmCommandInput placeholder="Type a command…" aria-label="Search commands" />
 
       <div hlmCommandList>

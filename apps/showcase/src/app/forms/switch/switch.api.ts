@@ -11,10 +11,10 @@ export const SWITCH_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Forms',
 	ticket: '86bc0kntp',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'An on/off control that applies the moment it is flipped. Announced as on or off rather than checked, which is the whole difference from a checkbox — use a checkbox for a value the user still has to save.',
 	importLine: "import { HlmSwitch } from '@forge-ui';",
-	coreLine: "import { CorSwitch } from '@forge-ui';",
+	brainLine: "import { BrnSwitch } from '@forge-ui';",
 	code: `import { Component, signal } from '@angular/core';
 import { HlmLabel, HlmSwitch } from '@forge-ui';
 

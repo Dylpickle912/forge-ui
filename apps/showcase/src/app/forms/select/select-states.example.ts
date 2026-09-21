@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { HlmLabel, HlmSelectContent, HlmSelectOption, HlmSelectTrigger } from '@forge-ui';
-import { CorSelect, CorSelectContent, CorSelectOption, CorSelectTrigger } from '@forge-ui';
+import { BrnSelect, BrnSelectContent, BrnSelectOption, BrnSelectTrigger } from '@forge-ui';
 import { DocsPreview } from '../../shared/docs';
 
 /** The three sizes, an empty placeholder, the error state and a disabled trigger. */
@@ -12,36 +12,36 @@ import { DocsPreview } from '../../shared/docs';
 		HlmSelectContent,
 		HlmSelectOption,
 		HlmLabel,
-		CorSelect,
-		CorSelectTrigger,
-		CorSelectContent,
-		CorSelectOption,
+		BrnSelect,
+		BrnSelectTrigger,
+		BrnSelectContent,
+		BrnSelectOption,
 		DocsPreview,
 	],
 	template: `
 		<docs-preview layout="grid">
 			<div class="flex flex-col gap-1.5">
 				<label hlmLabel for="sel-sm" size="sm">sm</label>
-				<cor-select #small [(value)]="plan">
-					<div hlmSelectContent *corSelectContent>
+				<brn-select #small [(value)]="plan">
+					<div hlmSelectContent *brnSelectContent>
 						<button hlmSelectOption="free">Free</button>
 						<button hlmSelectOption="pro">Pro</button>
 					</div>
-				</cor-select>
-				<button hlmSelectTrigger size="sm" id="sel-sm" [corSelectTriggerFor]="small">
+				</brn-select>
+				<button hlmSelectTrigger size="sm" id="sel-sm" [brnSelectTriggerFor]="small">
 					{{ small.selectedLabel() ?? 'Plan' }}
 				</button>
 			</div>
 
 			<div class="flex flex-col gap-1.5">
 				<label hlmLabel for="sel-empty">Placeholder</label>
-				<cor-select #empty>
-					<div hlmSelectContent *corSelectContent>
+				<brn-select #empty>
+					<div hlmSelectContent *brnSelectContent>
 						<button hlmSelectOption="a">Option A</button>
 						<button hlmSelectOption="b">Option B</button>
 					</div>
-				</cor-select>
-				<button hlmSelectTrigger id="sel-empty" [corSelectTriggerFor]="empty">
+				</brn-select>
+				<button hlmSelectTrigger id="sel-empty" [brnSelectTriggerFor]="empty">
 					<span [class]="empty.selectedLabel() ? '' : 'text-pulsar-text-color-subtle'">
 						{{ empty.selectedLabel() ?? 'Nothing chosen' }}
 					</span>
@@ -50,12 +50,12 @@ import { DocsPreview } from '../../shared/docs';
 
 			<div class="flex flex-col gap-1.5">
 				<label hlmLabel for="sel-error" color="error">Error</label>
-				<cor-select #bad>
-					<div hlmSelectContent *corSelectContent>
+				<brn-select #bad>
+					<div hlmSelectContent *brnSelectContent>
 						<button hlmSelectOption="a">Option A</button>
 					</div>
-				</cor-select>
-				<button hlmSelectTrigger id="sel-error" [error]="true" [corSelectTriggerFor]="bad">
+				</brn-select>
+				<button hlmSelectTrigger id="sel-error" [error]="true" [brnSelectTriggerFor]="bad">
 					<span class="text-pulsar-text-color-subtle">Required</span>
 				</button>
 				<span class="text-xs text-pulsar-error-text">Choose an option.</span>
@@ -63,12 +63,12 @@ import { DocsPreview } from '../../shared/docs';
 
 			<div class="flex flex-col gap-1.5">
 				<label hlmLabel for="sel-disabled" disabled>Disabled</label>
-				<cor-select #off>
-					<div hlmSelectContent *corSelectContent>
+				<brn-select #off>
+					<div hlmSelectContent *brnSelectContent>
 						<button hlmSelectOption="a">Option A</button>
 					</div>
-				</cor-select>
-				<button hlmSelectTrigger id="sel-disabled" [disabled]="true" [corSelectTriggerFor]="off">
+				</brn-select>
+				<button hlmSelectTrigger id="sel-disabled" [disabled]="true" [brnSelectTriggerFor]="off">
 					Locked
 				</button>
 			</div>

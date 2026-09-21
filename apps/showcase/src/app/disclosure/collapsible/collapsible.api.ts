@@ -11,10 +11,10 @@ export const COLLAPSIBLE_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Disclosure',
 	ticket: '86bc0kmrb',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'One trigger showing and hiding one region. Accordion without the set — reach for this for an inline "show more", and for Accordion when several sections share a rule about how many can be open.',
 	importLine: "import { HlmCollapsible, HlmCollapsibleContent, HlmCollapsibleTrigger } from '@forge-ui';",
-	coreLine: "import { CorCollapsible } from '@forge-ui';",
+	brainLine: "import { BrnCollapsible } from '@forge-ui';",
 	code: `import { Component, signal } from '@angular/core';
 import { HlmCollapsible, HlmCollapsibleContent, HlmCollapsibleTrigger } from '@forge-ui';
 

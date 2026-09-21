@@ -11,6 +11,6 @@ export const COLOR_PICKER_DOC: ComponentDoc = {
 	status: 'not-implemented',
 	category: 'Forms',
 	ticket: '86bc0kmrx',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'A colour surface plus hue and alpha sliders, with hex, RGB and HSL entry.',
 };

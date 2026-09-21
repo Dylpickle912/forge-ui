@@ -11,10 +11,10 @@ export const AVATAR_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Data display',
 	ticket: '86bc0kmj2',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'A picture with a stand-in for when there is not one. The fallback shows until the image has actually loaded, and again if it fails — so a slow image never flashes initials and a broken one never leaves an empty box.',
 	importLine: "import { HlmAvatar, HlmAvatarFallback, HlmAvatarImage } from '@forge-ui';",
-	coreLine: "import { CorAvatar } from '@forge-ui';",
+	brainLine: "import { BrnAvatar } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';
 import { HlmAvatar, HlmAvatarFallback, HlmAvatarImage } from '@forge-ui';
 
@@ -57,7 +57,7 @@ export class Demo {}`,
 			name: 'imageState()',
 			type: "Signal<'idle' | 'loading' | 'loaded' | 'error'>",
 			def: "'idle'",
-			desc: 'Exposed on CorAvatar for anything that wants to react — a skeleton while loading, say.',
+			desc: 'Exposed on BrnAvatar for anything that wants to react — a skeleton while loading, say.',
 		},
 	],
 	dos: [

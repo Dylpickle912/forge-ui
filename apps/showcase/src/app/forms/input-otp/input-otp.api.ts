@@ -11,10 +11,10 @@ export const INPUT_OTP_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Forms',
 	ticket: '86bc0kn3g',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'A row of boxes for a one-time code — over a single real input, not one input per character. That is what lets SMS autofill, paste and password managers work at all.',
 	importLine: "import { HlmInputOtp } from '@forge-ui';",
-	coreLine: "import { CorInputOtp } from '@forge-ui';",
+	brainLine: "import { BrnInputOtp } from '@forge-ui';",
 	code: `import { Component, signal } from '@angular/core';
 import { HlmInputOtp, HlmLabel } from '@forge-ui';
 

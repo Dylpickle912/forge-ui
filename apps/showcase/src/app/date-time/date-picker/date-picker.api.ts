@@ -11,10 +11,10 @@ export const DATE_PICKER_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Date & time',
 	ticket: '86bc0kmvw',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'A Calendar behind an input-shaped trigger, in a Popover. Assembled for you rather than left as three pieces to wire, because a date picker is always the same three pieces wired the same way.',
 	importLine: "import { HlmDatePicker } from '@forge-ui';",
-	coreLine: "import { CorDatePicker } from '@forge-ui';",
+	brainLine: "import { BrnDatePicker } from '@forge-ui';",
 	code: `import { Component, signal } from '@angular/core';
 import { HlmDatePicker, HlmLabel } from '@forge-ui';
 

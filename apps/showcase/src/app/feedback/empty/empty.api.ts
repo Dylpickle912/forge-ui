@@ -11,7 +11,7 @@ export const EMPTY_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Feedback',
 	ticket: '86bc0kmye',
-	layers: { shell: true, core: false },
+	layers: { helm: true, brain: false },
 	lead: 'The state a list or page is in when there is nothing to show: icon, headline, explanation and the action that fills it. Three different situations wear it — nothing yet, nothing matched, something failed — and each wants different words.',
 	importLine: "import { HlmEmpty, HlmEmptyTitle, HlmEmptyDescription } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';

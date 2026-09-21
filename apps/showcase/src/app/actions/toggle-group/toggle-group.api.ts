@@ -11,10 +11,10 @@ export const TOGGLE_GROUP_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Actions',
 	ticket: '86bc0kpc5',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'A set of toggles sharing one value — single-select like a radio group, or multi-select like checkboxes. It stays a group of buttons reporting aria-pressed, so it behaves like a toolbar rather than a form control.',
 	importLine: "import { HlmToggleGroup, HlmToggleGroupItem } from '@forge-ui';",
-	coreLine: "import { CorToggleGroup } from '@forge-ui';",
+	brainLine: "import { BrnToggleGroup } from '@forge-ui';",
 	code: `import { Component, signal } from '@angular/core';
 import { HlmToggleGroup, HlmToggleGroupItem } from '@forge-ui';
 

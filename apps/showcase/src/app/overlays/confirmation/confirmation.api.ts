@@ -11,6 +11,6 @@ export const CONFIRMATION_DOC: ComponentDoc = {
 	status: 'not-implemented',
 	category: 'Overlays',
 	ticket: '86bc0kmv2',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'A prepared alert dialog for the common yes/no case — open it with a message and a verb, get a promise back, skip writing a component.',
 };

@@ -16,7 +16,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 		</div>
 		<div class="rounded-pulsar-default border border-pulsar-border-color-subtle p-5">
 			<div class="font-mono text-xs text-pulsar-primary-text">hlm*</div>
-			<h3 class="mt-1.5 mb-2 text-[17px] text-pulsar-text-color-strong">Shell — styled</h3>
+			<h3 class="mt-1.5 mb-2 text-[17px] text-pulsar-text-color-strong">Helm — styled</h3>
 			<p class="m-0 text-pulsar-text-color-subtle">
 				Tailwind-styled directives built on the engine, driven by CVA variants and the Pulsar theme tokens. Drop in and
 				ship.

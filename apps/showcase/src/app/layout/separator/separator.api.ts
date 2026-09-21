@@ -11,10 +11,10 @@ export const SEPARATOR_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Layout',
 	ticket: '86bc0knkt',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'A horizontal or vertical rule. The whole component is one decision: whether the line is meaning or drawing. Decorative is the default, because most rules in an interface are drawing.',
 	importLine: "import { HlmSeparator } from '@forge-ui';",
-	coreLine: "import { CorSeparator } from '@forge-ui';",
+	brainLine: "import { BrnSeparator } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';
 import { HlmSeparator } from '@forge-ui';
 

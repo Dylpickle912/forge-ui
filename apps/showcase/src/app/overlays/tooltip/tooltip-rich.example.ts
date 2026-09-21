@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { HlmButton, HlmTooltip, HlmTooltipTrigger } from '@forge-ui';
-import { CorTooltipDirective } from '@forge-ui';
+import { BrnTooltipDirective } from '@forge-ui';
 import { DocsPreview } from '../../shared/docs';
 
 /**
- * Markup instead of a string: wrap the trigger and project a `corTooltipContent` template.
+ * Markup instead of a string: wrap the trigger and project a `brnTooltipContent` template.
  *
  * A templated tooltip carries no plain text to describe the trigger with, so this one spells
  * the description out — a text tooltip takes its own words and needs nothing.
@@ -12,11 +12,11 @@ import { DocsPreview } from '../../shared/docs';
 @Component({
 	selector: 'app-tooltip-rich-example',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [HlmButton, HlmTooltip, HlmTooltipTrigger, CorTooltipDirective, DocsPreview],
+	imports: [HlmButton, HlmTooltip, HlmTooltipTrigger, BrnTooltipDirective, DocsPreview],
 	template: `
 		<docs-preview layout="start">
 			<hlm-tooltip>
-				<ng-template corTooltipContent>
+				<ng-template brnTooltipContent>
 					<span class="font-medium">Deploy to production</span>
 					<span class="opacity-70">· ⌘↵</span>
 				</ng-template>

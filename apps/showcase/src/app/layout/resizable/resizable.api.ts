@@ -11,10 +11,10 @@ export const RESIZABLE_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Layout',
 	ticket: '86bc0knbq',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'Two panels with a draggable handle between them. The split is a percentage rather than a pixel width, so it survives the window being resized instead of one panel absorbing every change.',
 	importLine: "import { HlmResizable, HlmResizablePanel, HlmResizableHandle } from '@forge-ui';",
-	coreLine: "import { CorResizable } from '@forge-ui';",
+	brainLine: "import { BrnResizable } from '@forge-ui';",
 	code: `import { Component, signal } from '@angular/core';
 import { HlmResizable, HlmResizableHandle, HlmResizablePanel } from '@forge-ui';
 

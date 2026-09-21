@@ -11,10 +11,10 @@ export const CALENDAR_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Date & time',
 	ticket: '86bc0kmn1',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'A month grid with a full keyboard contract, min and max bounds and per-day disabling. One tab stop, not thirty-one: Tab reaches the calendar and the arrow keys move within it.',
 	importLine: "import { HlmCalendar } from '@forge-ui';",
-	coreLine: "import { CorCalendar } from '@forge-ui';",
+	brainLine: "import { BrnCalendar } from '@forge-ui';",
 	code: `import { Component, signal } from '@angular/core';
 import { HlmCalendar } from '@forge-ui';
 

@@ -11,32 +11,32 @@ export const SELECT_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Forms',
 	ticket: '86bc0knk1',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'A listbox on an overlay, with typeahead and keyboard selection. It shares the Popover machinery with Menu but is a different control: it holds a value, so it opens onto the current option rather than the first.',
 	importLine: "import { HlmSelectContent, HlmSelectOption, HlmSelectTrigger } from '@forge-ui';",
-	coreLine: "import { CorSelect, CorSelectTrigger } from '@forge-ui';",
+	brainLine: "import { BrnSelect, BrnSelectTrigger } from '@forge-ui';",
 	code: `import { Component, signal } from '@angular/core';
 import { HlmSelectContent, HlmSelectOption, HlmSelectTrigger } from '@forge-ui';
-import { CorSelect, CorSelectContent, CorSelectOption, CorSelectTrigger } from '@forge-ui';
+import { BrnSelect, BrnSelectContent, BrnSelectOption, BrnSelectTrigger } from '@forge-ui';
 
 @Component({
   selector: 'app-demo',
   imports: [
     HlmSelectTrigger, HlmSelectContent, HlmSelectOption,
-    CorSelect, CorSelectTrigger, CorSelectContent, CorSelectOption,
+    BrnSelect, BrnSelectTrigger, BrnSelectContent, BrnSelectOption,
   ],
   template: \`
-    <cor-select #region [(value)]="value" side="bottom" align="start">
-      <div hlmSelectContent *corSelectContent>
+    <brn-select #region [(value)]="value" side="bottom" align="start">
+      <div hlmSelectContent *brnSelectContent>
         <button hlmSelectOption="eu-west">Europe (Ireland)</button>
         <button hlmSelectOption="us-east">US East (Virginia)</button>
         <button hlmSelectOption="ap-south" disabled>Asia Pacific (Mumbai)</button>
       </div>
-    </cor-select>
+    </brn-select>
 
     <!-- the options only exist while the overlay is open, so the trigger's label comes
          from the same data they are built from -->
-    <button hlmSelectTrigger [corSelectTriggerFor]="region">
+    <button hlmSelectTrigger [brnSelectTriggerFor]="region">
       {{ label() ?? 'Choose a region' }}
     </button>
   \`,
@@ -47,7 +47,7 @@ export class Demo {
 }
 
 // or bind it to a form — the headless layer is a ControlValueAccessor
-// <cor-select formControlName="region">`,
+// <brn-select formControlName="region">`,
 	props: [
 		{
 			name: 'value',
@@ -62,8 +62,8 @@ export class Demo {
 			desc: "The chosen option's text, once that option has rendered. The options live in the overlay template, so this is null until the select has been opened at least once — when your options come from data, render the trigger's label from that data instead.",
 		},
 		{
-			name: 'corSelectTriggerFor',
-			type: 'CorSelect',
+			name: 'brnSelectTriggerFor',
+			type: 'BrnSelect',
 			def: '—',
 			desc: 'The select this button opens. ArrowDown and ArrowUp open it too.',
 		},

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
-	CorCommand,
+	BrnCommand,
 	HlmCommand,
 	HlmCommandEmpty,
 	HlmCommandGroup,
@@ -28,13 +28,13 @@ import { DocsPreview } from '../../shared/docs';
 		HlmCommandItem,
 		HlmCommandEmpty,
 		HlmKbd,
-		CorCommand,
+		BrnCommand,
 		DocsPreview,
 	],
 	template: `
 		<docs-preview>
 			<div class="flex w-full max-w-[26rem] flex-col gap-3">
-				<div hlmCommand #c="corCommand" id="cmd-root">
+				<div hlmCommand #c="brnCommand" id="cmd-root">
 					<input
 						hlmCommandInput
 						id="cmd-input"

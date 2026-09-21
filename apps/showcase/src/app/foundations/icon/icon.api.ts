@@ -11,7 +11,7 @@ export const ICON_DOC: ComponentDoc = {
 	status: 'undocumented',
 	category: 'Foundations',
 	ticket: '86bc0kn1x',
-	layers: { shell: true, core: false },
+	layers: { helm: true, brain: false },
 	lead: 'Renders a registered icon at the current font size. IconRegistryService takes the shipped Lucide and Phosphor sets or your own SVG literals.',
 	importLine: "import { HlmIcon } from '@forge-ui';",
 };

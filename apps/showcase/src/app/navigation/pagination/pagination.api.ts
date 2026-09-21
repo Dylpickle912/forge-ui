@@ -11,21 +11,21 @@ export const PAGINATION_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Navigation',
 	ticket: '86bc0kn91',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'Page links with previous and next controls, and ellipsis truncation for long ranges. It holds the page and works out which numbers to show; it does not navigate, so a page can stay a real URL.',
 	importLine: "import { HlmPagination, HlmPaginationLink } from '@forge-ui';",
-	coreLine: "import { CorPagination, paginationSlots } from '@forge-ui';",
+	brainLine: "import { BrnPagination, paginationSlots } from '@forge-ui';",
 	code: `import { Component, signal } from '@angular/core';
 import {
   HlmPagination, HlmPaginationEllipsis, HlmPaginationLink, HlmPaginationList,
 } from '@forge-ui';
-import { CorPagination } from '@forge-ui';
+import { BrnPagination } from '@forge-ui';
 
 @Component({
   selector: 'app-demo',
-  imports: [HlmPagination, HlmPaginationList, HlmPaginationLink, HlmPaginationEllipsis, CorPagination],
+  imports: [HlmPagination, HlmPaginationList, HlmPaginationLink, HlmPaginationEllipsis, BrnPagination],
   template: \`
-    <nav hlmPagination #p="corPagination" [(page)]="page" [total]="20">
+    <nav hlmPagination #p="brnPagination" [(page)]="page" [total]="20">
       <ol hlmPaginationList>
         <li>
           <button hlmPaginationLink [disabled]="!p.canGoPrevious()" (click)="p.previous()">

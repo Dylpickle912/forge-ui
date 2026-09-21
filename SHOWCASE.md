@@ -1,87 +1,93 @@
 # Forge UI — Component Showcase & Usage Guide
 
 Forge UI is an Angular component library extracted from [spartan](https://github.com/goetzrobin/spartan).
-It ships two layers you compose together:
+It ships two layers you compose together, from one entry point:
 
-| Layer | Package | Prefix | What it is |
-| ----- | ------- | ------ | ---------- |
-| **Ore** (headless) | `@forge-ui/ore` | `ore` / `Ore` | Unstyled, accessible behavior primitives (directives/components). Bring your own styling. |
-| **Frg** (styled) | `@forge-ui/frg` | `frg` / `Frg` | Tailwind-styled components built on top of Ore. Copy-paste ready. |
+| Layer | Prefix | What it is |
+| ----- | ------ | ---------- |
+| **Brain** (headless) | `brn` / `Brn` | Unstyled, accessible behaviour primitives (directives and components). Bring your own styling. |
+| **Helm** (styled) | `hlm` / `Hlm` | Tailwind-styled components built on the brain layer. Ready to use. |
 
-> Rename map from upstream spartan: `brain → ore` (`brn → ore`, `Brn → Ore`) and `helm → frg` (`hlm → frg`, `Hlm → Frg`). CSS utility classes were rebranded `spartan-* → forge-*`.
+> The names come from upstream spartan and mean the same things there: the brain holds the
+> behaviour, the helm is what you see.
+
+The authoritative guide is the **showcase app**: every component has live examples, an API
+table, do/don't guidance and accessibility notes. Run it with `npm run serve:showcase`. What
+follows is the shape of the API, so the examples there read as expected.
 
 ---
 
 ## 1. Install
 
 ```bash
-bun add @forge-ui/ore @forge-ui/frg
-# peer deps (styled layer): tailwindcss v4, tailwind-merge, clsx, class-variance-authority, @ng-icons/core
+npm install
 ```
+
+Peer dependencies for the styled layer: `tailwindcss` v4, `tailwind-merge`, `clsx`,
+`class-variance-authority`.
 
 ## 2. Wire up Tailwind (styled layer only)
 
-The `frg` components rely on utility classes defined in the shipped preset:
+The `hlm` components are built on the design tokens and the type scale in the shipped
+stylesheet, so import it after Tailwind:
 
 ```css
 /* styles.css */
 @import 'tailwindcss';
-@import '@forge-ui/frg-tailwind-preset.css';
-@import '@forge-ui/theme.css';
+@import '@forge-ui/lib/styles/styles.css';
 ```
 
-## 3. Import components — standalone, tree-shakeable
+## 3. Import components
 
-Every component is a **secondary entry point**, so you import only what you use:
+Everything is standalone and tree-shakeable, from a single entry point:
 
 ```ts
-import { OreButton } from '@forge-ui/ore/button';   // headless behavior
-import { FrgButton } from '@forge-ui/frg/button';   // styled directive
+import { BrnButton, HlmButton } from '@forge-ui';
 ```
 
 ---
 
 ## 4. Example — Button
 
-### Headless (Ore)
+### Headless (Brain)
 
 ```ts
 import { Component } from '@angular/core';
-import { OreButton } from '@forge-ui/ore/button';
+import { BrnButton } from '@forge-ui';
 
 @Component({
   selector: 'app-demo',
-  imports: [OreButton],
-  template: `<button oreButton [disabled]="false">Click me</button>`,
+  imports: [BrnButton],
+  template: `<button brnButton [disabled]="false">Click me</button>`,
 })
 export class DemoComponent {}
 ```
 
-`oreButton` gives you the accessibility/disabled behavior (tabindex, `data-disabled`,
-click suppression when disabled) with **no visual styling**.
+`brnButton` gives you the disabled and accessibility behaviour — tabindex, `data-disabled`,
+click suppression while disabled — with **no visual styling at all**.
 
-### Styled (Frg)
+### Styled (Helm)
 
 ```ts
 import { Component } from '@angular/core';
-import { FrgButton } from '@forge-ui/frg/button';
+import { HlmButton } from '@forge-ui';
 
 @Component({
   selector: 'app-demo',
-  imports: [FrgButton],
+  imports: [HlmButton],
   template: `
-    <button frgBtn variant="flat" color="primary">Primary</button>
-    <button frgBtn variant="outline" color="danger" size="sm">Delete</button>
-    <button frgBtn variant="ghost" color="success">Save</button>
-    <a frgBtn variant="link" color="info" href="#">Link</a>
+    <button hlmButton color="primary">Primary</button>
+    <button hlmButton appearance="outline" color="error" size="sm">Delete</button>
+    <button hlmButton appearance="ghost" color="success">Save</button>
+    <a hlmButton appearance="link" color="info" href="#">Link</a>
   `,
 })
 export class DemoComponent {}
 ```
 
-Variants (`buttonVariants` cva): `flat · outline · ghost · link`.
-Colors: `primary · success · danger · info · warning`.
-Sizes: `default · xs · sm · lg · icon · icon-xs · icon-sm · icon-lg`.
+Appearance (`buttonVariants` cva): `flat · outline · ghost · link`.
+Colors: `default · primary · error · success · warning · info`.
+Sizes: `default · sm · lg · icon · icon-sm · icon-lg`.
 
 ---
 
@@ -90,35 +96,32 @@ Sizes: `default · xs · sm · lg · icon · icon-xs · icon-sm · icon-lg`.
 Every component follows the same shape, so once you know one you know them all:
 
 ```ts
-// 1. import the styled directive/component from its entry point
-import { Frg<Name> } from '@forge-ui/frg/<name>';
+// 1. import the styled directive or component
+import { Hlm<Name> } from '@forge-ui';
 // 2. add it to a standalone component's `imports`
-// 3. apply the `frg<Name>` selector in the template
+// 3. apply the `hlm<Name>` selector in the template
 ```
 
-Need behavior only (custom design system)? Import the matching `@forge-ui/ore/<name>` primitive instead.
+Need the behaviour only, for your own design system? Import the matching `Brn<Name>` primitive
+instead — the styled layer is built on exactly that, so nothing is lost by dropping down.
 
----
+A few components are assembled for you rather than left to compose (the Date Picker is a
+popover, a trigger and a calendar wired together), because they are always the same pieces
+wired the same way. The pieces stay exported for the unusual layout.
 
 ## 6. Available components
 
-**Frg (styled):** accordion, alert, alert-dialog, aspect-ratio, autocomplete, avatar, badge,
-breadcrumb, button, button-group, calendar, card, carousel, checkbox, collapsible, **color-picker**,
-combobox, command, **confirmation**, context-menu, date-picker, dialog, drawer, dropdown-menu, empty,
-field, hover-card, input, input-group, input-otp, item, kbd, label, menubar, native-select,
-navigation-menu, pagination, popover, progress, radio-group, resizable, scroll-area, select, separator,
-sheet, sidebar, skeleton, slider, sonner, spinner, **stepper**, switch, table, tabs, textarea, toggle,
-toggle-group, tooltip, typography.
-
-**Ore (headless):** the behavior primitives behind the above (accordion, autocomplete, avatar, button,
-calendar, checkbox, collapsible, **color-picker**, combobox, command, **confirmation**, dialog, drawer,
-field, hover-card, input, label, navigation-menu, popover, progress, radio-group, resizable, select,
-separator, sheet, slider, sonner, **stepper**, switch, tabs, **theme**, toggle, toggle-group, tooltip, …)
-plus shared `core` helpers and `forms` utilities.
+Browse the showcase for the current list and the status of each — it is generated from the
+same data the library is, so it cannot drift. As of now that is 57 pages
+across actions, forms, overlays, navigation, disclosure, data display, date and time, feedback,
+layout and foundations: 47 built, 2 still undocumented, and 8 custom ones yet to come, marked
+*not implemented*.
 
 ## 7. Runnable showcase app
 
-A documentation app lives at `apps/showcase` (examples, usage, and API tables per component, plus a live
-theme switcher). Run it with `nx serve showcase`.
+The documentation app lives at `apps/showcase` — examples, usage and API tables per component,
+with a theme switcher and a text-direction switcher for checking both. Run it with:
 
-Browse `libs/frg/<name>/README.md` and `libs/ore/<name>/README.md` for per-component notes.
+```bash
+npm run serve:showcase
+```

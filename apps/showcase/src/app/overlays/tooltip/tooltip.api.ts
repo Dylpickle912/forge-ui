@@ -11,17 +11,17 @@ export const TOOLTIP_DOC: ComponentDoc = {
 	status: 'stable',
 	category: 'Overlays',
 	ticket: '86bc0kpdg',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'A short, hover- and focus-triggered label. The shell layer supplies delays and the tooltip surface tokens; the core layer owns positioning, touch gestures and the describedby wiring.',
 	importLine: "import { HlmTooltip, HlmTooltipTrigger } from '@forge-ui';",
-	coreLine: "import { CorTooltipTrigger } from '@forge-ui';",
+	brainLine: "import { BrnTooltipTrigger } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';
 import { HlmButton, HlmTooltip, HlmTooltipTrigger } from '@forge-ui';
-import { CorTooltipDirective } from '@forge-ui';
+import { BrnTooltipDirective } from '@forge-ui';
 
 @Component({
   selector: 'app-demo',
-  imports: [HlmButton, HlmTooltip, HlmTooltipTrigger, CorTooltipDirective],
+  imports: [HlmButton, HlmTooltip, HlmTooltipTrigger, BrnTooltipDirective],
   template: \`
     <!-- plain text: no wrapper needed -->
     <button hlmButton appearance="outline"
@@ -32,7 +32,7 @@ import { CorTooltipDirective } from '@forge-ui';
 
     <!-- rich content: wrap in <hlm-tooltip> and project a template -->
     <hlm-tooltip>
-      <ng-template corTooltipContent>
+      <ng-template brnTooltipContent>
         <span class="font-medium">Deploy</span> · ⌘↵
       </ng-template>
       <button hlmButton color="primary" hlmTooltipTrigger position="below">Deploy</button>

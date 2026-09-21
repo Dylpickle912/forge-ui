@@ -11,6 +11,6 @@ export const TIME_RANGE_PICKER_DOC: ComponentDoc = {
 	status: 'not-implemented',
 	category: 'Date & time',
 	ticket: '86bc0kp6k',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'A start and end time chosen together, validated so the end never precedes the start.',
 };

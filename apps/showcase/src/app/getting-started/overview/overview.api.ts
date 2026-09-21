@@ -12,7 +12,7 @@ export const OVERVIEW_DOC: ComponentDoc = {
 	category: 'Getting started',
 	lead: 'An Angular component library in two layers: headless behaviour primitives and Tailwind-styled shells built on top of them. Fork of spartan, trimmed to just the components.',
 	importLine: "import { HlmButton } from '@forge-ui';",
-	coreLine: "import { CorButton } from '@forge-ui';",
+	brainLine: "import { BrnButton } from '@forge-ui';",
 	code: `// standalone component, tree-shakeable imports
 import { Component } from '@angular/core';
 import { HlmButton, HlmIcon } from '@forge-ui';
@@ -52,7 +52,7 @@ export class Demo {}`,
 	],
 	donts: [
 		"Don't hand-edit generated Tailwind classes on shell directives — pass class and let hlm() merge.",
-		"Don't mix the core and shell layers for the same component instance.",
+		"Don't mix the brain and helm layers for the same component instance.",
 		"Don't ship the whole barrel import in a lazy route.",
 	],
 	a11y: [

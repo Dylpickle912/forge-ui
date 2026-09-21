@@ -11,7 +11,7 @@ export const ITEM_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Data display',
 	ticket: '86bc0kn48',
-	layers: { shell: true, core: false },
+	layers: { helm: true, brain: false },
 	lead: 'One row in a list: leading media, a title and description, and a trailing action, aligned across siblings. The interactive variant is styling only — put the directive on a button or a link when the row really is one.',
 	importLine: "import { HlmItem, HlmItemContent, HlmItemTitle } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';

@@ -11,10 +11,10 @@ export const LABEL_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Forms',
 	ticket: '86bc0kn5k',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'A label bound to its control through the native for attribute, so clicking it focuses or toggles the control. Pass disabled alongside the control to grey both out together.',
 	importLine: "import { HlmLabel } from '@forge-ui';",
-	coreLine: "import { CorLabel } from '@forge-ui';",
+	brainLine: "import { BrnLabel } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';
 import { HlmLabel } from '@forge-ui';
 
@@ -48,7 +48,7 @@ export class Demo {}`,
 			name: 'disabled',
 			type: 'boolean',
 			def: 'false',
-			desc: 'Forwarded to CorLabel: sets data-disabled, drops to the disabled text colour and shows not-allowed on hover.',
+			desc: 'Forwarded to BrnLabel: sets data-disabled, drops to the disabled text colour and shows not-allowed on hover.',
 		},
 		{ name: 'class', type: 'ClassValue', def: "''", desc: 'Merged over the variant classes with hlm().' },
 		{

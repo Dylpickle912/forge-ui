@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 @import '../../forge-ui/src/lib/styles/styles.css';
 
-/* Scan the component library source so the utility classes used in frg templates are generated. */
+/* Scan the component library source so the utility classes used in hlm templates are generated. */
 @source '../../forge-ui/src';
 @source './';
 

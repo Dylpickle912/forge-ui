@@ -11,19 +11,19 @@ export const CAROUSEL_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Data display',
 	ticket: '86bc0kmnz',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'A horizontally scrolling, snapping track with previous and next controls. A native scroller with CSS scroll snapping, not a transform-driven slider — so swiping, momentum and keyboard scrolling all work without being reimplemented.',
 	importLine: "import { HlmCarousel, HlmCarouselItem, HlmCarouselControl } from '@forge-ui';",
-	coreLine: "import { CorCarousel } from '@forge-ui';",
+	brainLine: "import { BrnCarousel } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';
 import { HlmCarousel, HlmCarouselControl, HlmCarouselItem } from '@forge-ui';
-import { CorCarousel } from '@forge-ui';
+import { BrnCarousel } from '@forge-ui';
 
 @Component({
   selector: 'app-demo',
-  imports: [HlmCarousel, HlmCarouselItem, HlmCarouselControl, CorCarousel],
+  imports: [HlmCarousel, HlmCarouselItem, HlmCarouselControl, BrnCarousel],
   template: \`
-    <div hlmCarousel #c="corCarousel" aria-label="Recent projects">
+    <div hlmCarousel #c="brnCarousel" aria-label="Recent projects">
       @for (item of items; track item.id) {
         <div hlmCarouselItem class="w-64">…</div>
       }

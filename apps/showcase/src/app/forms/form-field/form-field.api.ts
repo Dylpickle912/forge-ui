@@ -11,10 +11,10 @@ export const FORM_FIELD_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Forms',
 	ticket: '86bc0kmzw',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'Field, wired to the Angular control inside it. Derives aria-describedby and aria-invalid from the form state and turns the failed validator into a sentence, so none of that has to be repeated per field.',
 	importLine: "import { HlmFormField } from '@forge-ui';",
-	coreLine: "import { provideCorFormFieldErrors } from '@forge-ui';",
+	brainLine: "import { provideBrnFormFieldErrors } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HlmFormField, HlmInput, HlmLabel } from '@forge-ui';
@@ -45,7 +45,7 @@ export class Demo {
 }
 
 // or set the wording once for the whole app
-// providers: [provideCorFormFieldErrors({ required: 'We need this one.' })]`,
+// providers: [provideBrnFormFieldErrors({ required: 'We need this one.' })]`,
 	props: [
 		{
 			name: 'description',
@@ -55,7 +55,7 @@ export class Demo {
 		},
 		{
 			name: 'errorMessages',
-			type: 'CorErrorMessages',
+			type: 'BrnErrorMessages',
 			def: '{}',
 			desc: 'Wording for this field only, merged over the injected defaults. Values are a string or a function of the validator payload.',
 		},
@@ -72,7 +72,7 @@ export class Demo {
 			desc: 'Passed through to the Field underneath.',
 		},
 		{
-			name: 'provideCorFormFieldErrors()',
+			name: 'provideBrnFormFieldErrors()',
 			type: '(messages) => Provider',
 			def: '—',
 			desc: 'Set the default wording for an app or a subtree. Merged over DEFAULT_ERROR_MESSAGES.',
@@ -80,7 +80,7 @@ export class Demo {
 	],
 	dos: [
 		'Let the field own aria-describedby and aria-invalid instead of writing them per control.',
-		'Set the wording once with provideCorFormFieldErrors, and override per field only where it reads oddly.',
+		'Set the wording once with provideBrnFormFieldErrors, and override per field only where it reads oddly.',
 		'Use eager for a field the user has already submitted once.',
 	],
 	donts: [

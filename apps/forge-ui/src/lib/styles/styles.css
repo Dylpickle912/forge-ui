@@ -321,51 +321,51 @@
 
 /** TYPOGRAPHY **/
 
-.shl-h1 {
+.hlm-h1 {
 	@apply text-3xl font-extrabold tracking-tight;
 }
 
-.shl-h2 {
+.hlm-h2 {
 	@apply border-pulsar-border-color-default border-b pb-2 text-3xl font-semibold tracking-tight transition-colors first:mt-0;
 }
 
-.shl-h3 {
+.hlm-h3 {
 	@apply text-2xl font-semibold tracking-tight;
 }
 
-.shl-h4 {
+.hlm-h4 {
 	@apply text-xl font-semibold tracking-tight;
 }
 
-.shl-p {
+.hlm-p {
 	@apply leading-7 not-first:mt-6;
 }
 
-.shl-lead {
+.hlm-lead {
 	@apply text-xl text-pulsar-text-color-subtle;
 }
 
-.shl-large {
+.hlm-large {
 	@apply text-lg font-semibold;
 }
 
-.shl-blockquote {
+.hlm-blockquote {
 	@apply mt-6 border-pulsar-border-color-default border-l-2 pl-6 italic;
 }
 
-.shl-code {
+.hlm-code {
 	@apply relative rounded bg-black/5 dark:bg-white/5 px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold;
 }
 
-.shl-small {
+.hlm-small {
 	@apply text-sm font-medium leading-none;
 }
 
-.shl-muted {
+.hlm-muted {
 	@apply text-sm text-pulsar-text-color-subtle;
 }
 
-.shl-ul {
+.hlm-ul {
 	@apply my-6 ml-6 list-disc [&>li]:mt-2;
 }
 

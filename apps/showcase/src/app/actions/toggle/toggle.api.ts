@@ -11,10 +11,10 @@ export const TOGGLE_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Actions',
 	ticket: '86bc0kpbj',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'A button that stays pressed. It reports aria-pressed rather than aria-checked, because it is a button whose effect is currently applied — bold in an editor — not a value being chosen.',
 	importLine: "import { HlmToggle } from '@forge-ui';",
-	coreLine: "import { CorToggle } from '@forge-ui';",
+	brainLine: "import { BrnToggle } from '@forge-ui';",
 	code: `import { Component, signal } from '@angular/core';
 import { HlmToggle } from '@forge-ui';
 

@@ -7,7 +7,7 @@ import {
 	HlmMenuSeparator,
 	HlmMenuShortcut,
 } from '@forge-ui';
-import { CorMenu, CorMenuContent, CorMenuItem, CorMenuTrigger } from '@forge-ui';
+import { BrnMenu, BrnMenuContent, BrnMenuItem, BrnMenuTrigger } from '@forge-ui';
 import { DocsPreview } from '../../shared/docs';
 
 /** Open it, then use the arrows or type the first letters of an item. */
@@ -21,17 +21,17 @@ import { DocsPreview } from '../../shared/docs';
 		HlmMenuLabel,
 		HlmMenuSeparator,
 		HlmMenuShortcut,
-		CorMenu,
-		CorMenuContent,
-		CorMenuItem,
-		CorMenuTrigger,
+		BrnMenu,
+		BrnMenuContent,
+		BrnMenuItem,
+		BrnMenuTrigger,
 		DocsPreview,
 	],
 	template: `
 		<docs-preview>
 			<div class="flex flex-col items-center gap-3">
-				<cor-menu #menu side="bottom" align="start" [sideOffset]="6">
-					<div hlmMenuContent *corMenuContent id="menu-panel" class="w-56">
+				<brn-menu #menu side="bottom" align="start" [sideOffset]="6">
+					<div hlmMenuContent *brnMenuContent id="menu-panel" class="w-56">
 						<div hlmMenuLabel>Workspace</div>
 						<button hlmMenuItem id="mi-rename" (selected)="run('Rename')">
 							Rename <span hlmMenuShortcut>⌘R</span>
@@ -44,9 +44,9 @@ import { DocsPreview } from '../../shared/docs';
 						<div hlmMenuSeparator></div>
 						<button hlmMenuItem id="mi-delete" color="error" (selected)="run('Delete')">Delete</button>
 					</div>
-				</cor-menu>
+				</brn-menu>
 
-				<button hlmButton appearance="outline" id="menu-trigger" [corMenuTriggerFor]="menu">Actions</button>
+				<button hlmButton appearance="outline" id="menu-trigger" [brnMenuTriggerFor]="menu">Actions</button>
 				<span class="font-mono text-xs text-pulsar-text-color-subtle">last = {{ last() }}</span>
 			</div>
 		</docs-preview>

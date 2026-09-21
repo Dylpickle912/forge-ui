@@ -11,8 +11,8 @@ export const TYPOGRAPHY_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Foundations',
 	ticket: '86bc0kpeh',
-	layers: { shell: true, core: false },
-	lead: 'The type scale as directives over the .shl-* classes in styles.css. Applied to the element you choose, because the heading level belongs to your document outline rather than to how big the text looks.',
+	layers: { helm: true, brain: false },
+	lead: 'The type scale as directives over the .hlm-* classes in styles.css. Applied to the element you choose, because the heading level belongs to your document outline rather than to how big the text looks.',
 	importLine: "import { HlmH1, HlmP, HlmLead } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';
 import { HlmBlockquote, HlmCode, HlmH1, HlmH2, HlmLead, HlmP, HlmUl } from '@forge-ui';
@@ -63,7 +63,7 @@ export class Demo {}`,
 	dos: [
 		'Choose the element for the outline and the directive for the size; they are separate decisions.',
 		'Use hlmLead for the one paragraph that introduces a page.',
-		'Reach for the .shl-* classes directly in prose Angular never renders.',
+		'Reach for the .hlm-* classes directly in prose Angular never renders.',
 	],
 	donts: [
 		'Don’t pick a heading level to get a font size — that is what these directives are for.',

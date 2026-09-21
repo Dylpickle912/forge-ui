@@ -241,14 +241,14 @@ export class DocsStub {
 	/** The directories this element's code belongs in, derived from its layers and id. */
 	protected readonly paths = computed(() => {
 		const d = this.doc();
-		const layers = d.layers ?? { shell: true, core: false };
+		const layers = d.layers ?? { helm: true, brain: false };
 		const rows: { layer: string; dir: string }[] = [];
 
-		if (layers.core) {
-			rows.push({ layer: 'Core — headless (Cor*)', dir: `apps/forge-ui/src/lib/core/${d.id}/` });
+		if (layers.brain) {
+			rows.push({ layer: 'Brain — headless (Brn*)', dir: `apps/forge-ui/src/lib/brain/${d.id}/` });
 		}
-		if (layers.shell) {
-			rows.push({ layer: 'Shell — styled (Hlm*)', dir: `apps/forge-ui/src/lib/shell/${d.id}/` });
+		if (layers.helm) {
+			rows.push({ layer: 'Helm — styled (Hlm*)', dir: `apps/forge-ui/src/lib/helm/${d.id}/` });
 		}
 		if (d.category) {
 			rows.push({ layer: 'Docs', dir: `apps/showcase/src/app/${categoryDir(d.category)}/${d.id}/` });
@@ -292,11 +292,11 @@ export function categoryDir(label: string): string {
 						>
 							{{ d.importLine }}
 						</code>
-						@if (d.coreLine) {
+						@if (d.brainLine) {
 							<code
 								class="rounded-pulsar-default border border-pulsar-border-color-subtle bg-pulsar-background-color-subtle px-2 py-1 font-mono text-xs text-pulsar-text-color-subtle"
 							>
-								{{ d.coreLine }}
+								{{ d.brainLine }}
 							</code>
 						}
 					</div>

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { CorCarousel, HlmCarousel, HlmCarouselControl, HlmCarouselItem } from '@forge-ui';
+import { BrnCarousel, HlmCarousel, HlmCarouselControl, HlmCarouselItem } from '@forge-ui';
 import { DocsPreview } from '../../shared/docs';
 
 const SLIDES = [
@@ -15,13 +15,13 @@ const SLIDES = [
 @Component({
 	selector: 'app-carousel-basic-example',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [HlmCarousel, HlmCarouselItem, HlmCarouselControl, CorCarousel, DocsPreview],
+	imports: [HlmCarousel, HlmCarouselItem, HlmCarouselControl, BrnCarousel, DocsPreview],
 	template: `
 		<docs-preview>
 			<div class="flex w-full max-w-[34rem] flex-col gap-3">
 				<div
 					hlmCarousel
-					#c="corCarousel"
+					#c="brnCarousel"
 					id="car-track"
 					aria-label="Platform features"
 					(indexChanged)="current.set($event)"

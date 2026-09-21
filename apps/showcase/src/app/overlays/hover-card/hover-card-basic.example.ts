@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { HlmAvatar, HlmAvatarFallback, HlmHoverCardContent } from '@forge-ui';
-import { CorHoverCard, CorHoverCardContent, CorHoverCardTrigger } from '@forge-ui';
+import { BrnHoverCard, BrnHoverCardContent, BrnHoverCardTrigger } from '@forge-ui';
 import { DocsPreview } from '../../shared/docs';
 
 /**
@@ -14,15 +14,15 @@ import { DocsPreview } from '../../shared/docs';
 		HlmHoverCardContent,
 		HlmAvatar,
 		HlmAvatarFallback,
-		CorHoverCard,
-		CorHoverCardContent,
-		CorHoverCardTrigger,
+		BrnHoverCard,
+		BrnHoverCardContent,
+		BrnHoverCardTrigger,
 		DocsPreview,
 	],
 	template: `
 		<docs-preview>
-			<cor-hover-card #card side="bottom" align="start" [sideOffset]="6">
-				<div hlmHoverCardContent *corHoverCardContent id="hc-panel">
+			<brn-hover-card #card side="bottom" align="start" [sideOffset]="6">
+				<div hlmHoverCardContent *brnHoverCardContent id="hc-panel">
 					<div class="flex items-center gap-2.5">
 						<span hlmAvatar size="sm" role="img" aria-label="Ada Lovelace">
 							<span hlmAvatarFallback>AL</span>
@@ -39,12 +39,12 @@ import { DocsPreview } from '../../shared/docs';
 						See profile →
 					</a>
 				</div>
-			</cor-hover-card>
+			</brn-hover-card>
 
 			<p class="m-0 text-sm text-pulsar-text-color-default">
 				Reviewed by
 				<a
-					[corHoverCardTrigger]="card"
+					[brnHoverCardTrigger]="card"
 					id="hc-trigger"
 					href="#/overview"
 					class="text-pulsar-primary-text no-underline hover:underline"

@@ -11,7 +11,7 @@ export const ASPECT_RATIO_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Layout',
 	ticket: '86bc0kmhc',
-	layers: { shell: true, core: false },
+	layers: { helm: true, brain: false },
 	lead: 'Holds its content at a fixed width-to-height ratio, reserving the space before the content arrives. Built on the CSS aspect-ratio property, so it is one element rather than a wrapper and an absolutely positioned child.',
 	importLine: "import { HlmAspectRatio } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';

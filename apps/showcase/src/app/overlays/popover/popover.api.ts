@@ -11,28 +11,28 @@ export const POPOVER_DOC: ComponentDoc = {
 	status: 'stable',
 	category: 'Overlays',
 	ticket: '86bc0kn9u',
-	layers: { shell: true, core: true },
-	lead: 'A non-modal overlay anchored to its trigger. CorPopover extends the dialog primitive with side / align positioning and no backdrop, so the page stays interactive.',
+	layers: { helm: true, brain: true },
+	lead: 'A non-modal overlay anchored to its trigger. BrnPopover extends the dialog primitive with side / align positioning and no backdrop, so the page stays interactive.',
 	importLine: "import { HlmPopoverContent } from '@forge-ui';",
-	coreLine: "import { CorPopover, CorPopoverTrigger } from '@forge-ui';",
+	brainLine: "import { BrnPopover, BrnPopoverTrigger } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';
 import { HlmButton, HlmPopoverContent } from '@forge-ui';
-import { CorPopover, CorPopoverContent, CorPopoverTrigger } from '@forge-ui';
+import { BrnPopover, BrnPopoverContent, BrnPopoverTrigger } from '@forge-ui';
 
 @Component({
   selector: 'app-demo',
   imports: [
     HlmButton, HlmPopoverContent,
-    CorPopover, CorPopoverContent, CorPopoverTrigger,
+    BrnPopover, BrnPopoverContent, BrnPopoverTrigger,
   ],
   template: \`
-    <cor-popover #popover side="bottom" align="center" [sideOffset]="8">
-      <div hlmPopoverContent *corPopoverContent>
+    <brn-popover #popover side="bottom" align="center" [sideOffset]="8">
+      <div hlmPopoverContent *brnPopoverContent>
         <p class="text-sm">Builds run on every push to a tracked branch.</p>
       </div>
-    </cor-popover>
+    </brn-popover>
 
-    <button hlmButton appearance="outline" [corPopoverTriggerFor]="popover">
+    <button hlmButton appearance="outline" [brnPopoverTriggerFor]="popover">
       Build settings
     </button>
   \`,
@@ -66,7 +66,7 @@ export class Demo {}`,
 		"Don't open a popover on hover — that is a tooltip.",
 	],
 	a11y: [
-		'The trigger carries aria-haspopup, aria-expanded and aria-controls from CorDialogTrigger.',
+		'The trigger carries aria-haspopup, aria-expanded and aria-controls from BrnDialogTrigger.',
 		'Escape closes the panel and returns focus to the trigger.',
 		'The panel exposes data-state="open" | "closed" for enter/exit animation hooks.',
 	],
