@@ -29,6 +29,8 @@ import {
 	daysInMonth,
 	EMPTY_SEGMENTS,
 	formatSegment,
+	isSeparatorKey,
+	parsePasted,
 	sameInstant,
 	segmentDigits,
 	segmentLabel,
@@ -66,6 +68,7 @@ import {
 		'[attr.aria-invalid]': 'outOfRange() || null',
 		'[attr.data-disabled]': 'disabled() || null',
 		'(focusout)': 'onFocusOut($event)',
+		'(paste)': 'onPaste($event)',
 	},
 })
 export class BrnDateField implements ControlValueAccessor {
@@ -303,6 +306,29 @@ export class BrnDateField implements ControlValueAccessor {
 		}
 	}
 
+	/**
+	 * Take a pasted date, whatever shape it arrived in.
+	 *
+	 * A field people can only type into one digit at a time is a field they cannot paste a
+	 * date into, and copying one out of a spreadsheet or a ticket is how half of them arrive.
+	 */
+	protected onPaste(event: ClipboardEvent): void {
+		if (this.disabled() || this.readonly()) return;
+
+		const text = event.clipboardData?.getData('text') ?? '';
+		const parsed = parsePasted(text, this.segments(), this.hourCycle());
+		if (!parsed) return;
+
+		// Only swallow the paste once it is understood, so an unreadable one still reaches
+		// whatever else on the page might want it.
+		event.preventDefault();
+
+		const next: BrnDateSegmentValues = { ...this._values(), ...parsed };
+		this._resetBuffer();
+		this._values.set(next);
+		this._commit(next);
+	}
+
 	public setDayPeriod(period: 'AM' | 'PM'): void {
 		if (this.disabled() || this.readonly()) return;
 		this._set('dayPeriod', period);
@@ -527,6 +553,12 @@ export class BrnDateSegment implements OnInit, OnDestroy {
 		if (/^[0-9]$/.test(event.key)) {
 			event.preventDefault();
 			return field.typeDigit(type, event.key);
+		}
+
+		// A typed separator means the segment is finished, which is what it means on paper.
+		if (isSeparatorKey(event.key)) {
+			event.preventDefault();
+			return field.move(1);
 		}
 
 		// a and p are how every native time field takes AM and PM, from anywhere in the field.

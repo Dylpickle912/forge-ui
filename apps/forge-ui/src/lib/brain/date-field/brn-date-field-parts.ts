@@ -311,3 +311,91 @@ export function applyDigit(
 		advance: appended.length >= digits || candidate * 10 > range.max,
 	};
 }
+
+/**
+ * The characters that mean "next segment".
+ *
+ * People type the separators they see — `3/14/2027`, `14.03.2027`, `16:35`. Swallowing them
+ * is the difference between a field that takes dictation and one that has to be learned.
+ */
+export function isSeparatorKey(key: string): boolean {
+	return key === '/' || key === '-' || key === '.' || key === ':' || key === ',' || key === ' ';
+}
+
+/**
+ * Read a pasted date.
+ *
+ * Deliberately not `Date.parse`: that is lenient in ways nobody wants (it will happily read
+ * `14` as the year 2014) and it only knows Gregorian dates in a handful of shapes. Pulling the
+ * numbers out and placing them by position handles the two things people actually paste — an
+ * ISO timestamp from a system, and a date in the shape the field itself displays.
+ *
+ * Returns null when the text does not produce a value every segment can hold, since a
+ * half-understood paste is worse than none.
+ */
+export function parsePasted(
+	text: string,
+	order: BrnDateSegmentType[],
+	hourCycle: BrnHourCycle,
+): Partial<BrnDateSegmentValues> | null {
+	const trimmed = text.trim();
+	if (!trimmed) return null;
+
+	const result: Partial<BrnDateSegmentValues> = {};
+	let rest = trimmed;
+
+	// ISO first, whatever the field's own order is: 2027-03-14 means year, month, day
+	// everywhere it is written, and placing those by the field's order would read it as
+	// 14 March in a day-first locale.
+	const iso = /(\d{4})-(\d{1,2})-(\d{1,2})/.exec(trimmed);
+	if (iso) {
+		result.year = Number.parseInt(iso[1], 10);
+		result.month = Number.parseInt(iso[2], 10);
+		result.day = Number.parseInt(iso[3], 10);
+		rest = trimmed.slice(iso.index + iso[0].length);
+	}
+
+	const time = /(\d{1,2}):(\d{2})(?::(\d{2}))?/.exec(rest);
+	if (time) {
+		result.hour = Number.parseInt(time[1], 10);
+		result.minute = Number.parseInt(time[2], 10);
+		if (time[3] !== undefined) result.second = Number.parseInt(time[3], 10);
+		rest = rest.slice(0, time.index) + rest.slice(time.index + time[0].length);
+	}
+
+	if (!iso) {
+		// No ISO date, so the numbers left over are in the order this field shows them.
+		const numbers = rest.match(/\d+/g) ?? [];
+		const dateSegments = order.filter((type) => type === 'year' || type === 'month' || type === 'day');
+		if (numbers.length < dateSegments.length) return null;
+
+		dateSegments.forEach((type, index) => {
+			result[type] = Number.parseInt(numbers[index], 10);
+		});
+	}
+
+	const period = /\b(am|pm)\b/i.exec(trimmed);
+	if (period) result.dayPeriod = period[1].toUpperCase() as 'AM' | 'PM';
+
+	// A pasted 24-hour time into a 12-hour field is still a time the user meant.
+	if (hourCycle === 12 && result.hour !== undefined && result.hour !== null && !period) {
+		const converted = from24Hour(result.hour, 12);
+		result.hour = converted.hour;
+		result.dayPeriod = converted.dayPeriod;
+	}
+	if (hourCycle === 24 && result.dayPeriod) {
+		result.hour = to24Hour(result.hour ?? 0, result.dayPeriod);
+		delete result.dayPeriod;
+	}
+
+	// Every number has to fit the segment it landed in, or the paste was not understood.
+	const merged: BrnDateSegmentValues = { ...EMPTY_SEGMENTS, ...result };
+	for (const [type, value] of Object.entries(result)) {
+		if (type === 'dayPeriod' || value === undefined || value === null) continue;
+
+		const range = segmentRange(type as BrnDateSegmentType, merged, hourCycle);
+		if ((value as number) < range.min || (value as number) > range.max) return null;
+	}
+
+	return result;
+}

@@ -12,7 +12,7 @@ export const DATE_FIELD_DOC: ComponentDoc = {
 	category: 'Date & time',
 	ticket: '86bc40vtd',
 	layers: { helm: true, brain: true },
-	lead: 'A date typed in place, one segment at a time: month, day and year, and optionally hours, minutes, seconds and AM/PM. The arrows move between segments and change the one you are on; digits go straight in. Custom to Forge UI — spartan has no equivalent.',
+	lead: 'A date typed in place, one segment at a time: month, day and year, and optionally hours, minutes, seconds and AM/PM. The arrows move between segments and change the one you are on, digits go straight in, and the separators you would write anyway move you along. Paste a date and it is read. Custom to Forge UI — spartan has no equivalent.',
 	importLine: "import { HlmDateField } from '@forge-ui';",
 	brainLine: "import { BrnDateField, BrnDateSegment } from '@forge-ui';",
 	code: `import { Component, signal } from '@angular/core';
@@ -75,6 +75,16 @@ export class Demo {
 		{ name: 'readonly', type: 'boolean', def: 'false', desc: 'Navigable and announced, but not editable.' },
 		{ name: '(changed)', type: 'output<Date | null>', def: '—', desc: 'Emits when the value becomes complete, changes, or is cleared.' },
 	],
+	keyboard: [
+		'Left / Right — previous and next segment, following the reading direction',
+		'Up / Down — change the focused segment, wrapping at its ends',
+		'0-9 — type into the segment, moving on once no further digit could be valid',
+		'/ - . : , space — finish this segment and move to the next, so a date can be typed the way it is written',
+		'Home / End — first and last segment',
+		'Backspace / Delete — clear the segment',
+		'a / p — AM and PM, from anywhere in a 12-hour field',
+		'Ctrl/Cmd + V — paste a date, in ISO or in the order the field shows',
+	],
 	dos: [
 		'Name the field with aria-label or aria-labelledby — a segmented field is not a labelable element, so <label for> does nothing.',
 		'Use it for dates away from today, like a birth date or an expiry, where typing beats paging a calendar.',
@@ -84,6 +94,7 @@ export class Demo {
 		'Don’t hardcode mm/dd/yyyy in a label or placeholder; the order comes from the locale and will not always match.',
 		'Don’t treat a partly filled field as a value — it reports null until every segment is in.',
 		'Don’t put a separate time input next to it; raise the granularity instead, so there is one value and not two.',
+		'Don’t tell people to type without separators — the ones they would write anyway are accepted and move them along.',
 	],
 	a11y: [
 		'Each segment is a spinbutton with aria-valuenow, aria-valuemin, aria-valuemax and aria-valuetext, wrapped in a role="group" that carries the field’s name.',
@@ -91,5 +102,6 @@ export class Demo {
 		'Up and down spin the focused segment and wrap; Home and End reach the ends; Backspace clears; a and p set AM and PM.',
 		'An empty segment announces as "Empty" rather than reading out its placeholder text as if it were a value.',
 		'Left and right follow the reading direction, so the field behaves in an RTL page the way the rest of it does.',
+		'A paste that cannot be read whole is refused rather than half-applied, so the field never holds a date nobody typed.',
 	],
 };
