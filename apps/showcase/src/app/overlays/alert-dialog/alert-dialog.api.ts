@@ -11,23 +11,23 @@ export const ALERT_DIALOG_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Overlays',
 	ticket: '86bc0kmfy',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'A dialog that will not be dismissed by accident. Clicking the backdrop and pressing Escape are both off, so the user has to answer — use it when walking away halfway would leave things worse than either answer.',
 	importLine: "import { HlmAlertDialog } from '@forge-ui';",
-	coreLine: "import { CorAlertDialog } from '@forge-ui';",
+	brainLine: "import { BrnAlertDialog } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';
 import {
   HlmAlertDialog, HlmButton, HlmDialogContent, HlmDialogDescription,
   HlmDialogFooter, HlmDialogHeader, HlmDialogTitle,
 } from '@forge-ui';
-import { CorDialogClose, CorDialogTrigger } from '@forge-ui';
+import { BrnDialogClose, BrnDialogTrigger } from '@forge-ui';
 
 @Component({
   selector: 'app-demo',
   imports: [
     HlmAlertDialog, HlmButton, HlmDialogContent, HlmDialogHeader,
     HlmDialogFooter, HlmDialogTitle, HlmDialogDescription,
-    CorDialogTrigger, CorDialogClose,
+    BrnDialogTrigger, BrnDialogClose,
   ],
   template: \`
     <hlm-alert-dialog #confirm>
@@ -39,13 +39,13 @@ import { CorDialogClose, CorDialogTrigger } from '@forge-ui';
           </p>
         </hlm-dialog-header>
         <hlm-dialog-footer>
-          <button hlmButton appearance="outline" corDialogClose>Keep it</button>
-          <button hlmButton color="error" corDialogClose (click)="remove()">Delete</button>
+          <button hlmButton appearance="outline" brnDialogClose>Keep it</button>
+          <button hlmButton color="error" brnDialogClose (click)="remove()">Delete</button>
         </hlm-dialog-footer>
       </hlm-dialog-content>
     </hlm-alert-dialog>
 
-    <button hlmButton color="error" [corDialogTriggerFor]="confirm">Delete workspace</button>
+    <button hlmButton color="error" [brnDialogTriggerFor]="confirm">Delete workspace</button>
   \`,
 })
 export class Demo {}`,
@@ -75,7 +75,7 @@ export class Demo {}`,
 			desc: 'Dims the page behind, so it is clear nothing else is reachable until this is answered.',
 		},
 		{
-			name: 'corDialogClose',
+			name: 'brnDialogClose',
 			type: 'directive',
 			def: '—',
 			desc: 'On a button inside, closes the dialog. Both answers need one.',

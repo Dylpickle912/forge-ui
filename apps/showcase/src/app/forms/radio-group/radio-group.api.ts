@@ -11,10 +11,10 @@ export const RADIO_GROUP_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Forms',
 	ticket: '86bc0knb9',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'Mutually exclusive options. The group is one tab stop, not one per option: Tab moves past the whole set and the arrow keys move within it, selecting as they go, which is how native radios behave.',
 	importLine: "import { HlmRadio, HlmRadioGroup } from '@forge-ui';",
-	coreLine: "import { CorRadio, CorRadioGroup } from '@forge-ui';",
+	brainLine: "import { BrnRadio, BrnRadioGroup } from '@forge-ui';",
 	code: `import { Component, signal } from '@angular/core';
 import { HlmLabel, HlmRadio, HlmRadioGroup } from '@forge-ui';
 

@@ -8,7 +8,7 @@ import {
 	HlmDialogHeader,
 	HlmDialogTitle,
 } from '@forge-ui';
-import { CorAlertDialogContent, CorDialogClose, CorDialogTrigger } from '@forge-ui';
+import { BrnAlertDialogContent, BrnDialogClose, BrnDialogTrigger } from '@forge-ui';
 import { DocsPreview } from '../../shared/docs';
 
 /**
@@ -26,16 +26,16 @@ import { DocsPreview } from '../../shared/docs';
 		HlmDialogFooter,
 		HlmDialogTitle,
 		HlmDialogDescription,
-		CorDialogTrigger,
-		CorDialogClose,
-		CorAlertDialogContent,
+		BrnDialogTrigger,
+		BrnDialogClose,
+		BrnAlertDialogContent,
 		DocsPreview,
 	],
 	template: `
 		<docs-preview>
 			<div class="flex flex-col items-center gap-3">
 				<hlm-alert-dialog #notice>
-					<hlm-dialog-content *corAlertDialogContent id="ack-panel" class="sm:max-w-[24rem]">
+					<hlm-dialog-content *brnAlertDialogContent id="ack-panel" class="sm:max-w-[24rem]">
 						<hlm-dialog-header>
 							<h3 hlmDialogTitle>Your session expired</h3>
 							<p hlmDialogDescription>
@@ -44,14 +44,14 @@ import { DocsPreview } from '../../shared/docs';
 							</p>
 						</hlm-dialog-header>
 						<hlm-dialog-footer>
-							<button hlmButton color="primary" id="ack-ok" corDialogClose (click)="acknowledge()">
+							<button hlmButton color="primary" id="ack-ok" brnDialogClose (click)="acknowledge()">
 								Sign in again
 							</button>
 						</hlm-dialog-footer>
 					</hlm-dialog-content>
 				</hlm-alert-dialog>
 
-				<button hlmButton appearance="outline" id="ack-trigger" [corDialogTriggerFor]="notice">
+				<button hlmButton appearance="outline" id="ack-trigger" [brnDialogTriggerFor]="notice">
 					Show notice
 				</button>
 				<span class="font-mono text-xs text-pulsar-text-color-subtle">acknowledged = {{ seen() }}</span>

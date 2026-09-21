@@ -11,10 +11,10 @@ export const PROGRESS_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Feedback',
 	ticket: '86bc0knac',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'A progress bar for when you know how far along the operation is — and for when you do not. A null value is indeterminate, which is a different thing from zero.',
 	importLine: "import { HlmProgress } from '@forge-ui';",
-	coreLine: "import { CorProgress } from '@forge-ui';",
+	brainLine: "import { BrnProgress } from '@forge-ui';",
 	code: `import { Component, signal } from '@angular/core';
 import { HlmProgress } from '@forge-ui';
 

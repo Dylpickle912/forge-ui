@@ -11,7 +11,7 @@ export const SPINNER_DOC: ComponentDoc = {
 	status: 'stable',
 	category: 'Feedback',
 	ticket: '86bc0knpy',
-	layers: { shell: true, core: false },
+	layers: { helm: true, brain: false },
 	lead: 'An indeterminate progress indicator sized in em, so it inherits the type scale of whatever it sits in. Projected content becomes its screen-reader label.',
 	importLine: "import { HlmSpinner } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';

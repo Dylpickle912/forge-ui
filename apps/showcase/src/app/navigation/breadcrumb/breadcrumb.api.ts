@@ -11,7 +11,7 @@ export const BREADCRUMB_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Navigation',
 	ticket: '86bc0kmkf',
-	layers: { shell: true, core: false },
+	layers: { helm: true, brain: false },
 	lead: 'The trail back up the hierarchy from the page you are on. Shell-only: a breadcrumb is a list of links, and every semantic that matters comes from the elements themselves.',
 	importLine: "import { HlmBreadcrumb, HlmBreadcrumbList, HlmBreadcrumbItem } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';

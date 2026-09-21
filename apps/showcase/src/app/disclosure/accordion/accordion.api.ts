@@ -11,10 +11,10 @@ export const ACCORDION_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Disclosure',
 	ticket: '86bc0kmej',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'A set of collapsible sections sharing a rule about how many can be open. The set owns that, not the sections — in single mode, opening one has to close another, which no individual section can decide.',
 	importLine: "import { HlmAccordion, HlmAccordionItem, HlmAccordionTrigger, HlmAccordionContent } from '@forge-ui';",
-	coreLine: "import { CorAccordion } from '@forge-ui';",
+	brainLine: "import { BrnAccordion } from '@forge-ui';",
 	code: `import { Component, signal } from '@angular/core';
 import {
   HlmAccordion, HlmAccordionContent, HlmAccordionItem, HlmAccordionTrigger,

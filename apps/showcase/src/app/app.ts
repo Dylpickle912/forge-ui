@@ -14,7 +14,7 @@ import {
 	HlmSidebarMenuItem,
 	HlmSidebarWrapper,
 	HlmButton,
-	provideShlSidebarConfig,
+	provideHlmSidebarConfig,
 } from '@forge-ui';
 import { DOC_STATUS_META, DOC_STATUSES, DocStatus } from './shared/docs-model';
 import { DOC_GROUPS } from './shared/docs-registry';
@@ -40,7 +40,7 @@ import { ACCENTS, ShowcasePreferences } from './shared/showcase-preferences.serv
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	host: { class: 'flex flex-col w-full h-full' },
 	providers: [
-		provideShlSidebarConfig({
+		provideHlmSidebarConfig({
 			sidebarStorageKey: 'app-sidebar',
 			sidebarWidth: '252px',
 		}),

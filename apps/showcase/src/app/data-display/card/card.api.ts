@@ -11,7 +11,7 @@ export const CARD_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Data display',
 	ticket: '86bc0kmn7',
-	layers: { shell: true, core: false },
+	layers: { helm: true, brain: false },
 	lead: 'A bordered surface with header, content and footer slots — the default container for a block of related content. Presentational: whatever the card holds supplies the meaning.',
 	importLine: "import { HlmCard, HlmCardHeader, HlmCardTitle } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';

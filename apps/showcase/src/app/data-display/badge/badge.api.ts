@@ -11,7 +11,7 @@ export const BADGE_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Data display',
 	ticket: '86bc0kmje',
-	layers: { shell: true, core: false },
+	layers: { helm: true, brain: false },
 	lead: 'A small status or count marker, in the same semantic colours as Button. Purely presentational — it carries no role, so the word inside has to say what it means.',
 	importLine: "import { HlmBadge } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';

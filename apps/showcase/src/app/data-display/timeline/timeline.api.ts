@@ -11,6 +11,6 @@ export const TIMELINE_DOC: ComponentDoc = {
 	status: 'not-implemented',
 	category: 'Data display',
 	ticket: '86bc0kp84',
-	layers: { shell: true, core: false },
+	layers: { helm: true, brain: false },
 	lead: 'A vertical sequence of dated events with connectors, for history and audit views.',
 };

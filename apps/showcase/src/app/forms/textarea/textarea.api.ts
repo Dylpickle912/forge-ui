@@ -11,7 +11,7 @@ export const TEXTAREA_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Forms',
 	ticket: '86bc0kp2r',
-	layers: { shell: true, core: false },
+	layers: { helm: true, brain: false },
 	lead: 'Multi-line text entry on a native <textarea>. Resizes vertically by default, or set autoResize to grow with its content up to maxRows.',
 	importLine: "import { HlmTextarea } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';

@@ -78,12 +78,12 @@ export interface ComponentDoc {
 	category?: string;
 	/** ClickUp task tracking this element. */
 	ticket?: string;
-	/** Which layers this element is planned to have. Shell-only elements have no `Cor*` primitive. */
-	layers?: { shell: boolean; core: boolean };
-	/** Shell-layer import shown as a chip under the lead. */
+	/** Which layers this element is planned to have. Shell-only elements have no `Brn*` primitive. */
+	layers?: { helm: boolean; brain: boolean };
+	/** Helm-layer import shown as a chip under the lead. */
 	importLine?: string;
-	/** Core-layer import shown as a muted chip next to it. */
-	coreLine?: string;
+	/** Brain-layer import shown as a muted chip next to it. */
+	brainLine?: string;
 	/** Snippet rendered in the Usage section, with a copy button. */
 	code?: string;
 	props?: DocProp[];

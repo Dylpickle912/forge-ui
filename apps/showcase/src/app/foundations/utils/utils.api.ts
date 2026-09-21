@@ -11,7 +11,7 @@ export const UTILS_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Foundations',
 	ticket: '86bc0kpf7',
-	layers: { shell: true, core: false },
+	layers: { helm: true, brain: false },
 	lead: 'The helpers every element in the library is built on, and the ones worth reaching for when you build your own. Chiefly hlm(), which is why passing a class to any component in this library works the way you expect.',
 	importLine: "import { hlm, FOCUS_OUTLINE } from '@forge-ui';",
 	code: `import { computed, Directive, input } from '@angular/core';

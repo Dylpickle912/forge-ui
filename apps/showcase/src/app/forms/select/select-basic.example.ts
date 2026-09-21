@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { HlmLabel, HlmSelectContent, HlmSelectOption, HlmSelectTrigger } from '@forge-ui';
-import { CorSelect, CorSelectContent, CorSelectOption, CorSelectTrigger } from '@forge-ui';
+import { BrnSelect, BrnSelectContent, BrnSelectOption, BrnSelectTrigger } from '@forge-ui';
 import { DocsPreview } from '../../shared/docs';
 
 const REGIONS = [
@@ -20,10 +20,10 @@ const REGIONS = [
 		HlmSelectContent,
 		HlmSelectOption,
 		HlmLabel,
-		CorSelect,
-		CorSelectTrigger,
-		CorSelectContent,
-		CorSelectOption,
+		BrnSelect,
+		BrnSelectTrigger,
+		BrnSelectContent,
+		BrnSelectOption,
 		DocsPreview,
 	],
 	template: `
@@ -31,8 +31,8 @@ const REGIONS = [
 			<div class="flex w-full max-w-[20rem] flex-col gap-1.5">
 				<label hlmLabel for="select-region">Deployment region</label>
 
-				<cor-select #region [(value)]="value" side="bottom" align="start" [sideOffset]="6">
-					<div hlmSelectContent *corSelectContent id="select-panel" class="w-[20rem]">
+				<brn-select #region [(value)]="value" side="bottom" align="start" [sideOffset]="6">
+					<div hlmSelectContent *brnSelectContent id="select-panel" class="w-[20rem]">
 						@for (option of regions; track option.value) {
 							<button
 								hlmSelectOption
@@ -45,9 +45,9 @@ const REGIONS = [
 							</button>
 						}
 					</div>
-				</cor-select>
+				</brn-select>
 
-				<button hlmSelectTrigger id="select-region" [corSelectTriggerFor]="region">
+				<button hlmSelectTrigger id="select-region" [brnSelectTriggerFor]="region">
 					<span [class]="label() ? '' : 'text-pulsar-text-color-subtle'">
 						{{ label() ?? 'Choose a region' }}
 					</span>

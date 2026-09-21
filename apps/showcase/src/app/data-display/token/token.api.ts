@@ -11,6 +11,6 @@ export const TOKEN_DOC: ComponentDoc = {
 	status: 'not-implemented',
 	category: 'Data display',
 	ticket: '86bc0kpcp',
-	layers: { shell: true, core: false },
+	layers: { helm: true, brain: false },
 	lead: 'A compact removable chip for a selected value — the thing a multi-select or tag input renders per entry.',
 };

@@ -11,27 +11,27 @@ export const HOVER_CARD_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Overlays',
 	ticket: '86bc0kn1a',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'A rich preview that opens on hover and focus after a delay — Popover positioning with Tooltip triggering. Unlike a tooltip it can hold links, which is why the delays and the pointer handover matter.',
 	importLine: "import { HlmHoverCardContent } from '@forge-ui';",
-	coreLine: "import { CorHoverCard, CorHoverCardTrigger } from '@forge-ui';",
+	brainLine: "import { BrnHoverCard, BrnHoverCardTrigger } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';
 import { HlmHoverCardContent } from '@forge-ui';
-import { CorHoverCard, CorHoverCardContent, CorHoverCardTrigger } from '@forge-ui';
+import { BrnHoverCard, BrnHoverCardContent, BrnHoverCardTrigger } from '@forge-ui';
 
 @Component({
   selector: 'app-demo',
-  imports: [HlmHoverCardContent, CorHoverCard, CorHoverCardContent, CorHoverCardTrigger],
+  imports: [HlmHoverCardContent, BrnHoverCard, BrnHoverCardContent, BrnHoverCardTrigger],
   template: \`
-    <cor-hover-card #card side="bottom" align="start">
-      <div hlmHoverCardContent *corHoverCardContent>
+    <brn-hover-card #card side="bottom" align="start">
+      <div hlmHoverCardContent *brnHoverCardContent>
         <strong>Ada Lovelace</strong>
         <p>Wrote the first algorithm intended for a machine.</p>
         <a href="/people/ada">See profile</a>
       </div>
-    </cor-hover-card>
+    </brn-hover-card>
 
-    <a [corHoverCardTrigger]="card" href="/people/ada">&#64;ada</a>
+    <a [brnHoverCardTrigger]="card" href="/people/ada">&#64;ada</a>
   \`,
 })
 export class Demo {}`,
@@ -55,8 +55,8 @@ export class Demo {}`,
 			desc: 'Inherited from Popover, along with sideOffset and alignOffset.',
 		},
 		{
-			name: 'corHoverCardTrigger',
-			type: 'CorHoverCard',
+			name: 'brnHoverCardTrigger',
+			type: 'BrnHoverCard',
 			def: '—',
 			desc: 'The card this element opens. Works on a link or a button — anything focusable.',
 		},

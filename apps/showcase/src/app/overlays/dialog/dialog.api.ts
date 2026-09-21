@@ -11,10 +11,10 @@ export const DIALOG_DOC: ComponentDoc = {
 	status: 'stable',
 	category: 'Overlays',
 	ticket: '86bc0kmy0',
-	layers: { shell: true, core: true },
-	lead: 'Modal surface built on the CDK overlay. Open it declaratively with corDialogTriggerFor or imperatively through HlmDialogService, which wraps your component in a styled panel.',
+	layers: { helm: true, brain: true },
+	lead: 'Modal surface built on the CDK overlay. Open it declaratively with brnDialogTriggerFor or imperatively through HlmDialogService, which wraps your component in a styled panel.',
 	importLine: "import { HlmDialogService } from '@forge-ui';",
-	coreLine: "import { CorDialogRef } from '@forge-ui';",
+	brainLine: "import { BrnDialogRef } from '@forge-ui';",
 	code: `import { Component, inject } from '@angular/core';
 import { HlmButton, HlmDialogService } from '@forge-ui';
 import { EditProfile } from './edit-profile';

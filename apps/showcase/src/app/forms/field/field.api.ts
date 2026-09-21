@@ -11,7 +11,7 @@ export const FIELD_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Forms',
 	ticket: '86bc0kmzc',
-	layers: { shell: true, core: false },
+	layers: { helm: true, brain: false },
 	lead: 'The layout primitive under a control: label, control, description and message in one consistent rhythm. Layout only — it does not read your form state, so reach for Form Field when you want the validation wiring done for you.',
 	importLine: "import { HlmField, HlmFieldDescription, HlmFieldError } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';

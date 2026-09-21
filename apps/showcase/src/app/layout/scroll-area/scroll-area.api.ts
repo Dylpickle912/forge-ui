@@ -11,7 +11,7 @@ export const SCROLL_AREA_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Layout',
 	ticket: '86bc0kncy',
-	layers: { shell: true, core: false },
+	layers: { helm: true, brain: false },
 	lead: 'A scroll container with the library’s scrollbar styling. A native scroller with styled scrollbars, not a JavaScript one with synthetic ones — replacing the browser’s scrolling costs more than it buys.',
 	importLine: "import { HlmScrollArea } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';

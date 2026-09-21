@@ -11,7 +11,7 @@ export const SIDEBAR_DOC: ComponentDoc = {
 	status: 'undocumented',
 	category: 'Layout',
 	ticket: '86bc0knnk',
-	layers: { shell: true, core: false },
+	layers: { helm: true, brain: false },
 	lead: 'The collapsible application shell navigation: wrapper, header, content, groups, menus and a persisted open state. This showcase is built with it.',
 	importLine: "import { HlmSidebar } from '@forge-ui';",
 };

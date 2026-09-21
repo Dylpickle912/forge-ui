@@ -11,7 +11,7 @@ export const KBD_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Data display',
 	ticket: '86bc0kn4w',
-	layers: { shell: true, core: false },
+	layers: { helm: true, brain: false },
 	lead: 'A keyboard key, styled to look like one. Applied to a <kbd>, because the element already is the semantics — a chord is several of them, not one containing "Ctrl+K".',
 	importLine: "import { HlmKbd, HlmKbdGroup } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';

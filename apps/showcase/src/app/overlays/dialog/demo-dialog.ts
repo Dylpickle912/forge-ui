@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { DIALOG_DATA } from '@angular/cdk/dialog';
 import {
-	CorDialogClose,
+	BrnDialogClose,
 	HlmButton,
 	HlmDialogContent,
 	HlmDialogFooter,
@@ -18,7 +18,7 @@ export interface DemoDialogData {
 
 /**
  * The component handed to `HlmDialogService.open()`. `HlmDialogPanel` wraps it in the styled
- * surface; everything here is ordinary content plus the `corDialogClose` trigger.
+ * surface; everything here is ordinary content plus the `brnDialogClose` trigger.
  */
 @Component({
 	selector: 'app-demo-dialog',
@@ -28,7 +28,7 @@ export interface DemoDialogData {
 		HlmDialogHeader,
 		HlmDialogFooter,
 		HlmDialogTitle,
-		CorDialogClose,
+		BrnDialogClose,
 		HlmDialogContent
 	],
 	template: `
@@ -39,8 +39,8 @@ export interface DemoDialogData {
 			{{ data.body }}
 		</div>
 		<hlm-dialog-footer>
-			<button hlmButton appearance="outline" corDialogClose>Cancel</button>
-			<button hlmButton [color]="data.danger ? 'error' : 'primary'" corDialogClose>
+			<button hlmButton appearance="outline" brnDialogClose>Cancel</button>
+			<button hlmButton [color]="data.danger ? 'error' : 'primary'" brnDialogClose>
 				{{ data.confirm }}
 			</button>
 		</hlm-dialog-footer>

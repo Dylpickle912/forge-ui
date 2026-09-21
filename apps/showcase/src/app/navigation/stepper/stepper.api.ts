@@ -11,6 +11,6 @@ export const STEPPER_DOC: ComponentDoc = {
 	status: 'not-implemented',
 	category: 'Navigation',
 	ticket: '86bc0knr6',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'A multi-step flow with a progress header — linear or freely navigable, with per-step validity.',
 };

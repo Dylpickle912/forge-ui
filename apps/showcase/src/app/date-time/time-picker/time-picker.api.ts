@@ -11,6 +11,6 @@ export const TIME_PICKER_DOC: ComponentDoc = {
 	status: 'not-implemented',
 	category: 'Date & time',
 	ticket: '86bc0kp4z',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'Hour, minute and optional second entry in 12- or 24-hour form.',
 };

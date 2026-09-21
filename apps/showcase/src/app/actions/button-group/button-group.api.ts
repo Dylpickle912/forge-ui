@@ -11,7 +11,7 @@ export const BUTTON_GROUP_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Actions',
 	ticket: '86bc0kmm9',
-	layers: { shell: true, core: false },
+	layers: { helm: true, brain: false },
 	lead: 'Joins adjacent buttons into one segmented control. Purely presentational — the buttons stay ordinary buttons, each its own tab stop, which is what separates this from Toggle Group.',
 	importLine: "import { HlmButtonGroup } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';

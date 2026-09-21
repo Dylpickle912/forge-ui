@@ -1,16 +1,16 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { CorPagination, HlmPagination, HlmPaginationEllipsis, HlmPaginationLink, HlmPaginationList } from '@forge-ui';
+import { BrnPagination, HlmPagination, HlmPaginationEllipsis, HlmPaginationLink, HlmPaginationList } from '@forge-ui';
 import { DocsPreview } from '../../shared/docs';
 
 /** Page through it — the control keeps its width, and no gap ever hides a single page. */
 @Component({
 	selector: 'app-pagination-basic-example',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [HlmPagination, HlmPaginationList, HlmPaginationLink, HlmPaginationEllipsis, CorPagination, DocsPreview],
+	imports: [HlmPagination, HlmPaginationList, HlmPaginationLink, HlmPaginationEllipsis, BrnPagination, DocsPreview],
 	template: `
 		<docs-preview>
 			<div class="flex w-full flex-col items-center gap-3">
-				<nav hlmPagination #p="corPagination" id="pag-basic" [(page)]="page" [total]="20">
+				<nav hlmPagination #p="brnPagination" id="pag-basic" [(page)]="page" [total]="20">
 					<ol hlmPaginationList>
 						<li>
 							<button

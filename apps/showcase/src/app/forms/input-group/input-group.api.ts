@@ -11,7 +11,7 @@ export const INPUT_GROUP_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Forms',
 	ticket: '86bc0kn2z',
-	layers: { shell: true, core: false },
+	layers: { helm: true, brain: false },
 	lead: 'An input with things welded to one or both ends — a prefix, a unit, a button. The group wears the border and the focus outline so the assembly reads as one field rather than a box next to a box.',
 	importLine: "import { HlmInputGroup, HlmInputGroupAddon } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';

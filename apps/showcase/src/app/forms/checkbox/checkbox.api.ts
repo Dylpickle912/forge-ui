@@ -11,10 +11,10 @@ export const CHECKBOX_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Forms',
 	ticket: '86bc0kmpt',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'A tri-state box: checked, unchecked and indeterminate for the parent of a partly-checked set. Built on a button with role="checkbox" rather than a native input, so the mark can be styled and indeterminate can be set declaratively.',
 	importLine: "import { HlmCheckbox } from '@forge-ui';",
-	coreLine: "import { CorCheckbox } from '@forge-ui';",
+	brainLine: "import { BrnCheckbox } from '@forge-ui';",
 	code: `import { Component, signal } from '@angular/core';
 import { HlmCheckbox, HlmLabel } from '@forge-ui';
 
@@ -58,7 +58,7 @@ export class Demo {
 		},
 		{ name: 'disabled', type: 'boolean', def: 'false', desc: 'Blocks toggling and renders the disabled tokens.' },
 		{ name: 'required', type: 'boolean', def: 'false', desc: 'Sets aria-required on the control.' },
-		{ name: '(changed)', type: 'output<CorCheckboxState>', def: '—', desc: 'Emits the new state on every toggle.' },
+		{ name: '(changed)', type: 'output<BrnCheckboxState>', def: '—', desc: 'Emits the new state on every toggle.' },
 	],
 	dos: [
 		'Give every checkbox a label bound with for, so the text is a hit target too.',

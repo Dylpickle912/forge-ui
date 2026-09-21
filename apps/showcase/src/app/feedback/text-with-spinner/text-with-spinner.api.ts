@@ -11,6 +11,6 @@ export const TEXT_WITH_SPINNER_DOC: ComponentDoc = {
 	status: 'not-implemented',
 	category: 'Feedback',
 	ticket: '86bc0knyp',
-	layers: { shell: true, core: false },
+	layers: { helm: true, brain: false },
 	lead: 'Label and spinner as one unit, sized and coloured together — the pending state for buttons and inline status.',
 };

@@ -11,10 +11,10 @@ export const TABS_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Navigation',
 	ticket: '86bc0knua',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'One panel visible at a time. The strip is a single tab stop with arrow keys moving between tabs; activationMode decides whether moving also selects, or whether Enter has to commit.',
 	importLine: "import { HlmTab, HlmTabList, HlmTabPanel, HlmTabs } from '@forge-ui';",
-	coreLine: "import { CorTabs } from '@forge-ui';",
+	brainLine: "import { BrnTabs } from '@forge-ui';",
 	code: `import { Component, signal } from '@angular/core';
 import { HlmTab, HlmTabList, HlmTabPanel, HlmTabs } from '@forge-ui';
 

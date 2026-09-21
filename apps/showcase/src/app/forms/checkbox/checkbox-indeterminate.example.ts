@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { HlmCheckbox, HlmLabel, type CorCheckboxState } from '@forge-ui';
+import { HlmCheckbox, HlmLabel, type BrnCheckboxState } from '@forge-ui';
 import { DocsPreview } from '../../shared/docs';
 
 const SCOPES = ['Read issues', 'Write issues', 'Manage members'] as const;
@@ -36,17 +36,17 @@ export class CheckboxIndeterminateExample {
 	protected readonly scopes = SCOPES;
 	protected readonly values = signal<boolean[]>([true, false, false]);
 
-	protected readonly parent = computed<CorCheckboxState>(() => {
+	protected readonly parent = computed<BrnCheckboxState>(() => {
 		const on = this.values().filter(Boolean).length;
 		if (on === 0) return false;
 		return on === this.values().length ? true : 'indeterminate';
 	});
 
-	protected toggleAll(next: CorCheckboxState): void {
+	protected toggleAll(next: BrnCheckboxState): void {
 		this.values.set(this.values().map(() => next === true));
 	}
 
-	protected toggleOne(index: number, next: CorCheckboxState): void {
+	protected toggleOne(index: number, next: BrnCheckboxState): void {
 		this.values.update((current) => current.map((value, i) => (i === index ? next === true : value)));
 	}
 }

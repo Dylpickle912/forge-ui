@@ -11,23 +11,23 @@ export const MENU_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Navigation',
 	ticket: '86bc0kn5y',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'A dropdown of choices, built on the Popover overlay. Adds the semantics and keyboard contract a menu needs on top of it: roving focus across items, typeahead, and closing when something is chosen.',
 	importLine: "import { HlmMenuContent, HlmMenuItem } from '@forge-ui';",
-	coreLine: "import { CorMenu, CorMenuTrigger } from '@forge-ui';",
+	brainLine: "import { BrnMenu, BrnMenuTrigger } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';
 import { HlmButton, HlmMenuContent, HlmMenuItem, HlmMenuLabel, HlmMenuSeparator, HlmMenuShortcut } from '@forge-ui';
-import { CorMenu, CorMenuContent, CorMenuItem, CorMenuTrigger } from '@forge-ui';
+import { BrnMenu, BrnMenuContent, BrnMenuItem, BrnMenuTrigger } from '@forge-ui';
 
 @Component({
   selector: 'app-demo',
   imports: [
     HlmButton, HlmMenuContent, HlmMenuItem, HlmMenuLabel, HlmMenuSeparator, HlmMenuShortcut,
-    CorMenu, CorMenuContent, CorMenuItem, CorMenuTrigger,
+    BrnMenu, BrnMenuContent, BrnMenuItem, BrnMenuTrigger,
   ],
   template: \`
-    <cor-menu #menu side="bottom" align="start">
-      <div hlmMenuContent *corMenuContent>
+    <brn-menu #menu side="bottom" align="start">
+      <div hlmMenuContent *brnMenuContent>
         <div hlmMenuLabel>Workspace</div>
         <button hlmMenuItem (selected)="rename()">
           Rename <span hlmMenuShortcut>⌘R</span>
@@ -36,9 +36,9 @@ import { CorMenu, CorMenuContent, CorMenuItem, CorMenuTrigger } from '@forge-ui'
         <div hlmMenuSeparator></div>
         <button hlmMenuItem color="error" (selected)="remove()">Delete</button>
       </div>
-    </cor-menu>
+    </brn-menu>
 
-    <button hlmButton appearance="outline" [corMenuTriggerFor]="menu">Actions</button>
+    <button hlmButton appearance="outline" [brnMenuTriggerFor]="menu">Actions</button>
   \`,
 })
 export class Demo {}`,
@@ -50,8 +50,8 @@ export class Demo {}`,
 			desc: 'Inherited from Popover, along with sideOffset and alignOffset. Flips when it would overflow.',
 		},
 		{
-			name: 'corMenuTriggerFor',
-			type: 'CorMenu',
+			name: 'brnMenuTriggerFor',
+			type: 'BrnMenu',
 			def: '—',
 			desc: 'The menu this button opens. ArrowDown and ArrowUp open it onto the first or last item.',
 		},

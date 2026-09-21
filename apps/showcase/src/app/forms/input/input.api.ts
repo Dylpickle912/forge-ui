@@ -11,7 +11,7 @@ export const INPUT_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Forms',
 	ticket: '86bc0kn27',
-	layers: { shell: true, core: false },
+	layers: { helm: true, brain: false },
 	lead: 'A directive, not a component — apply hlmInput to a native <input> so Angular forms, validation and browser autofill keep working untouched. Set error, or let it read aria-invalid, to pick up the error border and focus colour.',
 	importLine: "import { HlmInput } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';

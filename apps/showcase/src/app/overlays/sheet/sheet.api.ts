@@ -11,26 +11,26 @@ export const SHEET_DOC: ComponentDoc = {
 	status: 'stable',
 	category: 'Overlays',
 	ticket: '86bc0knmq',
-	layers: { shell: true, core: true },
+	layers: { helm: true, brain: true },
 	lead: 'An edge-anchored dialog. Same overlay machinery as Dialog, positioned against one side of the viewport and sized to its content.',
 	importLine: "import { HlmSheet, HlmSheetContent } from '@forge-ui';",
-	coreLine: "import { CorSheetContent } from '@forge-ui';",
+	brainLine: "import { BrnSheetContent } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';
 import {
   HlmButton, HlmSheet, HlmSheetContent,
   HlmSheetHeader, HlmSheetTitle, HlmSheetDescription,
 } from '@forge-ui';
-import { CorDialogTrigger, CorSheetContent } from '@forge-ui';
+import { BrnDialogTrigger, BrnSheetContent } from '@forge-ui';
 
 @Component({
   selector: 'app-demo',
   imports: [
     HlmButton, HlmSheet, HlmSheetContent, HlmSheetHeader,
-    HlmSheetTitle, HlmSheetDescription, CorDialogTrigger, CorSheetContent,
+    HlmSheetTitle, HlmSheetDescription, BrnDialogTrigger, BrnSheetContent,
   ],
   template: \`
     <hlm-sheet #sheet side="right">
-      <hlm-sheet-content *corSheetContent>
+      <hlm-sheet-content *brnSheetContent>
         <hlm-sheet-header>
           <h3 hlmSheetTitle>Workspace settings</h3>
           <p hlmSheetDescription>Applies to every project in this workspace.</p>
@@ -38,7 +38,7 @@ import { CorDialogTrigger, CorSheetContent } from '@forge-ui';
       </hlm-sheet-content>
     </hlm-sheet>
 
-    <button hlmButton [corDialogTriggerFor]="sheet">Open sheet</button>
+    <button hlmButton [brnDialogTriggerFor]="sheet">Open sheet</button>
   \`,
 })
 export class Demo {}`,
@@ -62,7 +62,7 @@ export class Demo {}`,
 			def: 'null',
 			desc: 'Drive the sheet from your own signal instead of a trigger.',
 		},
-		{ name: 'stateChanged', type: 'output<CorDialogState>', def: '—', desc: 'Emits on every open/close transition.' },
+		{ name: 'stateChanged', type: 'output<BrnDialogState>', def: '—', desc: 'Emits on every open/close transition.' },
 	],
 	dos: [
 		'Use a sheet for a side task that keeps the page context visible.',

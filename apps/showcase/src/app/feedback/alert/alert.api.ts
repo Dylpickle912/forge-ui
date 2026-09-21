@@ -11,7 +11,7 @@ export const ALERT_DOC: ComponentDoc = {
 	status: 'new',
 	category: 'Feedback',
 	ticket: '86bc0kmez',
-	layers: { shell: true, core: false },
+	layers: { helm: true, brain: false },
 	lead: 'An inline message with an icon, title and description. Its role is a choice, not a default: a message already on the page needs none, one that appears in response to something should be announced.',
 	importLine: "import { HlmAlert, HlmAlertTitle, HlmAlertDescription } from '@forge-ui';",
 	code: `import { Component } from '@angular/core';
