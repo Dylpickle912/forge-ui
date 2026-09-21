@@ -1,7 +1,10 @@
 import {
 	BrnCalendarSystem,
+	BrnDateFieldPart,
+	BrnDateGranularity,
 	BrnDateParts,
 	BrnDayNumber,
+	BrnHourCycle,
 	BrnYearPeriod,
 	dayOfYearFromParts,
 	mod,
@@ -119,6 +122,38 @@ export class HarptosCalendar implements BrnCalendarSystem {
 		return period.intercalary
 			? `${period.name}, ${this.formatYear(parts.year)}`
 			: `${parts.day} ${period.name}, ${this.formatYear(parts.year)}`;
+	}
+
+	/**
+	 * Day, then period, then year — the way a Realms date is written and said: "15 Mirtul,
+	 * 1492 DR". Nothing here asks Intl, which has never heard of Mirtul.
+	 */
+	public fieldParts(granularity: BrnDateGranularity, hourCycle: BrnHourCycle): readonly BrnDateFieldPart[] {
+		const parts: BrnDateFieldPart[] = [
+			{ kind: 'segment', type: 'day' },
+			{ kind: 'literal', text: ' ' },
+			{ kind: 'segment', type: 'month' },
+			{ kind: 'literal', text: ', ' },
+			{ kind: 'segment', type: 'year' },
+			{ kind: 'literal', text: ' DR' },
+		];
+
+		if (granularity !== 'day') {
+			parts.push(
+				{ kind: 'literal', text: '  ' },
+				{ kind: 'segment', type: 'hour' },
+				{ kind: 'literal', text: ':' },
+				{ kind: 'segment', type: 'minute' },
+			);
+			if (granularity === 'second') {
+				parts.push({ kind: 'literal', text: ':' }, { kind: 'segment', type: 'second' });
+			}
+			if (hourCycle === 12) {
+				parts.push({ kind: 'literal', text: ' ' }, { kind: 'segment', type: 'dayPeriod' });
+			}
+		}
+
+		return parts;
 	}
 
 	public today(): BrnDayNumber {

@@ -2,15 +2,40 @@
  * Segment maths for the date field, kept free of Angular so it can be reasoned about — and
  * checked — on its own. Everything here is a pure function over plain values.
  */
+import type {
+	BrnCalendarSystem,
+	BrnDateFieldPart,
+	BrnDateGranularity,
+	BrnDateSegmentType,
+	BrnDayNumber,
+	BrnHourCycle,
+	BrnInstant,
+} from '../calendar-system/brn-calendar-system';
 
-export type BrnDateSegmentType = 'year' | 'month' | 'day' | 'hour' | 'minute' | 'second' | 'dayPeriod';
-export type BrnDateGranularity = 'day' | 'minute' | 'second';
-export type BrnHourCycle = 12 | 24;
+/**
+ * What a date field holds: a day on its own, or a day with a time.
+ *
+ * A union rather than always an instant, so a date-only field hands back the plain number it
+ * is about, and callers who only ever want a date are not made to carry a time of zero.
+ */
+export type BrnDateValue = BrnDayNumber | BrnInstant;
 
-/** One piece of the field: an editable segment, or the text the locale puts between two. */
-export type BrnDateFieldPart =
-	| { readonly kind: 'segment'; readonly type: BrnDateSegmentType }
-	| { readonly kind: 'literal'; readonly text: string };
+export function dayOf(value: BrnDateValue): BrnDayNumber {
+	return typeof value === 'number' ? value : value.day;
+}
+
+export function secondsOf(value: BrnDateValue): number {
+	return typeof value === 'number' ? 0 : value.time;
+}
+
+// The vocabulary lives with the calendar system, since the system decides what the segments
+// are; it is re-exported here so callers of the field have one place to import from.
+export type {
+	BrnDateFieldPart,
+	BrnDateGranularity,
+	BrnDateSegmentType,
+	BrnHourCycle,
+} from '../calendar-system/brn-calendar-system';
 
 export interface BrnDateSegmentValues {
 	year: number | null;
@@ -65,72 +90,25 @@ export function segmentDigits(type: BrnDateSegmentType): number {
 	return type === 'year' ? 4 : 2;
 }
 
-export function daysInMonth(year: number | null, month: number | null): number {
-	if (month === null) return 31;
-	// Day 0 of the next month is the last day of this one, so February works out by itself,
-	// leap year included. An unknown year is treated as a leap year so 29 stays typeable.
-	return new Date(year ?? 2024, month, 0).getDate();
-}
-
-export function dateFormatOptions(
-	granularity: BrnDateGranularity,
-	hourCycle: BrnHourCycle,
-): Intl.DateTimeFormatOptions {
-	const options: Intl.DateTimeFormatOptions = {
-		year: 'numeric',
-		month: '2-digit',
-		day: '2-digit',
-	};
-
-	if (granularity !== 'day') {
-		options.hour = '2-digit';
-		options.minute = '2-digit';
-		options.hour12 = hourCycle === 12;
-	}
-	if (granularity === 'second') options.second = '2-digit';
-
-	return options;
-}
-
 /**
- * The order of the segments and the text between them, taken from the locale.
+ * How long the period a month segment is pointing at runs.
  *
- * `formatToParts` is the whole point: it is what makes `dd/mm/yyyy`, `mm/dd/yyyy` and
- * `yyyy-mm-dd` fall out of one implementation. A hardcoded order is correct in exactly one
- * country.
+ * A month segment addresses a period, which in a Realms year may be a one-day festival. With
+ * the year or the period still unknown, the longest period in a sample year is used, so the
+ * day the user is about to type is not rejected before the rest of the date exists.
  */
-export function buildParts(
-	locale: string | undefined,
-	granularity: BrnDateGranularity,
-	hourCycle: BrnHourCycle,
-): BrnDateFieldPart[] {
-	const formatter = new Intl.DateTimeFormat(locale, dateFormatOptions(granularity, hourCycle));
-	// A reference instant with two-digit values everywhere, so no part is dropped or shortened.
-	const reference = new Date(2026, 10, 25, 13, 45, 56);
+export function daysInPeriod(system: BrnCalendarSystem, year: number | null, month: number | null): number {
+	const periods = system.periods(year ?? system.toParts(system.today()).year);
+	const longest = () => periods.reduce((max, period) => Math.max(max, period.length), 0);
+	if (month === null) return longest();
 
-	const parts: BrnDateFieldPart[] = [];
-	for (const part of formatter.formatToParts(reference)) {
-		if (part.type === 'literal') {
-			parts.push({ kind: 'literal', text: part.value });
-			continue;
-		}
-		if (isSegmentType(part.type)) parts.push({ kind: 'segment', type: part.type });
-	}
-
-	return parts;
+	// A month segment mid-type holds a number that is not a period yet — a lone 0 waiting for
+	// its second digit. Treating that as a one-day period would clamp the day the user has
+	// already typed down to the 1st, and it would not come back.
+	return periods[month - 1]?.length ?? longest();
 }
 
-function isSegmentType(type: string): type is BrnDateSegmentType {
-	return (
-		type === 'year' ||
-		type === 'month' ||
-		type === 'day' ||
-		type === 'hour' ||
-		type === 'minute' ||
-		type === 'second' ||
-		type === 'dayPeriod'
-	);
-}
+
 
 /** The segments that must all be filled before the field has a value at all. */
 export function requiredSegments(
@@ -152,6 +130,7 @@ export interface SegmentRange {
 }
 
 export function segmentRange(
+	system: BrnCalendarSystem,
 	type: BrnDateSegmentType,
 	values: BrnDateSegmentValues,
 	hourCycle: BrnHourCycle,
@@ -160,16 +139,19 @@ export function segmentRange(
 		case 'year':
 			return { min: 1, max: 9999 };
 		case 'month':
-			return { min: 1, max: 12 };
+			// However many periods that year has: twelve in a Gregorian one, eighteen in a
+			// Realms one that counts its festivals.
+			return { min: 1, max: system.periods(values.year ?? system.toParts(system.today()).year).length };
 		case 'day':
-			return { min: 1, max: daysInMonth(values.year, values.month) };
+			return { min: 1, max: daysInPeriod(system, values.year, values.month) };
 		case 'hour':
-			// 12-hour clocks run 1–12 and 24-hour clocks 0–23, which is the one place the two
-			// modes differ in more than presentation.
-			return hourCycle === 12 ? { min: 1, max: 12 } : { min: 0, max: 23 };
+			// 12-hour clocks run 1–12 and 24-hour clocks 0 to one less than the day is long,
+			// which is the one place the two modes differ in more than presentation.
+			return hourCycle === 12 ? { min: 1, max: 12 } : { min: 0, max: system.hoursInDay - 1 };
 		case 'minute':
+			return { min: 0, max: system.minutesInHour - 1 };
 		case 'second':
-			return { min: 0, max: 59 };
+			return { min: 0, max: system.secondsInMinute - 1 };
 		case 'dayPeriod':
 			return { min: 0, max: 1 };
 	}
@@ -205,12 +187,19 @@ export function from24Hour(hour: number, hourCycle: BrnHourCycle): { hour: numbe
 	return { hour: twelve, dayPeriod };
 }
 
-/** The segments as a date, or null while any required one is still empty. */
-export function segmentsToDate(
+/**
+ * A date value from the segments, or null while any required one is still empty or holds
+ * something that is not yet a value.
+ *
+ * Date-only fields give back a bare day number; anything with time gives an instant, because
+ * a value that carries a time should not pretend to be just a day.
+ */
+export function segmentsToValue(
+	system: BrnCalendarSystem,
 	values: BrnDateSegmentValues,
 	granularity: BrnDateGranularity,
 	hourCycle: BrnHourCycle,
-): Date | null {
+): BrnDateValue | null {
 	for (const type of requiredSegments(granularity, hourCycle)) {
 		const value = values[type];
 		if (value === null) return null;
@@ -219,56 +208,71 @@ export function segmentsToDate(
 		// — a lone 0 typed into a month, waiting for its second digit. That is not a date yet,
 		// and saying so here keeps this in step with the field, which would otherwise resync
 		// the segments from a value they do not agree with and wipe what was typed.
-		if (type !== 'dayPeriod' && (value as number) < segmentRange(type, values, hourCycle).min) return null;
+		if (type !== 'dayPeriod' && (value as number) < segmentRange(system, type, values, hourCycle).min) return null;
 	}
 
 	const year = values.year as number;
 	const month = values.month as number;
-	// A day left over from a longer month is clamped rather than rolled forward: 31 March
+	// A day left over from a longer period is clamped rather than rolled forward: 31 March
 	// becoming 1 May because the month moved to April is not what anyone means.
-	const day = Math.min(values.day as number, daysInMonth(year, month));
+	const day = Math.min(values.day as number, daysInPeriod(system, year, month));
 
-	const hour = granularity === 'day' ? 0 : to24Hour(values.hour as number, values.dayPeriod);
-	const minute = granularity === 'day' ? 0 : (values.minute as number);
+	const dayNumber = system.fromParts({ year, period: month - 1, day });
+	if (granularity === 'day') return dayNumber;
+
+	const hour = to24Hour(values.hour as number, values.dayPeriod);
+	const minute = values.minute as number;
 	const second = granularity === 'second' ? (values.second as number) : 0;
 
-	const date = new Date(year, month - 1, day, hour, minute, second, 0);
-	// Years under 100 are pushed into the 1900s by the Date constructor, which turns a typed
-	// year of 0026 into 1926.
-	date.setFullYear(year);
-
-	return date;
+	return {
+		day: dayNumber,
+		time: (hour * system.minutesInHour + minute) * system.secondsInMinute + second,
+	};
 }
 
-export function dateToSegments(
-	date: Date | null,
+export function valueToSegments(
+	system: BrnCalendarSystem,
+	value: BrnDateValue | null,
 	granularity: BrnDateGranularity,
 	hourCycle: BrnHourCycle,
 ): BrnDateSegmentValues {
-	if (!date) return { ...EMPTY_SEGMENTS };
+	if (value === null) return { ...EMPTY_SEGMENTS };
 
-	const { hour, dayPeriod } = from24Hour(date.getHours(), hourCycle);
+	const parts = system.toParts(dayOf(value));
+	const seconds = secondsOf(value);
+
+	const hour24 = Math.floor(seconds / (system.minutesInHour * system.secondsInMinute));
+	const { hour, dayPeriod } = from24Hour(hour24, hourCycle);
 
 	return {
-		year: date.getFullYear(),
-		month: date.getMonth() + 1,
-		day: date.getDate(),
+		year: parts.year,
+		month: parts.period + 1,
+		day: parts.day,
 		hour: granularity === 'day' ? null : hour,
-		minute: granularity === 'day' ? null : date.getMinutes(),
-		second: granularity === 'second' ? date.getSeconds() : null,
+		minute: granularity === 'day' ? null : Math.floor(seconds / system.secondsInMinute) % system.minutesInHour,
+		second: granularity === 'second' ? seconds % system.secondsInMinute : null,
 		dayPeriod: granularity === 'day' ? null : dayPeriod,
 	};
 }
 
-export function clampToBounds(date: Date, min: Date | null, max: Date | null): Date {
-	if (min && date.getTime() < min.getTime()) return new Date(min);
-	if (max && date.getTime() > max.getTime()) return new Date(max);
-	return date;
+export function clampToBounds(
+	value: BrnDateValue,
+	min: BrnDateValue | null,
+	max: BrnDateValue | null,
+): BrnDateValue {
+	if (min !== null && compareValues(value, min) < 0) return min;
+	if (max !== null && compareValues(value, max) > 0) return max;
+	return value;
 }
 
-export function sameInstant(a: Date | null, b: Date | null): boolean {
+/** Day first, then time — which is just two subtractions, because both are numbers. */
+export function compareValues(a: BrnDateValue, b: BrnDateValue): number {
+	return dayOf(a) - dayOf(b) || secondsOf(a) - secondsOf(b);
+}
+
+export function sameValue(a: BrnDateValue | null, b: BrnDateValue | null): boolean {
 	if (a === null || b === null) return a === b;
-	return a.getTime() === b.getTime();
+	return compareValues(a, b) === 0;
 }
 
 /**
@@ -334,6 +338,7 @@ export function isSeparatorKey(key: string): boolean {
  * half-understood paste is worse than none.
  */
 export function parsePasted(
+	system: BrnCalendarSystem,
 	text: string,
 	order: BrnDateSegmentType[],
 	hourCycle: BrnHourCycle,
@@ -393,7 +398,7 @@ export function parsePasted(
 	for (const [type, value] of Object.entries(result)) {
 		if (type === 'dayPeriod' || value === undefined || value === null) continue;
 
-		const range = segmentRange(type as BrnDateSegmentType, merged, hourCycle);
+		const range = segmentRange(system, type as BrnDateSegmentType, merged, hourCycle);
 		if ((value as number) < range.min || (value as number) > range.max) return null;
 	}
 

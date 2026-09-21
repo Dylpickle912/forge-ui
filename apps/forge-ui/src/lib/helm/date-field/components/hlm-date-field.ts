@@ -21,7 +21,7 @@ import { hlm } from '../../../helpers/hlm';
 	hostDirectives: [
 		{
 			directive: BrnDateField,
-			inputs: ['value', 'min', 'max', 'locale', 'granularity', 'hourCycle', 'disabled', 'readonly'],
+			inputs: ['value', 'min', 'max', 'locale', 'calendarSystem', 'granularity', 'hourCycle', 'disabled', 'readonly'],
 			outputs: ['valueChange', 'changed'],
 		},
 	],

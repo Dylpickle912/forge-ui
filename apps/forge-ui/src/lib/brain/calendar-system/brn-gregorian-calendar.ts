@@ -1,7 +1,11 @@
 import {
 	BrnCalendarSystem,
+	BrnDateFieldPart,
+	BrnDateGranularity,
 	BrnDateParts,
+	BrnDateSegmentType,
 	BrnDayNumber,
+	BrnHourCycle,
 	BrnYearPeriod,
 	mod,
 } from './brn-calendar-system';
@@ -92,6 +96,41 @@ export class BrnGregorianCalendar implements BrnCalendarSystem {
 		}).format(new Date(day * MS_PER_DAY));
 	}
 
+	/**
+	 * The segment order and the separators, from the locale.
+	 *
+	 * `formatToParts` is what makes dd/mm/yyyy, mm/dd/yyyy and yyyy-mm-dd fall out of one
+	 * implementation. A hardcoded order is correct in exactly one country.
+	 */
+	public fieldParts(granularity: BrnDateGranularity, hourCycle: BrnHourCycle): readonly BrnDateFieldPart[] {
+		const options: Intl.DateTimeFormatOptions = {
+			year: 'numeric',
+			month: '2-digit',
+			day: '2-digit',
+			timeZone: 'UTC',
+		};
+		if (granularity !== 'day') {
+			options.hour = '2-digit';
+			options.minute = '2-digit';
+			options.hour12 = hourCycle === 12;
+		}
+		if (granularity === 'second') options.second = '2-digit';
+
+		// A reference instant with two digits everywhere, so no part is shortened or dropped.
+		const reference = new Date(Date.UTC(2026, 10, 25, 13, 45, 56));
+
+		const parts: BrnDateFieldPart[] = [];
+		for (const part of new Intl.DateTimeFormat(this._locale, options).formatToParts(reference)) {
+			if (part.type === 'literal') {
+				parts.push({ kind: 'literal', text: part.value });
+			} else if (isSegmentType(part.type)) {
+				parts.push({ kind: 'segment', type: part.type });
+			}
+		}
+
+		return parts;
+	}
+
 	public today(): BrnDayNumber {
 		const now = new Date();
 		// The local date, not the UTC one: "today" is the day the user is having.
@@ -103,6 +142,18 @@ export class BrnGregorianCalendar implements BrnCalendarSystem {
 			new Date(Date.UTC(year, month, 1)),
 		);
 	}
+}
+
+function isSegmentType(type: string): type is BrnDateSegmentType {
+	return (
+		type === 'year' ||
+		type === 'month' ||
+		type === 'day' ||
+		type === 'hour' ||
+		type === 'minute' ||
+		type === 'second' ||
+		type === 'dayPeriod'
+	);
 }
 
 export function isLeapYear(year: number): boolean {

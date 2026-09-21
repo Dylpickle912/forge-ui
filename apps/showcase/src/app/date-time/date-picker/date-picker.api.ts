@@ -60,7 +60,7 @@ export class Demo {
 // or bind it to a form — the headless layer is a ControlValueAccessor
 // <hlm-date-picker formControlName="startsOn" />`,
 	props: [
-		{ name: 'value', type: 'Date | null', def: 'null', desc: 'The value, two-way with [(value)]. Null until every segment is filled.' },
+		{ name: 'value', type: 'BrnDayNumber | BrnInstant | null', def: 'null', desc: 'The value, two-way with [(value)]. A day number, or a { day, time } instant when it carries a time. Null until every segment is filled.' },
 		{
 			name: 'granularity',
 			type: "'day' | 'minute' | 'second'",
@@ -99,7 +99,13 @@ export class Demo {
 			def: 'false',
 			desc: 'Error border and focus colour. Picked up automatically inside a failing hlm-form-field.',
 		},
-		{ name: '(changed)', type: 'output<Date | null>', def: '—', desc: 'Emits the new value, whether typed or picked.' },
+		{ name: '(changed)', type: 'output<BrnDayNumber | BrnInstant | null>', def: '—', desc: 'Emits the new value, whether typed or picked.' },
+		{
+			name: 'calendarSystem',
+			type: 'BrnCalendarSystem',
+			def: 'Gregorian',
+			desc: 'Passed to both halves, so the field and the calendar agree on what a date is.',
+		},
 	],
 	dos: [
 		'Name it with labelledBy pointing at a visible label, as you would any other form control.',
@@ -120,5 +126,6 @@ export class Demo {
 	],
 	notes: [
 		'Breaking, as of this change: `<hlm-date-picker />` renders a typed field rather than a text-only button, and the `placeholder` input is gone — use `label` or `labelledBy`. The pieces (Date Field, Popover, Calendar) stay exported for anyone who wants to compose the old shape by hand.',
+		'Breaking, as of the calendar-system change: the value is a day number, or a { day, time } instant when granularity goes past the day. `displayFormat` is gone — formatting belongs to the calendar system, which is the only thing that knows what to call a day outside any month.',
 	],
 };

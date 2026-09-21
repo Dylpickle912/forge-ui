@@ -29,8 +29,8 @@ import { hlm } from '../../../helpers/hlm';
 	hostDirectives: [
 		{
 			directive: BrnCalendar,
-			inputs: ['value', 'min', 'max', 'weekStartsOn', 'locale', 'dateDisabled', 'disabled'],
-			outputs: ['valueChange', 'changed', 'monthChanged'],
+			inputs: ['value', 'min', 'max', 'weekStartsOn', 'locale', 'calendarSystem', 'dateDisabled', 'disabled'],
+			outputs: ['valueChange', 'changed', 'periodChanged'],
 		},
 	],
 	host: {
@@ -43,9 +43,9 @@ import { hlm } from '../../../helpers/hlm';
 			<button
 				type="button"
 				[class]="navClass()"
-				[disabled]="!calendar.canGoToMonth(-1)"
-				[attr.aria-label]="'Previous month'"
-				(click)="calendar.goToMonth(-1)"
+				[disabled]="!calendar.canGoToPeriod(-1)"
+				[attr.aria-label]="previousLabel()"
+				(click)="calendar.goToPeriod(-1)"
 			>
 				<span aria-hidden="true">‹</span>
 			</button>
@@ -53,21 +53,21 @@ import { hlm } from '../../../helpers/hlm';
 			<!-- aria-live so paging with the buttons is announced; the grid's own label repeats
 			     it for anyone arrowing across a month boundary. -->
 			<div class="text-sm font-medium text-forge-text-color-strong" aria-live="polite">
-				{{ calendar.monthLabel() }}
+				{{ calendar.periodLabel() }}
 			</div>
 
 			<button
 				type="button"
 				[class]="navClass()"
-				[disabled]="!calendar.canGoToMonth(1)"
-				[attr.aria-label]="'Next month'"
-				(click)="calendar.goToMonth(1)"
+				[disabled]="!calendar.canGoToPeriod(1)"
+				[attr.aria-label]="nextLabel()"
+				(click)="calendar.goToPeriod(1)"
 			>
 				<span aria-hidden="true">›</span>
 			</button>
 		</div>
 
-		<table class="border-collapse" role="grid" [attr.aria-label]="calendar.monthLabel()">
+		<table class="border-collapse" role="grid" [attr.aria-label]="calendar.periodLabel()">
 			<thead>
 				<tr>
 					@for (day of calendar.weekdays(); track $index) {
@@ -82,21 +82,23 @@ import { hlm } from '../../../helpers/hlm';
 				</tr>
 			</thead>
 			<tbody #grid>
-				@for (week of calendar.weeks(); track $index) {
+				@for (week of calendar.weeks(); track week[0].day) {
 					<tr>
-						@for (day of week; track day.date.getTime()) {
+						@for (cell of week; track cell.day) {
 							<td class="p-0">
 								<button
 									type="button"
-									[class]="dayClass(day.inMonth, calendar.isSelected(day.date), day.isToday)"
-									[attr.data-date]="stamp(day.date)"
-									[attr.tabindex]="isFocused(day.date) ? 0 : -1"
-									[attr.aria-selected]="calendar.isSelected(day.date)"
-									[attr.aria-current]="day.isToday ? 'date' : null"
-									[disabled]="calendar.isDisabled(day.date)"
-									(click)="calendar.select(day.date)"
+									[class]="dayClass(cell.inPeriod, calendar.isSelected(cell.day), cell.isToday, cell.intercalary)"
+									[attr.data-date]="cell.day"
+									[attr.data-intercalary]="cell.intercalary || null"
+									[attr.tabindex]="calendar.focusedDay() === cell.day ? 0 : -1"
+									[attr.aria-selected]="calendar.isSelected(cell.day)"
+									[attr.aria-current]="cell.isToday ? 'date' : null"
+									[attr.aria-label]="calendar.describe(cell.day)"
+									[disabled]="calendar.isDisabled(cell.day)"
+									(click)="calendar.select(cell.day)"
 								>
-									{{ day.date.getDate() }}
+									{{ cell.dayOfPeriod }}
 								</button>
 							</td>
 						}
@@ -126,21 +128,19 @@ export class HlmCalendar {
 		),
 	);
 
-	protected isFocused(date: Date): boolean {
-		const focused = this.calendar.focusedDate();
-		return (
-			focused.getFullYear() === date.getFullYear() &&
-			focused.getMonth() === date.getMonth() &&
-			focused.getDate() === date.getDate()
-		);
+	/**
+	 * "Previous month" is wrong for a calendar whose periods are not all months — a Realms
+	 * calendar pages onto Midwinter, which is a festival day.
+	 */
+	protected readonly previousLabel = computed(() => 'Previous ' + this._periodNoun());
+	protected readonly nextLabel = computed(() => 'Next ' + this._periodNoun());
+
+	private _periodNoun(): string {
+		const parts = this.calendar.periodParts();
+		return this.calendar.system().periods(parts.year).some((period) => period.intercalary) ? 'period' : 'month';
 	}
 
-	/** A stable, timezone-proof key for finding a day's button in the DOM. */
-	protected stamp(date: Date): string {
-		return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
-	}
-
-	protected dayClass(inMonth: boolean, selected: boolean, isToday: boolean): string {
+	protected dayClass(inMonth: boolean, selected: boolean, isToday: boolean, intercalary = false): string {
 		return hlm(
 			'inline-flex size-8 cursor-pointer items-center justify-center rounded-forge-default text-sm',
 			'hover:bg-forge-core-inverse/5',
@@ -153,6 +153,9 @@ export class HlmCalendar {
 			// Today is marked with an underline rather than a fill, so it cannot be mistaken for
 			// the selection when both land on the same day.
 			isToday && !selected ? 'font-medium underline decoration-forge-primary underline-offset-4' : '',
+			// A day belonging to no month is marked as its own thing rather than left looking
+			// like an ordinary one — a festival is not the 1st of anything.
+			intercalary && !selected ? 'italic text-forge-primary-text' : '',
 			selected ? 'bg-forge-primary text-forge-primary-background-text hover:bg-forge-primary' : '',
 		);
 	}
@@ -161,12 +164,13 @@ export class HlmCalendar {
 		const handlers: Record<string, () => void> = {
 			ArrowLeft: () => this.calendar.moveFocus(-1),
 			ArrowRight: () => this.calendar.moveFocus(1),
-			ArrowUp: () => this.calendar.moveFocus(-7),
-			ArrowDown: () => this.calendar.moveFocus(7),
+			// Up and down move by a whole week, which is seven days here and ten in a tenday.
+			ArrowUp: () => this.calendar.moveFocus(-this.calendar.system().weekLength),
+			ArrowDown: () => this.calendar.moveFocus(this.calendar.system().weekLength),
 			Home: () => this.calendar.moveFocusToWeekEdge('start'),
 			End: () => this.calendar.moveFocusToWeekEdge('end'),
-			PageUp: () => this.calendar.moveFocusMonths(-1),
-			PageDown: () => this.calendar.moveFocusMonths(1),
+			PageUp: () => this.calendar.moveFocusPeriods(-1),
+			PageDown: () => this.calendar.moveFocusPeriods(1),
 		};
 
 		const handler = handlers[event.key];
@@ -186,7 +190,7 @@ export class HlmCalendar {
 		const grid = this._grid()?.nativeElement;
 		if (!grid) return;
 
-		const target = grid.querySelector<HTMLButtonElement>(`[data-date="${this.stamp(this.calendar.focusedDate())}"]`);
+		const target = grid.querySelector<HTMLButtonElement>(`[data-date="${this.calendar.focusedDay()}"]`);
 		target?.focus({ preventScroll: false });
 	}
 }

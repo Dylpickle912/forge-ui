@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { HlmDateField, HlmInputGroup, HlmLabel } from '@forge-ui';
+import { BrnGregorianCalendar, BrnInstant, HlmDateField, HlmInputGroup, HlmLabel } from '@forge-ui';
 import { DocsPreview } from '../../shared/docs';
 
 /** Granularity, hour cycle, locale order, bounds, and the disabled and read-only states. */
@@ -72,12 +72,16 @@ import { DocsPreview } from '../../shared/docs';
 	`,
 })
 export class DateFieldStatesExample {
-	protected readonly meeting = signal<Date | null>(new Date(2026, 8, 21, 16, 35));
-	protected readonly cutover = signal<Date | null>(new Date(2026, 8, 21, 2, 5, 30));
-	protected readonly gb = signal<Date | null>(new Date(2026, 8, 21));
-	protected readonly se = signal<Date | null>(new Date(2026, 8, 21));
-	protected readonly bounded = signal<Date | null>(null);
+	private readonly _gregorian = new BrnGregorianCalendar();
+	private readonly _sept21 = this._gregorian.fromParts({ year: 2026, period: 8, day: 21 });
 
-	protected readonly startOf2026 = new Date(2026, 0, 1);
-	protected readonly endOf2026 = new Date(2026, 11, 31, 23, 59, 59);
+	/** With time, the value is a day and the seconds into it, rather than only a day. */
+	protected readonly meeting = signal<BrnInstant | null>({ day: this._sept21, time: 16 * 3600 + 35 * 60 });
+	protected readonly cutover = signal<BrnInstant | null>({ day: this._sept21, time: 2 * 3600 + 5 * 60 + 30 });
+	protected readonly gb = signal<number | null>(this._sept21);
+	protected readonly se = signal<number | null>(this._sept21);
+	protected readonly bounded = signal<number | null>(null);
+
+	protected readonly startOf2026 = this._gregorian.fromParts({ year: 2026, period: 0, day: 1 });
+	protected readonly endOf2026 = this._gregorian.fromParts({ year: 2026, period: 11, day: 31 });
 }

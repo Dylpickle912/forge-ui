@@ -13,7 +13,7 @@ export const CALENDAR_DOC: ComponentDoc = {
 	ticket: '86bc0kmn1',
 	layers: { helm: true, brain: true },
 	lead: 'A month grid with a full keyboard contract, min and max bounds and per-day disabling. One tab stop, not thirty-one: Tab reaches the calendar and the arrow keys move within it.',
-	importLine: "import { HlmCalendar } from '@forge-ui';",
+	importLine: "import { BrnGregorianCalendar, HlmCalendar } from '@forge-ui';",
 	brainLine: "import { BrnCalendar } from '@forge-ui';",
 	code: `import { Component, signal } from '@angular/core';
 import { HlmCalendar } from '@forge-ui';
@@ -34,15 +34,16 @@ import { HlmCalendar } from '@forge-ui';
   \`,
 })
 export class Demo {
-  protected readonly date = signal<Date | null>(new Date());
-  protected readonly booking = signal<Date | null>(null);
+  private readonly gregorian = new BrnGregorianCalendar();
 
-  protected readonly today = new Date();
-  protected readonly inThreeMonths = new Date(
-    this.today.getFullYear(), this.today.getMonth() + 3, this.today.getDate(),
-  );
+  /** A day number, not a Date: days counted from this calendar's day zero. */
+  protected readonly date = signal<number | null>(this.gregorian.today());
+  protected readonly booking = signal<number | null>(null);
 
-  protected readonly isWeekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
+  protected readonly today = this.gregorian.today();
+  protected readonly inThreeMonths = this.today + 90;
+
+  protected readonly isWeekend = (day: number) => [0, 6].includes(this.gregorian.dayOfWeek(day));
 }
 
 // or bind it to a form — the headless layer is a ControlValueAccessor
@@ -50,19 +51,19 @@ export class Demo {
 	props: [
 		{
 			name: 'value',
-			type: 'Date | null',
+			type: 'BrnDayNumber | null',
 			def: 'null',
 			desc: 'The selected day, two-way with [(value)]. Always normalised to the start of the day.',
 		},
 		{
 			name: 'min / max',
-			type: 'Date | null',
+			type: 'BrnDayNumber | null',
 			def: 'null',
 			desc: 'Inclusive bounds. Time of day is ignored, so a max of today at 00:01 still allows all of today.',
 		},
 		{
 			name: 'dateDisabled',
-			type: '(date: Date) => boolean',
+			type: '(day: BrnDayNumber) => boolean',
 			def: 'null',
 			desc: 'Called per day; return true to make it unselectable. Use it for weekends, holidays or taken slots.',
 		},
@@ -80,11 +81,17 @@ export class Demo {
 		},
 		{
 			name: '(monthChanged)',
-			type: 'output<Date>',
+			type: 'output<BrnDayNumber>',
 			def: '—',
 			desc: 'Emits the first of the displayed month whenever the view pages. Useful for fetching that month.',
 		},
-		{ name: '(changed)', type: 'output<Date | null>', def: '—', desc: 'Emits the newly selected day.' },
+		{ name: '(changed)', type: 'output<BrnDayNumber | null>', def: '—', desc: 'Emits the newly selected day.' },
+		{
+			name: 'calendarSystem',
+			type: 'BrnCalendarSystem',
+			def: 'Gregorian',
+			desc: 'Which calendar the grid is drawn in. See Calendar Systems — the grid takes its column count, period lengths and names from it.',
+		},
 	],
 	dos: [
 		'Set min and max when the range is genuinely bounded — it disables the paging buttons at the edges too.',
@@ -95,6 +102,9 @@ export class Demo {
 		"Don't use a calendar for a date far from today, like a birth date — typed input is faster.",
 		"Don't rely on colour alone to mark today; it is underlined as well for that reason.",
 		"Don't put a calendar inline when it is only occasionally needed — pair it with a Date Picker.",
+	],
+	notes: [
+		'Breaking, as of the calendar-system change: the value is a day number — an integer count of days from the calendar\u2019s day zero — rather than a Date. Use dayFromDate and dateFromDay to convert at the edges.',
 	],
 	a11y: [
 		'One tab stop: only the focused day is tabbable, and it is remembered, so returning to the calendar lands where you left rather than at the first of the month.',

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { HlmDateField, HlmInputGroup, HlmLabel } from '@forge-ui';
+import { BrnGregorianCalendar, HlmDateField, HlmInputGroup, HlmLabel } from '@forge-ui';
 import { DocsPreview } from '../../shared/docs';
 
 /**
@@ -25,12 +25,12 @@ import { DocsPreview } from '../../shared/docs';
 	`,
 })
 export class DateFieldBasicExample {
-	protected readonly date = signal<Date | null>(new Date(2026, 8, 21));
+	private readonly _gregorian = new BrnGregorianCalendar();
 
-	protected stamp(date: Date | null): string {
-		if (!date) return 'null';
+	/** A day number. September 21st 2026, as this calendar counts days. */
+	protected readonly date = signal<number | null>(this._gregorian.fromParts({ year: 2026, period: 8, day: 21 }));
 
-		const pad = (n: number) => String(n).padStart(2, '0');
-		return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+	protected stamp(day: number | null): string {
+		return day === null ? 'null' : `${day} · ${this._gregorian.formatDate(day)}`;
 	}
 }

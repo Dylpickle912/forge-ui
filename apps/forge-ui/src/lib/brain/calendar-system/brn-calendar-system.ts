@@ -48,6 +48,23 @@ export interface BrnYearPeriod {
 	readonly intercalary: boolean;
 }
 
+/**
+ * One editable piece of a typed date.
+ *
+ * "month" keeps its name rather than becoming "period", because that is what it is in the
+ * calendar almost everyone means. For a system with festival days it addresses the period,
+ * whether or not that period is a month.
+ */
+export type BrnDateSegmentType = 'year' | 'month' | 'day' | 'hour' | 'minute' | 'second' | 'dayPeriod';
+
+export type BrnDateGranularity = 'day' | 'minute' | 'second';
+export type BrnHourCycle = 12 | 24;
+
+/** A piece of the field: an editable segment, or the text the calendar puts between two. */
+export type BrnDateFieldPart =
+	| { readonly kind: 'segment'; readonly type: BrnDateSegmentType }
+	| { readonly kind: 'literal'; readonly text: string };
+
 /** A day, broken into the parts a person reads and types. */
 export interface BrnDateParts {
 	readonly year: number;
@@ -99,6 +116,15 @@ export interface BrnCalendarSystem {
 	formatDate(day: BrnDayNumber): string;
 
 	today(): BrnDayNumber;
+
+	/**
+	 * The order of a typed date's segments, and the text between them.
+	 *
+	 * On the system because the order is a fact about the calendar and the locale that reads
+	 * it: Gregorian answers from Intl, and a calendar Intl has never heard of answers for
+	 * itself.
+	 */
+	fieldParts(granularity: BrnDateGranularity, hourCycle: BrnHourCycle): readonly BrnDateFieldPart[];
 }
 
 /**

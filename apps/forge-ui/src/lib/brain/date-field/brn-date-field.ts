@@ -18,27 +18,29 @@ import { BooleanInput } from '@angular/cdk/coercion';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
 	applyDigit,
-	BrnDateFieldPart,
-	BrnDateGranularity,
-	BrnDateSegmentType,
-	BrnDateSegmentValues,
-	BrnHourCycle,
-	buildParts,
+	type BrnDateFieldPart,
+	type BrnDateGranularity,
+	type BrnDateSegmentType,
+	type BrnDateSegmentValues,
+	type BrnDateValue,
+	type BrnHourCycle,
 	clampToBounds,
-	dateToSegments,
-	daysInMonth,
+	daysInPeriod,
 	EMPTY_SEGMENTS,
 	formatSegment,
 	isSeparatorKey,
 	parsePasted,
-	sameInstant,
+	requiredSegments,
+	sameValue,
 	segmentDigits,
 	segmentLabel,
 	segmentPlaceholder,
 	segmentRange,
-	segmentsToDate,
-	requiredSegments,
+	segmentsToValue,
+	valueToSegments,
 } from './brn-date-field-parts';
+import { BRN_CALENDAR_SYSTEM, type BrnCalendarSystem } from '../calendar-system/brn-calendar-system';
+import { BrnGregorianCalendar } from '../calendar-system/brn-gregorian-calendar';
 
 /**
  * Headless segmented date field: a date typed in place, one segment at a time.
@@ -73,12 +75,20 @@ import {
 })
 export class BrnDateField implements ControlValueAccessor {
 	private readonly _host = inject<ElementRef<HTMLElement>>(ElementRef);
+	private readonly _injectedSystem = inject(BRN_CALENDAR_SYSTEM, { optional: true });
 
-	public readonly value = model<Date | null>(null);
+	public readonly value = model<BrnDateValue | null>(null);
 
-	public readonly min = input<Date | null>(null);
-	public readonly max = input<Date | null>(null);
+	public readonly min = input<BrnDateValue | null>(null);
+	public readonly max = input<BrnDateValue | null>(null);
 	public readonly locale = input<string | undefined>(undefined);
+
+	/** The calendar this field types dates in. See BrnCalendar's calendarSystem. */
+	public readonly calendarSystem = input<BrnCalendarSystem | undefined>(undefined);
+
+	public readonly system = computed<BrnCalendarSystem>(
+		() => this.calendarSystem() ?? this._injectedSystem ?? new BrnGregorianCalendar(this.locale()),
+	);
 
 	/** How far down the field goes: to the day, the minute or the second. */
 	public readonly granularity = input<BrnDateGranularity>('day');
@@ -94,7 +104,7 @@ export class BrnDateField implements ControlValueAccessor {
 	private readonly _disabledByForm = signal(false);
 	public readonly disabled = computed(() => this.disabledInput() || this._disabledByForm());
 
-	public readonly changed = output<Date | null>();
+	public readonly changed = output<BrnDateValue | null>();
 
 	private readonly _values = signal<BrnDateSegmentValues>({ ...EMPTY_SEGMENTS });
 	public readonly values = this._values.asReadonly();
@@ -110,10 +120,16 @@ export class BrnDateField implements ControlValueAccessor {
 	private _buffer = '';
 	private _bufferFor: BrnDateSegmentType | null = null;
 
-	public readonly hourCycle = computed<BrnHourCycle>(() => this.hourCycleInput() ?? localeHourCycle(this.locale()));
+	public readonly hourCycle = computed<BrnHourCycle>(() => {
+		const explicit = this.hourCycleInput();
+		if (explicit) return explicit;
 
-	public readonly parts = computed<BrnDateFieldPart[]>(() =>
-		buildParts(this.locale(), this.granularity(), this.hourCycle()),
+		// A twelve-hour clock only means anything on a day with two halves of twelve hours.
+		return this.system().hoursInDay === 24 ? localeHourCycle(this.locale()) : 24;
+	});
+
+	public readonly parts = computed<readonly BrnDateFieldPart[]>(() =>
+		this.system().fieldParts(this.granularity(), this.hourCycle()),
 	);
 
 	public readonly segments = computed<BrnDateSegmentType[]>(() =>
@@ -128,11 +144,9 @@ export class BrnDateField implements ControlValueAccessor {
 	 */
 	public readonly outOfRange = computed(() => {
 		const value = this.value();
-		if (!value) return false;
+		if (value === null) return false;
 
-		const min = this.min();
-		const max = this.max();
-		return (!!min && value.getTime() < min.getTime()) || (!!max && value.getTime() > max.getTime());
+		return !sameValue(value, clampToBounds(value, this.min(), this.max()));
 	});
 
 	constructor() {
@@ -144,11 +158,13 @@ export class BrnDateField implements ControlValueAccessor {
 			const granularity = this.granularity();
 			const hourCycle = this.hourCycle();
 
-			untracked(() => {
-				const current = segmentsToDate(this._values(), granularity, hourCycle);
-				if (sameInstant(current, value)) return;
+			const system = this.system();
 
-				this._values.set(dateToSegments(value, granularity, hourCycle));
+			untracked(() => {
+				const current = segmentsToValue(system, this._values(), granularity, hourCycle);
+				if (sameValue(current, value)) return;
+
+				this._values.set(valueToSegments(system, value, granularity, hourCycle));
 			});
 		});
 
@@ -190,7 +206,7 @@ export class BrnDateField implements ControlValueAccessor {
 	}
 
 	public range(type: BrnDateSegmentType) {
-		return segmentRange(type, this._values(), this.hourCycle());
+		return segmentRange(this.system(), type, this._values(), this.hourCycle());
 	}
 
 	/** aria-valuenow. AM is 0 and PM is 1, since a spinbutton's value is a number. */
@@ -316,7 +332,7 @@ export class BrnDateField implements ControlValueAccessor {
 		if (this.disabled() || this.readonly()) return;
 
 		const text = event.clipboardData?.getData('text') ?? '';
-		const parsed = parsePasted(text, this.segments(), this.hourCycle());
+		const parsed = parsePasted(this.system(), text, this.segments(), this.hourCycle());
 		if (!parsed) return;
 
 		// Only swallow the paste once it is understood, so an unreadable one still reaches
@@ -350,14 +366,15 @@ export class BrnDateField implements ControlValueAccessor {
 	}
 
 	private _startingValue(type: BrnDateSegmentType, min: number, max: number): number {
-		const now = new Date();
+		const system = this.system();
+		const parts = system.toParts(system.today());
 		const today: Partial<Record<BrnDateSegmentType, number>> = {
-			year: now.getFullYear(),
-			month: now.getMonth() + 1,
-			day: now.getDate(),
-			hour: this.hourCycle() === 12 ? now.getHours() % 12 || 12 : now.getHours(),
-			minute: now.getMinutes(),
-			second: now.getSeconds(),
+			year: parts.year,
+			month: parts.period + 1,
+			day: parts.day,
+			hour: this.hourCycle() === 12 ? 12 : 0,
+			minute: 0,
+			second: 0,
 		};
 
 		const candidate = today[type] ?? min;
@@ -374,7 +391,7 @@ export class BrnDateField implements ControlValueAccessor {
 			// A day left over from a longer month has to come down with the month, or February
 			// quietly holds a 31st.
 			if ((type === 'month' || type === 'year') && next.day !== null) {
-				next.day = Math.min(next.day, daysInMonth(next.year, next.month));
+				next.day = Math.min(next.day, daysInPeriod(this.system(), next.year, next.month));
 			}
 		}
 
@@ -389,13 +406,13 @@ export class BrnDateField implements ControlValueAccessor {
 			const value = values[type];
 			if (value === null) return this._emit(null);
 			if (type !== 'dayPeriod') {
-				const range = segmentRange(type, values, this.hourCycle());
+				const range = segmentRange(this.system(), type, values, this.hourCycle());
 				if ((value as number) < range.min) return this._emit(null);
 			}
 		}
 
-		const date = segmentsToDate(values, this.granularity(), this.hourCycle());
-		if (!date) return this._emit(null);
+		const date = segmentsToValue(this.system(), values, this.granularity(), this.hourCycle());
+		if (date === null) return this._emit(null);
 
 		// Deliberately not clamped here. Clamping on every keystroke fights the typist: the
 		// first digit of a year is a year in its own right, so 1990 typed into a field bounded
@@ -417,14 +434,14 @@ export class BrnDateField implements ControlValueAccessor {
 		this.markTouched();
 
 		const value = this.value();
-		if (!value) return;
+		if (value === null) return;
 
 		const clamped = clampToBounds(value, this.min(), this.max());
-		if (!sameInstant(clamped, value)) this._emit(clamped);
+		if (!sameValue(clamped, value)) this._emit(clamped);
 	}
 
-	private _emit(date: Date | null): void {
-		if (sameInstant(this.value(), date)) return;
+	private _emit(date: BrnDateValue | null): void {
+		if (sameValue(this.value(), date)) return;
 
 		this.value.set(date);
 		this._onChange(date);
@@ -442,14 +459,14 @@ export class BrnDateField implements ControlValueAccessor {
 
 	// ---------------------------------------------------------------- forms
 
-	private _onChange: (value: Date | null) => void = () => undefined;
+	private _onChange: (value: BrnDateValue | null) => void = () => undefined;
 	private _onTouched: () => void = () => undefined;
 
-	public writeValue(value: Date | null): void {
-		this.value.set(value ? new Date(value) : null);
+	public writeValue(value: BrnDateValue | null): void {
+		this.value.set(value);
 	}
 
-	public registerOnChange(fn: (value: Date | null) => void): void {
+	public registerOnChange(fn: (value: BrnDateValue | null) => void): void {
 		this._onChange = fn;
 	}
 
