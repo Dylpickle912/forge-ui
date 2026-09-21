@@ -29,11 +29,11 @@ const EPOCH_WEEKDAY = 4;
  * boundary an hour out twice a year, which is exactly the bug day numbers exist to avoid.
  */
 export class BrnGregorianCalendar implements BrnCalendarSystem {
-	public readonly id = 'gregorian';
-	public readonly weekLength = 7;
-	public readonly hoursInDay = 24;
-	public readonly minutesInHour = 60;
-	public readonly secondsInMinute = 60;
+	public readonly id: string = 'gregorian';
+	public readonly weekLength: number = 7;
+	public readonly hoursInDay: number = 24;
+	public readonly minutesInHour: number = 60;
+	public readonly secondsInMinute: number = 60;
 
 	constructor(private readonly _locale?: string) {}
 

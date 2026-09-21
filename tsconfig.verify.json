@@ -19,6 +19,7 @@
   "include": [
     "tools/verify-systems.ts",
     "apps/forge-ui/src/lib/brain/calendar-system/*.ts",
-    "apps/showcase/src/app/shared/harptos-calendar.ts"
+    "apps/showcase/src/app/shared/harptos-calendar.ts",
+    "apps/forge-ui/src/lib/brain/date-field/brn-date-field-parts.ts"
   ]
 }

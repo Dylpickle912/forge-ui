@@ -6,6 +6,16 @@
  */
 import { BrnGregorianCalendar, dateFromDay, dayFromDate } from '../apps/forge-ui/src/lib/brain/calendar-system/brn-gregorian-calendar';
 import { HarptosCalendar, isShieldmeetYear } from '../apps/showcase/src/app/shared/harptos-calendar';
+import {
+	clampToBounds,
+	compareValues,
+	EMPTY_SEGMENTS,
+	sameValue,
+	secondsOf,
+	segmentRange,
+	segmentsToValue,
+	valueToSegments,
+} from '../apps/forge-ui/src/lib/brain/date-field/brn-date-field-parts';
 
 let failed = 0;
 function check(name: string, pass: boolean, detail?: string): void {
@@ -98,6 +108,55 @@ check('harptos: 30 Nightal is followed by 1 Hammer of the next year', h.formatDa
 
 check('harptos: the heading for a month reads in Dalereckoning', h.formatPeriod(1492, 6) === 'Mirtul 1492 DR', h.formatPeriod(1492, 6));
 check('harptos: today is inside 1492 DR', h.toParts(h.today()).year === 1492, JSON.stringify(h.toParts(h.today())));
+
+
+// ---------------------------------------------------------------- time, from the system
+
+/**
+ * A day is not twenty-four hours everywhere. This stands in for a setting whose day is
+ * twenty hours of a hundred minutes, to check that nothing in the segment maths assumes
+ * otherwise.
+ */
+class ShortDayCalendar extends HarptosCalendar {
+	public override readonly id = 'short-day';
+	public override readonly hoursInDay = 20;
+	public override readonly minutesInHour = 100;
+	public override readonly secondsInMinute = 100;
+}
+
+const short = new ShortDayCalendar();
+const noValues = { ...EMPTY_SEGMENTS };
+
+check('time: a 24-hour Gregorian hour runs 0-23', segmentRange(g, 'hour', noValues, 24).max === 23, JSON.stringify(segmentRange(g, 'hour', noValues, 24)));
+check('time: a 12-hour one runs 1-12', JSON.stringify(segmentRange(g, 'hour', noValues, 12)) === JSON.stringify({ min: 1, max: 12 }), JSON.stringify(segmentRange(g, 'hour', noValues, 12)));
+check('time: a twenty-hour day runs 0-19', segmentRange(short, 'hour', noValues, 24).max === 19, JSON.stringify(segmentRange(short, 'hour', noValues, 24)));
+check('time: a hundred-minute hour runs 0-99', segmentRange(short, 'minute', noValues, 24).max === 99, JSON.stringify(segmentRange(short, 'minute', noValues, 24)));
+check('time: and so do its seconds', segmentRange(short, 'second', noValues, 24).max === 99, JSON.stringify(segmentRange(short, 'second', noValues, 24)));
+
+// A month segment addresses a period, and there are eighteen of them in a Realms year.
+check('segments: a Gregorian month runs 1-12', segmentRange(g, 'month', { ...noValues, year: 2026 }, 24).max === 12, String(segmentRange(g, 'month', { ...noValues, year: 2026 }, 24).max));
+check('segments: a Realms month segment runs 1-18', segmentRange(h, 'month', { ...noValues, year: 1492 }, 24).max === 18, String(segmentRange(h, 'month', { ...noValues, year: 1492 }, 24).max));
+check('segments: February is 29 days long in 2024', segmentRange(g, 'day', { ...noValues, year: 2024, month: 2 }, 24).max === 29, String(segmentRange(g, 'day', { ...noValues, year: 2024, month: 2 }, 24).max));
+check('segments: a half-typed month reads as unknown, not as one day', segmentRange(g, 'day', { ...noValues, year: 2026, month: 0 }, 24).max === 31, String(segmentRange(g, 'day', { ...noValues, year: 2026, month: 0 }, 24).max));
+
+// Values round trip through the segments in both calendars, time included.
+const gregorianInstant = segmentsToValue(g, { year: 2026, month: 9, day: 21, hour: 4, minute: 35, second: 0, dayPeriod: 'PM' }, 'second', 12);
+check('segments: a 12-hour afternoon becomes 16:35 of the right day', JSON.stringify(gregorianInstant) === JSON.stringify({ day: sept21, time: 16 * 3600 + 35 * 60 }), JSON.stringify(gregorianInstant));
+const backAgain = valueToSegments(g, gregorianInstant, 'second', 12);
+check('segments: and reads back as 04:35 PM', backAgain.hour === 4 && backAgain.dayPeriod === 'PM' && backAgain.minute === 35, JSON.stringify(backAgain));
+
+const shortInstant = segmentsToValue(short, { year: 1492, month: 1, day: 1, hour: 19, minute: 99, second: 99, dayPeriod: null }, 'second', 24);
+const shortSeconds = secondsOf(shortInstant ?? 0);
+check('segments: the last instant of a twenty-hour day is the day length minus one', shortSeconds === 20 * 100 * 100 - 1, JSON.stringify(shortInstant));
+
+const shortBack = valueToSegments(short, shortInstant ?? 0, 'second', 24);
+check('segments: and reads back as 19:99:99', shortBack.hour === 19 && shortBack.minute === 99 && shortBack.second === 99, JSON.stringify(shortBack));
+
+// Bounds and ordering are subtraction, whatever the calendar.
+check('bounds: a day before the minimum clamps to it', clampToBounds(10, 20, 30) === 20, String(clampToBounds(10, 20, 30)));
+check('bounds: a day after the maximum clamps to it', clampToBounds(40, 20, 30) === 30, String(clampToBounds(40, 20, 30)));
+check('bounds: an instant is ordered by day first, then time', compareValues({ day: 5, time: 10 }, { day: 5, time: 20 }) < 0 && compareValues({ day: 6, time: 0 }, { day: 5, time: 99 }) > 0);
+check('bounds: a bare day compares as midnight of it', compareValues(5, { day: 5, time: 1 }) < 0 && sameValue(5, { day: 5, time: 0 }));
 
 console.log(`\n${failed === 0 ? 'all checks passed' : failed + ' FAILED'}`);
 process.exit(failed ? 1 : 0);
