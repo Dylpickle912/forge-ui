@@ -12,7 +12,7 @@ export const DATE_PICKER_DOC: ComponentDoc = {
 	category: 'Date & time',
 	ticket: '86bc0kmvw',
 	layers: { helm: true, brain: true },
-	lead: 'A Calendar behind an input-shaped trigger, in a Popover. Assembled for you rather than left as three pieces to wire, because a date picker is always the same three pieces wired the same way.',
+	lead: 'A date you can type or pick: a segmented Date Field with a calendar button welded to the end of it, opening a Calendar in a Popover. Assembled for you rather than left as four pieces to wire, because a date picker is always the same pieces wired the same way.',
 	importLine: "import { HlmDatePicker } from '@forge-ui';",
 	brainLine: "import { BrnDatePicker } from '@forge-ui';",
 	code: `import { Component, signal } from '@angular/core';
@@ -22,23 +22,32 @@ import { HlmDatePicker, HlmLabel } from '@forge-ui';
   selector: 'app-demo',
   imports: [HlmDatePicker, HlmLabel],
   template: \`
-    <label hlmLabel for="starts">Starts on</label>
-    <hlm-date-picker id="starts" [(value)]="date" />
+    <!-- labelledBy, not <label for>: a segmented field is not a labelable element -->
+    <label hlmLabel id="starts-label">Starts on</label>
+    <hlm-date-picker labelledBy="starts-label" [(value)]="date" />
 
-    <!-- bounded, weekends out, and a fuller display format -->
+    <!-- bounded, weekends out -->
     <hlm-date-picker
       [(value)]="booking"
       [min]="today"
       [max]="inSixMonths"
       [dateDisabled]="isWeekend"
-      [displayFormat]="{ weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }"
-      placeholder="Choose a day"
+      label="Booking date"
+    />
+
+    <!-- with time, on a 12-hour clock -->
+    <hlm-date-picker
+      [(value)]="meeting"
+      granularity="minute"
+      [hourCycle]="12"
+      label="Meeting"
     />
   \`,
 })
 export class Demo {
   protected readonly date = signal<Date | null>(null);
   protected readonly booking = signal<Date | null>(null);
+  protected readonly meeting = signal<Date | null>(null);
 
   protected readonly today = new Date();
   protected readonly inSixMonths = new Date(
@@ -51,30 +60,38 @@ export class Demo {
 // or bind it to a form — the headless layer is a ControlValueAccessor
 // <hlm-date-picker formControlName="startsOn" />`,
 	props: [
-		{ name: 'value', type: 'Date | null', def: 'null', desc: 'The chosen day, two-way with [(value)].' },
+		{ name: 'value', type: 'Date | null', def: 'null', desc: 'The value, two-way with [(value)]. Null until every segment is filled.' },
 		{
-			name: 'placeholder',
+			name: 'granularity',
+			type: "'day' | 'minute' | 'second'",
+			def: "'day'",
+			desc: 'How far down the typed field goes. Above day, picking in the calendar keeps the time already set.',
+		},
+		{
+			name: 'hourCycle',
+			type: '12 | 24',
+			def: 'locale',
+			desc: 'Which clock the hour segment uses. Twelve adds an AM/PM segment.',
+		},
+		{
+			name: 'labelledBy',
 			type: 'string',
-			def: "'Pick a date'",
-			desc: 'Shown on the trigger while nothing is chosen, and used as the control’s accessible name.',
+			def: '—',
+			desc: 'The id of the visible label naming the field. Use this rather than <label for>, which cannot name a segmented field.',
 		},
-		{
-			name: 'displayFormat',
-			type: 'Intl.DateTimeFormatOptions',
-			def: "{ day: 'numeric', month: 'short', year: 'numeric' }",
-			desc: "Formats the trigger's text. The default reads as a date rather than a timestamp.",
-		},
+		{ name: 'label', type: 'string', def: "'Date'", desc: 'The accessible name, when there is no visible label to point at.' },
+		{ name: 'openLabel', type: 'string', def: "'Open calendar'", desc: 'The calendar button’s accessible name.' },
 		{
 			name: 'min / max / dateDisabled / weekStartsOn / locale',
 			type: '—',
 			def: '—',
-			desc: 'Passed straight through to the Calendar inside.',
+			desc: 'Passed through to the Calendar and, where they apply, to the field.',
 		},
 		{
 			name: 'size',
 			type: "'default' | 'sm' | 'lg'",
 			def: "'default'",
-			desc: 'Shares the Select trigger sizes, so a date field and a select line up in one form.',
+			desc: 'The Input Group sizes, so the picker lines up with the other controls in a form.',
 		},
 		{
 			name: 'error',
@@ -82,22 +99,26 @@ export class Demo {
 			def: 'false',
 			desc: 'Error border and focus colour. Picked up automatically inside a failing hlm-form-field.',
 		},
-		{ name: '(changed)', type: 'output<Date | null>', def: '—', desc: 'Emits the newly chosen day.' },
+		{ name: '(changed)', type: 'output<Date | null>', def: '—', desc: 'Emits the new value, whether typed or picked.' },
 	],
 	dos: [
-		'Pair it with a Label, as you would any other form control.',
-		'Set min and max when the range is bounded — the calendar disables its paging buttons at the edges.',
-		'Use a fuller displayFormat when the weekday matters to the decision, like booking.',
+		'Name it with labelledBy pointing at a visible label, as you would any other form control.',
+		'Set min and max when the range is bounded — the calendar disables its paging buttons at the edges, and a typed date is clamped in.',
+		'Raise granularity when you need a time as well, instead of putting a separate time input beside it.',
 	],
 	donts: [
-		"Don't use it for a date far from today, like a birth date — typed entry beats paging through years.",
-		"Don't put the calendar inline behind a trigger the user must open on every visit; use Calendar directly if it is always needed.",
-		"Don't rely on the trigger's caret to name the control — give it a placeholder, which also becomes its label.",
+		'Don’t use <label for> — a segmented field is not a labelable element, so the click and the name both go nowhere.',
+		'Don’t hardcode mm/dd/yyyy in the surrounding copy; the segment order comes from the locale.',
+		'Don’t treat a partly typed field as a value — it stays null until every segment is filled.',
 	],
 	a11y: [
-		'The trigger carries an aria-label combining the placeholder with the current value, so the control announces both what it is and what is chosen.',
-		'Everything inside is the Calendar: one tab stop, arrow-key movement, and selection separate from focus.',
-		'Choosing a day closes the overlay and returns focus to the trigger, inherited from the Popover.',
-		'The trigger is styled from the Select trigger variants, so its focus outline matches every other control in the form.',
+		'The field is a role="group" of spinbuttons, each with aria-valuenow, aria-valuemin, aria-valuemax and aria-valuetext, named by labelledBy or label.',
+		'One tab stop for the field and one for the calendar button: the arrows move between segments rather than Tab.',
+		'The calendar button is a popover trigger with aria-haspopup and aria-expanded, and an accessible name of its own since its glyph has none.',
+		'Choosing a day closes the overlay and returns focus to the button; everything inside the overlay is the Calendar, with its own one-tab-stop grid.',
+		'The group wears the focus outline for whichever segment is focused, so the whole field reads as one control.',
+	],
+	notes: [
+		'Breaking, as of this change: `<hlm-date-picker />` renders a typed field rather than a text-only button, and the `placeholder` input is gone — use `label` or `labelledBy`. The pieces (Date Field, Popover, Calendar) stay exported for anyone who wants to compose the old shape by hand.',
 	],
 };

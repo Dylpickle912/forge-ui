@@ -99,6 +99,10 @@ export const appRoutes: Route[] = [
 		loadComponent: () => import('./date-time/calendar/calendar.preview').then((m) => m.CalendarPreview),
 	},
 	{
+		path: 'date-field',
+		loadComponent: () => import('./date-time/date-field/date-field.preview').then((m) => m.DateFieldPreview),
+	},
+	{
 		path: 'date-picker',
 		loadComponent: () => import('./date-time/date-picker/date-picker.preview').then((m) => m.DatePickerPreview),
 	},

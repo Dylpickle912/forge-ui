@@ -35,6 +35,7 @@ import { SELECT_DOC } from '../forms/select/select.api';
 import { SWITCH_DOC } from '../forms/switch/switch.api';
 import { TEXTAREA_DOC } from '../forms/textarea/textarea.api';
 import { CALENDAR_DOC } from '../date-time/calendar/calendar.api';
+import { DATE_FIELD_DOC } from '../date-time/date-field/date-field.api';
 import { DATE_PICKER_DOC } from '../date-time/date-picker/date-picker.api';
 import { TIME_PICKER_DOC } from '../date-time/time-picker/time-picker.api';
 import { TIME_RANGE_PICKER_DOC } from '../date-time/time-range-picker/time-range-picker.api';
@@ -110,6 +111,7 @@ export {
 	SWITCH_DOC,
 	TEXTAREA_DOC,
 	CALENDAR_DOC,
+	DATE_FIELD_DOC,
 	DATE_PICKER_DOC,
 	TIME_PICKER_DOC,
 	TIME_RANGE_PICKER_DOC,
@@ -178,7 +180,7 @@ export const DOC_GROUPS: DocGroup[] = [
 	},
 	{
 		label: 'Date & time',
-		items: [CALENDAR_DOC, DATE_PICKER_DOC, TIME_PICKER_DOC, TIME_RANGE_PICKER_DOC],
+		items: [CALENDAR_DOC, DATE_FIELD_DOC, DATE_PICKER_DOC, TIME_PICKER_DOC, TIME_RANGE_PICKER_DOC],
 	},
 	{
 		label: 'Feedback',

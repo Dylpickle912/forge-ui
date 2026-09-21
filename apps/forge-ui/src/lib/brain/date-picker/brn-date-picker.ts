@@ -2,6 +2,7 @@ import { booleanAttribute, computed, Directive, forwardRef, input, model, output
 import { BooleanInput } from '@angular/cdk/coercion';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { startOfDay } from '../calendar/brn-calendar-date';
+import { BrnDateGranularity, BrnHourCycle } from '../date-field/brn-date-field-parts';
 
 /**
  * Headless date picker: the value and the form plumbing for a calendar behind a trigger.
@@ -28,10 +29,17 @@ export class BrnDatePicker implements ControlValueAccessor {
 	public readonly min = input<Date | null>(null);
 	public readonly max = input<Date | null>(null);
 	public readonly weekStartsOn = input<0 | 1 | 2 | 3 | 4 | 5 | 6>(1);
+	/** How far down the typed field goes: to the day, the minute or the second. */
+	public readonly granularity = input<BrnDateGranularity>('day');
+	/** 12 or 24 for the typed field's clock. Undefined follows the locale. */
+	public readonly hourCycle = input<BrnHourCycle | undefined>(undefined);
 	public readonly locale = input<string | undefined>(undefined);
 	public readonly dateDisabled = input<((date: Date) => boolean) | null>(null);
 
-	/** Intl options for the trigger's text. The default reads as a date, not a timestamp. */
+	/**
+	 * Intl options for the formatted label. The field itself renders segments, so this is for
+	 * anywhere the value is shown as one piece of text.
+	 */
 	public readonly displayFormat = input<Intl.DateTimeFormatOptions>({
 		day: 'numeric',
 		month: 'short',
@@ -59,21 +67,48 @@ export class BrnDatePicker implements ControlValueAccessor {
 		return new Intl.DateTimeFormat(this.locale(), this.displayFormat()).format(value);
 	});
 
+	/**
+	 * Take a day from the calendar, keeping the time already in the value.
+	 *
+	 * The calendar only knows about days. Dropping the time it does not know about is how a
+	 * picker set to 4:35pm quietly becomes midnight the moment someone changes the day.
+	 */
 	public select(date: Date | null): void {
 		if (this.disabled()) return;
 
-		const day = date ? startOfDay(date) : null;
-		this.value.set(day);
-		this._onChange(day);
+		if (!date) return this.setValue(null);
+
+		if (this.granularity() === 'day') return this.setValue(startOfDay(date));
+
+		const current = this.value();
+		const merged = new Date(date);
+		merged.setHours(
+			current?.getHours() ?? 0,
+			current?.getMinutes() ?? 0,
+			current?.getSeconds() ?? 0,
+			0,
+		);
+
+		this.setValue(merged);
+	}
+
+	/** Take a whole instant, as typed into the field — no rounding to the day. */
+	public setValue(date: Date | null): void {
+		if (this.disabled()) return;
+
+		this.value.set(date);
+		this._onChange(date);
 		this._onTouched();
-		this.changed.emit(day);
+		this.changed.emit(date);
 	}
 
 	private _onChange: (value: Date | null) => void = () => undefined;
 	private _onTouched: () => void = () => undefined;
 
 	public writeValue(value: Date | null): void {
-		this.value.set(value ? startOfDay(value) : null);
+		// Only a date-only picker rounds to the day; one with time segments has to keep them.
+		if (!value) return this.value.set(null);
+		this.value.set(this.granularity() === 'day' ? startOfDay(value) : new Date(value));
 	}
 
 	public registerOnChange(fn: (value: Date | null) => void): void {

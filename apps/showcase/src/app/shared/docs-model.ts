@@ -90,6 +90,8 @@ export interface ComponentDoc {
 	dos?: string[];
 	donts?: string[];
 	a11y?: string[];
+	/** Anything a reader coming back to this page needs to know, such as a breaking change. */
+	notes?: string[];
 }
 
 /** A sidebar section. */

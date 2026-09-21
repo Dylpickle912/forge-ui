@@ -10,7 +10,7 @@ import { DocsPreview } from '../../shared/docs';
 	template: `
 		<docs-preview layout="grid">
 			<div class="flex flex-col gap-1.5">
-				<label hlmLabel for="dp-booking">Weekdays, next 6 months</label>
+				<label hlmLabel id="dp-booking-label">Weekdays, next 6 months</label>
 				<hlm-date-picker
 					id="dp-booking"
 					[(value)]="booking"
@@ -18,24 +18,24 @@ import { DocsPreview } from '../../shared/docs';
 					[max]="inSixMonths"
 					[dateDisabled]="isWeekend"
 					[displayFormat]="fullFormat"
-					placeholder="Choose a day"
+					labelledBy="dp-booking-label"
 				/>
 			</div>
 
 			<div class="flex flex-col gap-1.5">
-				<label hlmLabel for="dp-sm" size="sm">Small</label>
-				<hlm-date-picker id="dp-sm" size="sm" [(value)]="other" />
+				<label hlmLabel id="dp-sm-label" size="sm">Small</label>
+				<hlm-date-picker id="dp-sm" labelledBy="dp-sm-label" size="sm" [(value)]="other" />
 			</div>
 
 			<div class="flex flex-col gap-1.5">
-				<label hlmLabel for="dp-error" color="error">Required</label>
-				<hlm-date-picker id="dp-error" [error]="true" placeholder="No date chosen" />
+				<label hlmLabel id="dp-error-label" color="error">Required</label>
+				<hlm-date-picker id="dp-error" labelledBy="dp-error-label" [error]="true" />
 				<span class="text-xs text-forge-error-text">Pick a start date.</span>
 			</div>
 
 			<div class="flex flex-col gap-1.5">
-				<label hlmLabel for="dp-disabled" disabled>Locked</label>
-				<hlm-date-picker id="dp-disabled" disabled [value]="today" />
+				<label hlmLabel id="dp-disabled-label" disabled>Locked</label>
+				<hlm-date-picker id="dp-disabled" labelledBy="dp-disabled-label" disabled [value]="today" />
 			</div>
 		</docs-preview>
 	`,

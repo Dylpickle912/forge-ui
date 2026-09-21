@@ -16,7 +16,10 @@ export const inputGroupVariants = cva(
 		'[&_input]:min-w-0 [&_input]:flex-1 [&_input]:border-0 [&_input]:bg-transparent',
 		'[&_input]:outline-none [&_input:focus-visible]:outline-none',
 		'[&_input]:hover:border-0',
+		// Both selectors, because the control inside is not always a native input: the date
+		// field is a group of spinbuttons and marks itself with data-disabled.
 		'has-[input:disabled]:cursor-not-allowed has-[input:disabled]:border-forge-border-color-subtle has-[input:disabled]:bg-forge-background-color-disabled',
+		'has-[[data-disabled]]:cursor-not-allowed has-[[data-disabled]]:border-forge-border-color-subtle has-[[data-disabled]]:bg-forge-background-color-disabled',
 	].join(' '),
 	{
 		variants: {

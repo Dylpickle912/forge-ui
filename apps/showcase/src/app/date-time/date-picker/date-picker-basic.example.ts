@@ -2,7 +2,10 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { HlmDatePicker, HlmLabel } from '@forge-ui';
 import { DocsPreview } from '../../shared/docs';
 
-/** The whole control: trigger, popover and calendar, already wired together. */
+/**
+ * Type it or pick it. The arrows move between segments and change the one you are on, digits
+ * go straight in, and the calendar button opens the same value in a month grid.
+ */
 @Component({
 	selector: 'app-date-picker-basic-example',
 	changeDetection: ChangeDetectionStrategy.OnPush,
@@ -10,8 +13,8 @@ import { DocsPreview } from '../../shared/docs';
 	template: `
 		<docs-preview>
 			<div class="flex flex-col gap-1.5">
-				<label hlmLabel for="dp-starts">Starts on</label>
-				<hlm-date-picker id="dp-starts" [(value)]="date" />
+				<label hlmLabel id="dp-starts-label">Starts on</label>
+				<hlm-date-picker id="dp-starts" labelledBy="dp-starts-label" [(value)]="date" />
 				<span class="font-mono text-xs text-forge-text-color-subtle">
 					value = {{ date() ? iso(date()!) : 'null' }}
 				</span>
