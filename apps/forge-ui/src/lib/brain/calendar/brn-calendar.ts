@@ -81,6 +81,19 @@ export class BrnCalendar implements ControlValueAccessor {
 	 */
 	public readonly calendarSystem = input<BrnCalendarSystem | undefined>(undefined);
 
+	/**
+	 * A span to mark, for a calendar being used to pick a range.
+	 *
+	 * Inputs rather than a second component: a range calendar is the same grid with three more
+	 * things known about each cell, and a separate one would be the same file with the
+	 * selection rules changed.
+	 */
+	public readonly rangeStart = input<BrnDayNumber | null>(null);
+	public readonly rangeEnd = input<BrnDayNumber | null>(null);
+
+	/** Emits the day under the pointer, so a range can be shaded before its end is committed. */
+	public readonly dayHovered = output<BrnDayNumber | null>();
+
 	/** Called per day; return true to make that day unselectable. */
 	public readonly dateDisabled = input<((day: BrnDayNumber) => boolean) | null>(null);
 
@@ -108,12 +121,15 @@ export class BrnCalendar implements ControlValueAccessor {
 	public readonly today = computed(() => this._today() ?? this.system().today());
 
 	/**
-	 * The period on screen, as its first day. Separate from the value, because a user paging
+	 * The period on screen, as its first day. It opens on whatever is being edited — the
+	 * chosen day, the start of a range, or today. Separate from the value, because a user paging
 	 * through has not chosen anything yet, and because the grid has to show something before a
 	 * value exists.
 	 */
 	private readonly _periodStart = signal<BrnDayNumber | null>(null);
-	public readonly periodStart = computed(() => this._periodStart() ?? this._startOfPeriod(this.value() ?? this.today()));
+	public readonly periodStart = computed(
+		() => this._periodStart() ?? this._startOfPeriod(this.value() ?? this.rangeStart() ?? this.today()),
+	);
 
 	public readonly periodParts = computed(() => this.system().toParts(this.periodStart()));
 	public readonly periodLabel = computed(() => {
@@ -191,7 +207,24 @@ export class BrnCalendar implements ControlValueAccessor {
 	});
 
 	public isSelected(day: BrnDayNumber): boolean {
-		return this.value() === day;
+		return this.value() === day || this.isRangeStart(day) || this.isRangeEnd(day);
+	}
+
+	public isRangeStart(day: BrnDayNumber): boolean {
+		return this.rangeStart() !== null && this.rangeStart() === day;
+	}
+
+	public isRangeEnd(day: BrnDayNumber): boolean {
+		return this.rangeEnd() !== null && this.rangeEnd() === day;
+	}
+
+	/** Strictly between the ends; the ends themselves are marked as ends. */
+	public isInRange(day: BrnDayNumber): boolean {
+		const start = this.rangeStart();
+		const end = this.rangeEnd();
+		if (start === null || end === null) return false;
+
+		return day > start && day < end;
 	}
 
 	public isDisabled(day: BrnDayNumber): boolean {

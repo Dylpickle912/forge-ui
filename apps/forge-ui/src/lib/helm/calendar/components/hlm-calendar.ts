@@ -29,8 +29,19 @@ import { hlm } from '../../../helpers/hlm';
 	hostDirectives: [
 		{
 			directive: BrnCalendar,
-			inputs: ['value', 'min', 'max', 'weekStartsOn', 'locale', 'calendarSystem', 'dateDisabled', 'disabled'],
-			outputs: ['valueChange', 'changed', 'periodChanged'],
+			inputs: [
+				'value',
+				'min',
+				'max',
+				'weekStartsOn',
+				'locale',
+				'calendarSystem',
+				'dateDisabled',
+				'rangeStart',
+				'rangeEnd',
+				'disabled',
+			],
+			outputs: ['valueChange', 'changed', 'periodChanged', 'dayHovered'],
 		},
 	],
 	host: {
@@ -67,7 +78,7 @@ import { hlm } from '../../../helpers/hlm';
 			</button>
 		</div>
 
-		<table class="border-collapse" role="grid" [attr.aria-label]="calendar.periodLabel()">
+		<table class="border-collapse" role="grid" (mouseleave)="calendar.dayHovered.emit(null)" [attr.aria-label]="calendar.periodLabel()">
 			<thead>
 				<tr>
 					@for (day of calendar.weekdays(); track $index) {
@@ -85,12 +96,16 @@ import { hlm } from '../../../helpers/hlm';
 				@for (week of calendar.weeks(); track week[0].day) {
 					<tr>
 						@for (cell of week; track cell.day) {
-							<td class="p-0">
+							<td class="p-0" [attr.data-in-range]="calendar.isInRange(cell.day) || null">
 								<button
 									type="button"
 									[class]="dayClass(cell.inPeriod, calendar.isSelected(cell.day), cell.isToday, cell.intercalary)"
 									[attr.data-date]="cell.day"
 									[attr.data-intercalary]="cell.intercalary || null"
+									[attr.data-in-range]="calendar.isInRange(cell.day) || null"
+									[attr.data-range-start]="calendar.isRangeStart(cell.day) || null"
+									[attr.data-range-end]="calendar.isRangeEnd(cell.day) || null"
+									(mouseenter)="calendar.dayHovered.emit(cell.day)"
 									[attr.tabindex]="calendar.focusedDay() === cell.day ? 0 : -1"
 									[attr.aria-selected]="calendar.isSelected(cell.day)"
 									[attr.aria-current]="cell.isToday ? 'date' : null"
@@ -141,9 +156,12 @@ export class HlmCalendar {
 	}
 
 	protected dayClass(inMonth: boolean, selected: boolean, isToday: boolean, intercalary = false): string {
+		// The span between the ends is tinted on the cell rather than the button, so the
+		// shading runs edge to edge instead of leaving a gap between each day.
 		return hlm(
 			'inline-flex size-8 cursor-pointer items-center justify-center rounded-forge-default text-sm',
 			'hover:bg-forge-core-inverse/5',
+			'in-data-[in-range]:bg-forge-primary-background-transparent in-data-[in-range]:rounded-none',
 			'disabled:pointer-events-none disabled:opacity-40',
 			FOCUS_OUTLINE,
 			'focus-visible:outline-offset-[-2px]',
