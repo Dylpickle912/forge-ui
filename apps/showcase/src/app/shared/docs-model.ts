@@ -90,6 +90,8 @@ export interface ComponentDoc {
 	dos?: string[];
 	donts?: string[];
 	a11y?: string[];
+	/** The keyboard contract, one "keys — what they do" line each. */
+	keyboard?: string[];
 	/** Anything a reader coming back to this page needs to know, such as a breaking change. */
 	notes?: string[];
 }

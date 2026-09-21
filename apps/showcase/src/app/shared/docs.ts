@@ -334,6 +334,17 @@ export function categoryDir(label: string): string {
 				</docs-section>
 			}
 
+			@if (d.keyboard?.length) {
+				<docs-section heading="Keyboard">
+					<dl class="m-0 grid grid-cols-[minmax(7rem,auto)_1fr] gap-x-5 gap-y-2 text-sm">
+						@for (row of keyboardRows(); track row.keys) {
+							<dt class="m-0 font-mono text-xs text-forge-text-color-strong">{{ row.keys }}</dt>
+							<dd class="m-0 text-forge-text-color-subtle">{{ row.does }}</dd>
+						}
+					</dl>
+				</docs-section>
+			}
+
 			@if (d.dos?.length || d.donts?.length) {
 				<docs-guidelines [dos]="d.dos ?? []" [donts]="d.donts ?? []" />
 			}
@@ -363,6 +374,14 @@ export function categoryDir(label: string): string {
 })
 export class DocsPage {
 	public readonly doc = input.required<ComponentDoc>();
+
+	/** "Left / Right — previous and next segment" becomes a two-column row. */
+	protected readonly keyboardRows = computed(() =>
+		(this.doc().keyboard ?? []).map((line) => {
+			const [keys, ...rest] = line.split(' — ');
+			return { keys, does: rest.join(' — ') };
+		}),
+	);
 
 	protected readonly statusLabel = computed(() => DOC_STATUS_META[this.doc().status].label);
 
