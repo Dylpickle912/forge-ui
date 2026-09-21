@@ -5,7 +5,7 @@ import { BrnProgress } from '../../../brain/progress/brn-progress';
 import { hlm } from '../../../helpers/hlm';
 
 export const progressVariants = cva(
-	'relative w-full overflow-hidden rounded-full bg-pulsar-background-color-strong',
+	'relative w-full overflow-hidden rounded-full bg-forge-background-color-strong',
 	{
 		variants: {
 			size: {
@@ -14,10 +14,10 @@ export const progressVariants = cva(
 				lg: 'h-3',
 			},
 			color: {
-				primary: '[--progress-fill:var(--color-pulsar-primary)]',
-				success: '[--progress-fill:var(--color-pulsar-success)]',
-				warning: '[--progress-fill:var(--color-pulsar-warning)]',
-				error: '[--progress-fill:var(--color-pulsar-error)]',
+				primary: '[--progress-fill:var(--color-forge-primary)]',
+				success: '[--progress-fill:var(--color-forge-success)]',
+				warning: '[--progress-fill:var(--color-forge-warning)]',
+				error: '[--progress-fill:var(--color-forge-error)]',
 			},
 		},
 		defaultVariants: {

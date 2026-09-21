@@ -14,16 +14,16 @@ import { DocsPreview } from '../../shared/docs';
 			<span hlmAvatar id="av-lg" size="lg" role="img" aria-label="Large"><span hlmAvatarFallback>LG</span></span>
 			<span hlmAvatar id="av-xl" size="xl" role="img" aria-label="Extra large"><span hlmAvatarFallback>XL</span></span>
 
-			<span class="h-8 w-px bg-pulsar-border-color-subtle"></span>
+			<span class="h-8 w-px bg-forge-border-color-subtle"></span>
 
 			<div class="flex -space-x-2" role="group" aria-label="Three collaborators">
-				<span hlmAvatar size="sm" class="outline outline-2 outline-pulsar-background-color-default" role="img" aria-label="Ada">
+				<span hlmAvatar size="sm" class="outline outline-2 outline-forge-background-color-default" role="img" aria-label="Ada">
 					<span hlmAvatarFallback>A</span>
 				</span>
-				<span hlmAvatar size="sm" class="outline outline-2 outline-pulsar-background-color-default" role="img" aria-label="Grace">
+				<span hlmAvatar size="sm" class="outline outline-2 outline-forge-background-color-default" role="img" aria-label="Grace">
 					<span hlmAvatarFallback>G</span>
 				</span>
-				<span hlmAvatar size="sm" class="outline outline-2 outline-pulsar-background-color-default" role="img" aria-label="Katherine">
+				<span hlmAvatar size="sm" class="outline outline-2 outline-forge-background-color-default" role="img" aria-label="Katherine">
 					<span hlmAvatarFallback>K</span>
 				</span>
 			</div>

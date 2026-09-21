@@ -12,7 +12,7 @@ export const emptyVariants = cva('flex w-full flex-col items-center justify-cent
 		},
 		appearance: {
 			plain: '',
-			outline: 'rounded-pulsar-default border border-dashed border-pulsar-border-color-strong',
+			outline: 'rounded-forge-default border border-dashed border-forge-border-color-strong',
 		},
 	},
 	defaultVariants: {
@@ -69,7 +69,7 @@ export class HlmEmptyMedia {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
 		hlm(
-			'flex size-10 items-center justify-center rounded-full bg-pulsar-background-color-subtle text-lg text-pulsar-text-color-subtle',
+			'flex size-10 items-center justify-center rounded-full bg-forge-background-color-subtle text-lg text-forge-text-color-subtle',
 			this.userClass(),
 		),
 	);
@@ -84,7 +84,7 @@ export class HlmEmptyMedia {
 export class HlmEmptyTitle {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
-		hlm('m-0 text-[15px] font-medium text-pulsar-text-color-strong', this.userClass()),
+		hlm('m-0 text-[15px] font-medium text-forge-text-color-strong', this.userClass()),
 	);
 }
 
@@ -97,7 +97,7 @@ export class HlmEmptyTitle {
 export class HlmEmptyDescription {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
-		hlm('m-0 max-w-[36ch] text-sm text-pulsar-text-color-subtle', this.userClass()),
+		hlm('m-0 max-w-[36ch] text-sm text-forge-text-color-subtle', this.userClass()),
 	);
 }
 

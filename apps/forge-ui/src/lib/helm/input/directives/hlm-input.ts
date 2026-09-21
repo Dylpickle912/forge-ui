@@ -7,13 +7,13 @@ import { hlm } from '../../../helpers/hlm';
 
 export const inputVariants = cva(
 	[
-		'flex w-full min-w-0 rounded-pulsar-default border border-pulsar-border-color-default bg-pulsar-background-color-default text-pulsar-text-color-default',
-		'placeholder:text-pulsar-text-color-subtle',
-		'hover:border-pulsar-border-color-strong',
-		'disabled:cursor-not-allowed disabled:border-pulsar-border-color-subtle disabled:bg-pulsar-background-color-disabled disabled:text-pulsar-text-color-disabled disabled:hover:border-pulsar-border-color-subtle',
-		'read-only:bg-pulsar-background-color-subtle',
+		'flex w-full min-w-0 rounded-forge-default border border-forge-border-color-default bg-forge-background-color-default text-forge-text-color-default',
+		'placeholder:text-forge-text-color-subtle',
+		'hover:border-forge-border-color-strong',
+		'disabled:cursor-not-allowed disabled:border-forge-border-color-subtle disabled:bg-forge-background-color-disabled disabled:text-forge-text-color-disabled disabled:hover:border-forge-border-color-subtle',
+		'read-only:bg-forge-background-color-subtle',
 		// the file button is a shadow part of the control, so it is styled here rather than by the consumer
-		'file:mr-3 file:h-full file:cursor-pointer file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-pulsar-text-color-default',
+		'file:mr-3 file:h-full file:cursor-pointer file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-forge-text-color-default',
 		FOCUS_OUTLINE,
 	].join(' '),
 	{
@@ -24,7 +24,7 @@ export const inputVariants = cva(
 				lg: 'h-10 px-3 text-base',
 			},
 			error: {
-				true: 'border-pulsar-error-text hover:border-pulsar-error-text focus-visible:outline-pulsar-error',
+				true: 'border-forge-error-text hover:border-forge-error-text focus-visible:outline-forge-error',
 				false: '',
 			},
 		},

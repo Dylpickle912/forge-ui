@@ -29,7 +29,7 @@ const SECTIONS = [
 						</div>
 					}
 				</div>
-				<span class="font-mono text-xs text-pulsar-text-color-subtle">value = {{ open() ?? 'null' }}</span>
+				<span class="font-mono text-xs text-forge-text-color-subtle">value = {{ open() ?? 'null' }}</span>
 			</div>
 		</docs-preview>
 	`,

@@ -16,6 +16,6 @@ import { hlm } from '../../../helpers/hlm';
 export class HlmFieldDescription {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
-		hlm('text-xs leading-relaxed text-pulsar-text-color-subtle', this.userClass()),
+		hlm('text-xs leading-relaxed text-forge-text-color-subtle', this.userClass()),
 	);
 }

@@ -47,7 +47,7 @@ import { DocsPreview } from '../../shared/docs';
 				</brn-menu>
 
 				<button hlmButton appearance="outline" id="menu-trigger" [brnMenuTriggerFor]="menu">Actions</button>
-				<span class="font-mono text-xs text-pulsar-text-color-subtle">last = {{ last() }}</span>
+				<span class="font-mono text-xs text-forge-text-color-subtle">last = {{ last() }}</span>
 			</div>
 		</docs-preview>
 	`,

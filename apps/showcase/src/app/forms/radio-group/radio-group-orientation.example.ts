@@ -11,7 +11,7 @@ import { DocsPreview } from '../../shared/docs';
 		<docs-preview>
 			<div class="flex w-full flex-col gap-6">
 				<div class="flex flex-col gap-2">
-					<h3 id="rg-size-label" class="m-0 text-xs tracking-[0.08em] uppercase text-pulsar-text-color-subtle">
+					<h3 id="rg-size-label" class="m-0 text-xs tracking-[0.08em] uppercase text-forge-text-color-subtle">
 						horizontal
 					</h3>
 					<hlm-radio-group orientation="horizontal" [(value)]="density" aria-labelledby="rg-size-label">
@@ -25,7 +25,7 @@ import { DocsPreview } from '../../shared/docs';
 				</div>
 
 				<div class="flex flex-col gap-2">
-					<h3 class="m-0 text-xs tracking-[0.08em] uppercase text-pulsar-text-color-subtle">sizes</h3>
+					<h3 class="m-0 text-xs tracking-[0.08em] uppercase text-forge-text-color-subtle">sizes</h3>
 					<div class="flex items-center gap-5">
 						<div class="flex items-center gap-2">
 							<hlm-radio-group [value]="'on'" class="contents">

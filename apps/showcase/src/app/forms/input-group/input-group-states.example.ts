@@ -31,7 +31,7 @@ import { DocsPreview } from '../../shared/docs';
 					<span hlmInputGroupAddon aria-hidden="true">https://</span>
 					<input id="ig-error" value="not a domain" />
 				</div>
-				<span class="text-xs text-pulsar-error-text">Enter a valid domain.</span>
+				<span class="text-xs text-forge-error-text">Enter a valid domain.</span>
 			</div>
 
 			<div class="flex flex-col gap-1.5">

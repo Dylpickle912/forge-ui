@@ -21,7 +21,7 @@ import { DocsPreview } from '../../shared/docs';
 					<button hlmToggleGroupItem id="tgg-center" value="center">Center</button>
 					<button hlmToggleGroupItem id="tgg-right" value="right">Right</button>
 				</div>
-				<span class="font-mono text-xs text-pulsar-text-color-subtle">value = {{ align() ?? 'null' }}</span>
+				<span class="font-mono text-xs text-forge-text-color-subtle">value = {{ align() ?? 'null' }}</span>
 			</div>
 		</docs-preview>
 	`,

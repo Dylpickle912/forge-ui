@@ -60,7 +60,7 @@ import { hlm } from '../../../helpers/hlm';
 				<div [class]="slotClass(slot.active)">
 					{{ slot.char }}
 					@if (slot.active && !slot.char) {
-						<span class="h-5 w-px animate-pulse bg-pulsar-text-color-default"></span>
+						<span class="h-5 w-px animate-pulse bg-forge-text-color-default"></span>
 					}
 				</div>
 			}
@@ -102,13 +102,13 @@ export class HlmInputOtp {
 
 	protected slotClass(active: boolean): string {
 		return hlm(
-			'flex h-11 w-10 items-center justify-center rounded-pulsar-default border text-lg font-medium',
-			'border-pulsar-border-color-default bg-pulsar-background-color-default text-pulsar-text-color-default',
+			'flex h-11 w-10 items-center justify-center rounded-forge-default border text-lg font-medium',
+			'border-forge-border-color-default bg-forge-background-color-default text-forge-text-color-default',
 			// The active box wears the focus treatment: the real input is invisible and stretched
 			// across the whole row, so its own outline would enclose everything.
-			active ? 'border-pulsar-primary outline-2 outline-offset-2 outline-solid outline-pulsar-primary' : '',
-			this.invalid() ? 'border-pulsar-error-text' : '',
-			this.disabled() ? 'bg-pulsar-background-color-disabled text-pulsar-text-color-disabled' : '',
+			active ? 'border-forge-primary outline-2 outline-offset-2 outline-solid outline-forge-primary' : '',
+			this.invalid() ? 'border-forge-error-text' : '',
+			this.disabled() ? 'bg-forge-background-color-disabled text-forge-text-color-disabled' : '',
 		);
 	}
 }

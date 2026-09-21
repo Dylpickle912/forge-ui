@@ -32,7 +32,7 @@ export class HlmMenuContent {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
 		hlm(
-			'flex min-w-[10rem] max-w-screen flex-col gap-0.5 overflow-auto rounded-pulsar-default bg-pulsar-popover-background-color p-1 text-pulsar-popover-foreground-color shadow-md outline outline-pulsar-border-color-default',
+			'flex min-w-[10rem] max-w-screen flex-col gap-0.5 overflow-auto rounded-forge-default bg-forge-popover-background-color p-1 text-forge-popover-foreground-color shadow-md outline outline-forge-border-color-default',
 			this.userClass(),
 		),
 	);
@@ -40,10 +40,10 @@ export class HlmMenuContent {
 
 export const menuItemVariants = cva(
 	[
-		'flex w-full cursor-pointer items-center gap-2 rounded-pulsar-default px-2 py-1.5 text-start text-sm',
-		'text-pulsar-popover-foreground-color',
+		'flex w-full cursor-pointer items-center gap-2 rounded-forge-default px-2 py-1.5 text-start text-sm',
+		'text-forge-popover-foreground-color',
 		// The pointer focuses on hover, so one highlight covers both input methods.
-		'focus:bg-pulsar-primary-background-transparent focus:text-pulsar-primary-text',
+		'focus:bg-forge-primary-background-transparent focus:text-forge-primary-text',
 		'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
 		FOCUS_OUTLINE,
 		// Items are never tabbed to, so the visible focus style does the work; the outline is
@@ -54,7 +54,7 @@ export const menuItemVariants = cva(
 		variants: {
 			color: {
 				default: '',
-				error: 'text-pulsar-error-text focus:bg-pulsar-error-background-transparent focus:text-pulsar-error-text',
+				error: 'text-forge-error-text focus:bg-forge-error-background-transparent focus:text-forge-error-text',
 			},
 		},
 		defaultVariants: {
@@ -100,7 +100,7 @@ export class HlmMenuItem {
 export class HlmMenuLabel {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
-		hlm('px-2 py-1.5 text-xs font-medium text-pulsar-text-color-subtle', this.userClass()),
+		hlm('px-2 py-1.5 text-xs font-medium text-forge-text-color-subtle', this.userClass()),
 	);
 }
 
@@ -119,7 +119,7 @@ export class HlmMenuLabel {
 export class HlmMenuSeparator {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
-		hlm('-mx-1 my-1 h-px bg-pulsar-border-color-subtle', this.userClass()),
+		hlm('-mx-1 my-1 h-px bg-forge-border-color-subtle', this.userClass()),
 	);
 }
 
@@ -134,6 +134,6 @@ export class HlmMenuSeparator {
 export class HlmMenuShortcut {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
-		hlm('ms-auto font-mono text-xs tracking-widest text-pulsar-text-color-subtle', this.userClass()),
+		hlm('ms-auto font-mono text-xs tracking-widest text-forge-text-color-subtle', this.userClass()),
 	);
 }

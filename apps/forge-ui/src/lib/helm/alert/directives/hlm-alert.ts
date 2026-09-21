@@ -4,15 +4,15 @@ import { type ClassValue } from 'clsx';
 import { hlm } from '../../../helpers/hlm';
 
 export const alertVariants = cva(
-	'flex w-full items-start gap-3 rounded-pulsar-default border px-4 py-3 text-sm',
+	'flex w-full items-start gap-3 rounded-forge-default border px-4 py-3 text-sm',
 	{
 		variants: {
 			color: {
-				default: 'border-pulsar-border-color-subtle bg-pulsar-background-color-subtle text-pulsar-text-color-default',
-				info: 'border-transparent bg-pulsar-info-background-transparent text-pulsar-info-text',
-				success: 'border-transparent bg-pulsar-success-background-transparent text-pulsar-success-text',
-				warning: 'border-transparent bg-pulsar-warning-background-transparent text-pulsar-warning-text',
-				error: 'border-transparent bg-pulsar-error-background-transparent text-pulsar-error-text',
+				default: 'border-forge-border-color-subtle bg-forge-background-color-subtle text-forge-text-color-default',
+				info: 'border-transparent bg-forge-info-background-transparent text-forge-info-text',
+				success: 'border-transparent bg-forge-success-background-transparent text-forge-success-text',
+				warning: 'border-transparent bg-forge-warning-background-transparent text-forge-warning-text',
+				error: 'border-transparent bg-forge-error-background-transparent text-forge-error-text',
 			},
 		},
 		defaultVariants: {

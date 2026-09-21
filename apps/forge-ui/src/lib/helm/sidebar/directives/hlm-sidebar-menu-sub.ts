@@ -13,7 +13,7 @@ import { hlm } from '../../../helpers/hlm';
 export class HlmSidebarMenuSub {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() => hlm(
-		'border-pulsar-border-color-default ml-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l pl-2.5 py-0.5',
+		'border-forge-border-color-default ml-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l pl-2.5 py-0.5',
 		'group-data-[collapsible=icon]:hidden',
 		this.userClass(),
 	));

@@ -10,14 +10,14 @@ import { DocsPreview } from '../../shared/docs';
 	template: `
 		<docs-preview layout="start">
 			<button hlmButton color="primary" disabled>
-				<hlm-spinner class="text-pulsar-primary-background-text">Deploying</hlm-spinner>
+				<hlm-spinner class="text-forge-primary-background-text">Deploying</hlm-spinner>
 				Deploying
 			</button>
 			<button hlmButton appearance="outline" disabled>
 				<hlm-spinner>Checking</hlm-spinner>
 				Checking status
 			</button>
-			<span class="flex items-center gap-2 text-sm text-pulsar-text-color-subtle">
+			<span class="flex items-center gap-2 text-sm text-forge-text-color-subtle">
 				<hlm-spinner>Syncing</hlm-spinner>
 				Syncing workspace…
 			</span>

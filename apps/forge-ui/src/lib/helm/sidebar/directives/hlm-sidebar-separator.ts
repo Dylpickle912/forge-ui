@@ -13,7 +13,7 @@ import { hlm } from '../../../helpers';
 export class HlmSidebarSeparator {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() => hlm(
-		'bg-pulsar-border-color-default mx-2 w-auto',
+		'bg-forge-border-color-default mx-2 w-auto',
 		this.userClass(),
 	));
 }

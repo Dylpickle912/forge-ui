@@ -65,8 +65,8 @@ export class HlmCarouselControl {
 		hlm(
 			[
 				'inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full border',
-				'border-pulsar-border-color-default bg-pulsar-background-color-default text-pulsar-text-color-default',
-				'hover:bg-pulsar-core-inverse/5',
+				'border-forge-border-color-default bg-forge-background-color-default text-forge-text-color-default',
+				'hover:bg-forge-core-inverse/5',
 				'disabled:pointer-events-none disabled:opacity-40',
 				FOCUS_OUTLINE,
 			].join(' '),

@@ -21,8 +21,8 @@ export class HlmSidebarMenuSubButton {
 
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() => hlm(
-		'text-pulsar-text-color-default outline-pulsar-primary hover:bg-pulsar-core-inverse/5 hover:text-pulsar-text-color-default active:bg-pulsar-core-inverse/5 active:text-pulsar-text-color-default flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-pulsar-default px-3 hover:cursor-pointer focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-50 disabled:hover:cursor-default aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:truncate',
-		'data-[active=true]:bg-pulsar-core-inverse/5 data-[active=true]:text-pulsar-text-color-default',
+		'text-forge-text-color-default outline-forge-primary hover:bg-forge-core-inverse/5 hover:text-forge-text-color-default active:bg-forge-core-inverse/5 active:text-forge-text-color-default flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-forge-default px-3 hover:cursor-pointer focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-50 disabled:hover:cursor-default aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:truncate',
+		'data-[active=true]:bg-forge-core-inverse/5 data-[active=true]:text-forge-text-color-default',
 		this.size() === 'sm' && 'text-xs',
 		this.size() === 'md' && 'text-sm',
 		'group-data-[collapsible=icon]:hidden',

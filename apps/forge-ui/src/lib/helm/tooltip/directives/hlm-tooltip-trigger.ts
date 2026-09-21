@@ -3,7 +3,7 @@ import { provideBrnTooltipDefaultOptions } from '../../../brain/tooltip/brn-tool
 import { BrnTooltipTrigger } from '../../../brain';
 
 export const DEFAULT_TOOLTIP_CONTENT_CLASSES =
-	'bg-pulsar-tooltip-background-color text-pulsar-tooltip-foreground-color z-50 w-fit rounded-pulsar-default px-3 py-1.5 text-xs text-balance';
+	'bg-forge-tooltip-background-color text-forge-tooltip-foreground-color z-50 w-fit rounded-forge-default px-3 py-1.5 text-xs text-balance';
 
 @Directive({
 	selector: '[hlmTooltipTrigger],[hlmTooltip]',

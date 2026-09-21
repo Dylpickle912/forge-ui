@@ -14,13 +14,13 @@ import { DocsPreview } from '../../shared/docs';
 			<button hlmToggle appearance="outline" id="tg-outline-off">outline, off</button>
 			<button hlmToggle appearance="outline" id="tg-outline-on" [pressed]="true">outline, on</button>
 
-			<span class="h-6 w-px bg-pulsar-border-color-subtle"></span>
+			<span class="h-6 w-px bg-forge-border-color-subtle"></span>
 
 			<button hlmToggle appearance="outline" size="sm" id="tg-sm" [pressed]="true">sm</button>
 			<button hlmToggle appearance="outline" id="tg-md" [pressed]="true">default</button>
 			<button hlmToggle appearance="outline" size="lg" id="tg-lg" [pressed]="true">lg</button>
 
-			<span class="h-6 w-px bg-pulsar-border-color-subtle"></span>
+			<span class="h-6 w-px bg-forge-border-color-subtle"></span>
 
 			<button hlmToggle appearance="outline" id="tg-disabled" [pressed]="true" disabled>disabled</button>
 		</docs-preview>

@@ -8,7 +8,7 @@ export interface AccentSwatch {
 
 /** The accent palette offered in the header, matching the design's swatch row. */
 export const ACCENTS: AccentSwatch[] = [
-	{ name: 'Pulsar indigo', hex: '#615fff' },
+	{ name: 'Forge indigo', hex: '#615fff' },
 	{ name: 'Kiln green', hex: '#1b855e' },
 	{ name: 'Ember', hex: '#e0206e' },
 	{ name: 'Arc blue', hex: '#3871dc' },
@@ -46,7 +46,7 @@ function rgba(hex: string, alpha: number): string {
 }
 
 /**
- * Showcase-only chrome state: the accent the Pulsar primary tokens are re-pointed at,
+ * Showcase-only chrome state: the accent the Forge primary tokens are re-pointed at,
  * and the writing direction. Neither belongs in the library — this is the demo harness.
  */
 @Injectable({ providedIn: 'root' })
@@ -75,15 +75,15 @@ export class ShowcasePreferences {
 		write(DIR_KEY, next);
 	}
 
-	/** Re-points the `--theme-pulsar-primary-*` token family, so every component follows. */
+	/** Re-points the `--theme-forge-primary-*` token family, so every component follows. */
 	private applyAccent(hex: string, isDark: boolean): void {
 		const root = this.document.documentElement;
-		root.style.setProperty('--theme-pulsar-primary', hex);
-		root.style.setProperty('--theme-pulsar-primary-background', hex);
-		root.style.setProperty('--theme-pulsar-primary-background-hover', rgba(hex, 0.9));
-		root.style.setProperty('--theme-pulsar-primary-background-transparent', rgba(hex, 0.1));
-		root.style.setProperty('--theme-pulsar-primary-background-transparent-hover', rgba(hex, 0.15));
-		root.style.setProperty('--theme-pulsar-primary-text', isDark ? lighten(hex) : hex);
+		root.style.setProperty('--theme-forge-primary', hex);
+		root.style.setProperty('--theme-forge-primary-background', hex);
+		root.style.setProperty('--theme-forge-primary-background-hover', rgba(hex, 0.9));
+		root.style.setProperty('--theme-forge-primary-background-transparent', rgba(hex, 0.1));
+		root.style.setProperty('--theme-forge-primary-background-transparent-hover', rgba(hex, 0.15));
+		root.style.setProperty('--theme-forge-primary-text', isDark ? lighten(hex) : hex);
 	}
 
 	private applyDirection(direction: 'ltr' | 'rtl'): void {

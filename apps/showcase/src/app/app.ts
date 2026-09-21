@@ -47,12 +47,12 @@ import { ACCENTS, ShowcasePreferences } from './shared/showcase-preferences.serv
 	],
 	template: `
 		<div hlmSidebarWrapper>
-			<hlm-sidebar collapsible="none" class="shrink-0 border-r border-pulsar-border-color-subtle">
-				<hlm-sidebar-header class="flex-row items-center gap-2.5 border-b border-pulsar-border-color-subtle px-4 py-4">
-					<div class="size-[22px] shrink-0 rounded-pulsar-default bg-pulsar-primary"></div>
+			<hlm-sidebar collapsible="none" class="shrink-0 border-r border-forge-border-color-subtle">
+				<hlm-sidebar-header class="flex-row items-center gap-2.5 border-b border-forge-border-color-subtle px-4 py-4">
+					<div class="size-[22px] shrink-0 rounded-forge-default bg-forge-primary"></div>
 					<div class="flex flex-col leading-tight">
-						<span class="text-[13px] font-bold tracking-[0.14em] text-pulsar-text-color-strong">FORGE UI</span>
-						<span class="font-mono text-[11px] text-pulsar-text-color-subtle">v0.1.0 · Angular 21</span>
+						<span class="text-[13px] font-bold tracking-[0.14em] text-forge-text-color-strong">FORGE UI</span>
+						<span class="font-mono text-[11px] text-forge-text-color-subtle">v0.1.0 · Angular 21</span>
 					</div>
 				</hlm-sidebar-header>
 
@@ -63,7 +63,7 @@ import { ACCENTS, ShowcasePreferences } from './shared/showcase-preferences.serv
 						aria-label="Search components"
 						[value]="query()"
 						(input)="onQuery($event)"
-						class="h-8 w-full rounded-pulsar-default border border-pulsar-border-color-subtle bg-pulsar-background-color-default px-2.5 text-[13px] text-pulsar-text-color-default outline-none placeholder:text-pulsar-text-color-subtle focus-visible:border-pulsar-primary-border-color-default focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-pulsar-primary"
+						class="h-8 w-full rounded-forge-default border border-forge-border-color-subtle bg-forge-background-color-default px-2.5 text-[13px] text-forge-text-color-default outline-none placeholder:text-forge-text-color-subtle focus-visible:border-forge-primary-border-color-default focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-forge-primary"
 					/>
 					<div class="mt-2 flex flex-wrap gap-1">
 						@for (chip of statusChips(); track chip.status) {
@@ -109,7 +109,7 @@ import { ACCENTS, ShowcasePreferences } from './shared/showcase-preferences.serv
 							</ul>
 						</div>
 					} @empty {
-						<p class="px-2 text-[13px] text-pulsar-text-color-subtle">
+						<p class="px-2 text-[13px] text-forge-text-color-subtle">
 							Nothing matches the current search and filters.
 						</p>
 					}
@@ -118,12 +118,12 @@ import { ACCENTS, ShowcasePreferences } from './shared/showcase-preferences.serv
 
 			<main class="flex min-w-0 flex-1 flex-col overflow-auto">
 				<header
-					class="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b border-pulsar-border-color-subtle bg-pulsar-background-color-default px-6 py-2.5"
+					class="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b border-forge-border-color-subtle bg-forge-background-color-default px-6 py-2.5"
 				>
-					<div class="font-mono text-xs text-pulsar-text-color-subtle">forge-ui / {{ crumb() }}</div>
+					<div class="font-mono text-xs text-forge-text-color-subtle">forge-ui / {{ crumb() }}</div>
 					<div class="flex items-center gap-2">
 						<div
-							class="flex items-center gap-1 rounded-pulsar-default border border-pulsar-border-color-subtle p-[3px]"
+							class="flex items-center gap-1 rounded-forge-default border border-forge-border-color-subtle p-[3px]"
 						>
 							@for (swatch of accents; track swatch.hex) {
 								<button
@@ -220,18 +220,18 @@ export class App {
 
 	protected chipClass(on: boolean): string {
 		return [
-			'flex cursor-pointer items-center gap-1 rounded-pulsar-default border px-1.5 py-0.5 text-[11px]',
+			'flex cursor-pointer items-center gap-1 rounded-forge-default border px-1.5 py-0.5 text-[11px]',
 			on
-				? 'border-pulsar-border-color-strong bg-pulsar-background-color-subtle text-pulsar-text-color-strong'
-				: 'border-pulsar-border-color-subtle text-pulsar-text-color-subtle',
+				? 'border-forge-border-color-strong bg-forge-background-color-subtle text-forge-text-color-strong'
+				: 'border-forge-border-color-subtle text-forge-text-color-subtle',
 		].join(' ');
 	}
 
 	protected swatchClass(hex: string): string {
 		return [
-			'size-[18px] cursor-pointer rounded-pulsar-default border outline-offset-1',
+			'size-[18px] cursor-pointer rounded-forge-default border outline-offset-1',
 			this.preferences.accent() === hex
-				? 'border-pulsar-text-color-strong outline outline-1 outline-pulsar-text-color-strong'
+				? 'border-forge-text-color-strong outline outline-1 outline-forge-text-color-strong'
 				: 'border-transparent',
 		].join(' ');
 	}

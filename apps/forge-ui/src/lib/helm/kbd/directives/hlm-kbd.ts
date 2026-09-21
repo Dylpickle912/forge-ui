@@ -5,8 +5,8 @@ import { hlm } from '../../../helpers/hlm';
 
 export const kbdVariants = cva(
 	[
-		'inline-flex select-none items-center justify-center rounded-pulsar-default border font-mono',
-		'border-pulsar-border-color-default bg-pulsar-background-color-subtle text-pulsar-text-color-default',
+		'inline-flex select-none items-center justify-center rounded-forge-default border font-mono',
+		'border-forge-border-color-default bg-forge-background-color-subtle text-forge-text-color-default',
 		// The faint bottom edge is what reads as a key rather than a code span.
 		'border-b-2',
 	].join(' '),
@@ -68,6 +68,6 @@ export class HlmKbd {
 export class HlmKbdGroup {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
-		hlm('inline-flex items-center gap-1 text-pulsar-text-color-subtle', this.userClass()),
+		hlm('inline-flex items-center gap-1 text-forge-text-color-subtle', this.userClass()),
 	);
 }

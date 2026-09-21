@@ -20,8 +20,8 @@ import type { ClassValue } from 'clsx';
 import { FOCUS_OUTLINE, hlm } from '@forge-ui';
 
 const chipVariants = cva(
-  ['inline-flex items-center rounded-pulsar-default px-2 py-1 text-xs', FOCUS_OUTLINE].join(' '),
-  { variants: { tone: { neutral: 'bg-pulsar-background-color-subtle', primary: 'bg-pulsar-primary-background-transparent' } } },
+  ['inline-flex items-center rounded-forge-default px-2 py-1 text-xs', FOCUS_OUTLINE].join(' '),
+  { variants: { tone: { neutral: 'bg-forge-background-color-subtle', primary: 'bg-forge-primary-background-transparent' } } },
 );
 
 @Directive({

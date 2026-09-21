@@ -5,13 +5,13 @@ import { BrnLabel } from '../../../brain/label/brn-label';
 import { hlm } from '../../../helpers/hlm';
 
 export const labelVariants = cva(
-	'inline-flex items-center gap-1.5 font-medium leading-none select-none text-pulsar-text-color-default data-[disabled]:cursor-not-allowed data-[disabled]:text-pulsar-text-color-disabled [&>[data-required]]:text-pulsar-error-text',
+	'inline-flex items-center gap-1.5 font-medium leading-none select-none text-forge-text-color-default data-[disabled]:cursor-not-allowed data-[disabled]:text-forge-text-color-disabled [&>[data-required]]:text-forge-error-text',
 	{
 		variants: {
 			color: {
 				default: '',
-				subtle: 'text-pulsar-text-color-subtle',
-				error: 'text-pulsar-error-text',
+				subtle: 'text-forge-text-color-subtle',
+				error: 'text-forge-error-text',
 			},
 			size: {
 				default: 'text-sm',

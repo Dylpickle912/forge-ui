@@ -23,7 +23,7 @@ export class HlmSeparator {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
 		hlm(
-			'shrink-0 bg-pulsar-border-color-subtle',
+			'shrink-0 bg-forge-border-color-subtle',
 			this.orientation() === 'vertical' ? 'h-full w-px self-stretch' : 'h-px w-full',
 			this.userClass(),
 		),

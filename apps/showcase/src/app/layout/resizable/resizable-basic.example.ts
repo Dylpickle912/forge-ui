@@ -16,11 +16,11 @@ import { DocsPreview } from '../../shared/docs';
 					[(size)]="split"
 					[min]="20"
 					[max]="80"
-					class="h-56 overflow-hidden rounded-pulsar-default border border-pulsar-border-color-subtle"
+					class="h-56 overflow-hidden rounded-forge-default border border-forge-border-color-subtle"
 				>
-					<div hlmResizablePanel id="rs-panel" class="bg-pulsar-background-color-subtle p-4">
-						<h4 class="m-0 mb-1 text-sm font-medium text-pulsar-text-color-strong">Navigation</h4>
-						<p class="m-0 text-xs text-pulsar-text-color-subtle">
+					<div hlmResizablePanel id="rs-panel" class="bg-forge-background-color-subtle p-4">
+						<h4 class="m-0 mb-1 text-sm font-medium text-forge-text-color-strong">Navigation</h4>
+						<p class="m-0 text-xs text-forge-text-color-subtle">
 							This panel is sized as a percentage, so resizing the window keeps the proportion.
 						</p>
 					</div>
@@ -28,14 +28,14 @@ import { DocsPreview } from '../../shared/docs';
 					<div hlmResizableHandle id="rs-handle" aria-label="Resize navigation panel"></div>
 
 					<div class="min-w-0 flex-1 overflow-auto p-4">
-						<h4 class="m-0 mb-1 text-sm font-medium text-pulsar-text-color-strong">Content</h4>
-						<p class="m-0 text-xs text-pulsar-text-color-subtle">
+						<h4 class="m-0 mb-1 text-sm font-medium text-forge-text-color-strong">Content</h4>
+						<p class="m-0 text-xs text-forge-text-color-subtle">
 							This one has no directive at all — it simply takes what is left, so the two panels
 							cannot disagree about how much space there is.
 						</p>
 					</div>
 				</div>
-				<span class="font-mono text-xs text-pulsar-text-color-subtle">size = {{ split().toFixed(0) }}%</span>
+				<span class="font-mono text-xs text-forge-text-color-subtle">size = {{ split().toFixed(0) }}%</span>
 			</div>
 		</docs-preview>
 	`,

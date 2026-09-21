@@ -40,7 +40,7 @@ const REGIONS = [
 								[disabled]="!!option.disabled"
 								[id]="'opt-' + option.value"
 							>
-								<span class="w-4 text-pulsar-primary-text">{{ value() === option.value ? '✓' : '' }}</span>
+								<span class="w-4 text-forge-primary-text">{{ value() === option.value ? '✓' : '' }}</span>
 								{{ option.label }}
 							</button>
 						}
@@ -48,13 +48,13 @@ const REGIONS = [
 				</brn-select>
 
 				<button hlmSelectTrigger id="select-region" [brnSelectTriggerFor]="region">
-					<span [class]="label() ? '' : 'text-pulsar-text-color-subtle'">
+					<span [class]="label() ? '' : 'text-forge-text-color-subtle'">
 						{{ label() ?? 'Choose a region' }}
 					</span>
-					<span aria-hidden="true" class="text-pulsar-text-color-subtle">▾</span>
+					<span aria-hidden="true" class="text-forge-text-color-subtle">▾</span>
 				</button>
 
-				<span class="font-mono text-xs text-pulsar-text-color-subtle">value = {{ value() ?? 'null' }}</span>
+				<span class="font-mono text-xs text-forge-text-color-subtle">value = {{ value() ?? 'null' }}</span>
 			</div>
 		</docs-preview>
 	`,

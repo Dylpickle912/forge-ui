@@ -77,8 +77,8 @@ export class HlmResizableHandle {
 	protected readonly computedClass = computed(() =>
 		hlm(
 			[
-				'relative shrink-0 bg-pulsar-border-color-subtle',
-				'hover:bg-pulsar-primary data-[dragging]:bg-pulsar-primary',
+				'relative shrink-0 bg-forge-border-color-subtle',
+				'hover:bg-forge-primary data-[dragging]:bg-forge-primary',
 				FOCUS_OUTLINE,
 			].join(' '),
 			this.resizable.isHorizontal()

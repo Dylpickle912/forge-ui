@@ -5,18 +5,18 @@ import { hlm } from '../../../helpers/hlm';
 
 export const inputGroupVariants = cva(
 	[
-		'flex w-full items-stretch overflow-hidden rounded-pulsar-default border',
-		'border-pulsar-border-color-default bg-pulsar-background-color-default',
-		'hover:border-pulsar-border-color-strong',
+		'flex w-full items-stretch overflow-hidden rounded-forge-default border',
+		'border-forge-border-color-default bg-forge-background-color-default',
+		'hover:border-forge-border-color-strong',
 		// The group wears the border and the focus outline on the control's behalf, so the
 		// whole assembly lights up as one field instead of just the bare input in the middle.
-		'focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-solid focus-within:outline-pulsar-primary',
+		'focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-solid focus-within:outline-forge-primary',
 		// The input inside gives up its own chrome — two borders and two outlines around one
 		// field is the thing that makes a hand-built input group look wrong.
 		'[&_input]:min-w-0 [&_input]:flex-1 [&_input]:border-0 [&_input]:bg-transparent',
 		'[&_input]:outline-none [&_input:focus-visible]:outline-none',
 		'[&_input]:hover:border-0',
-		'has-[input:disabled]:cursor-not-allowed has-[input:disabled]:border-pulsar-border-color-subtle has-[input:disabled]:bg-pulsar-background-color-disabled',
+		'has-[input:disabled]:cursor-not-allowed has-[input:disabled]:border-forge-border-color-subtle has-[input:disabled]:bg-forge-background-color-disabled',
 	].join(' '),
 	{
 		variants: {
@@ -26,7 +26,7 @@ export const inputGroupVariants = cva(
 				lg: 'h-10 text-base',
 			},
 			error: {
-				true: 'border-pulsar-error-text hover:border-pulsar-error-text focus-within:outline-pulsar-error',
+				true: 'border-forge-error-text hover:border-forge-error-text focus-within:outline-forge-error',
 				false: '',
 			},
 		},
@@ -85,10 +85,10 @@ export class HlmInputGroupAddon {
 		hlm(
 			[
 				'inline-flex shrink-0 select-none items-center justify-center gap-1.5 px-2.5',
-				'bg-pulsar-background-color-subtle text-pulsar-text-color-subtle',
+				'bg-forge-background-color-subtle text-forge-text-color-subtle',
 				// Only between the addon and the field, so the outer corners stay rounded by
 				// the group.
-				'first:border-e last:border-s border-pulsar-border-color-subtle',
+				'first:border-e last:border-s border-forge-border-color-subtle',
 			].join(' '),
 			this.userClass(),
 		),
@@ -116,11 +116,11 @@ export class HlmInputGroupButton {
 		hlm(
 			[
 				'inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 px-2.5',
-				'bg-pulsar-background-color-subtle text-pulsar-text-color-default',
-				'hover:bg-pulsar-background-color-strong',
-				'first:border-e last:border-s border-pulsar-border-color-subtle',
+				'bg-forge-background-color-subtle text-forge-text-color-default',
+				'hover:bg-forge-background-color-strong',
+				'first:border-e last:border-s border-forge-border-color-subtle',
 				'disabled:pointer-events-none disabled:opacity-50',
-				'focus-visible:relative focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-solid focus-visible:outline-pulsar-primary',
+				'focus-visible:relative focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-solid focus-visible:outline-forge-primary',
 			].join(' '),
 			this.userClass(),
 		),

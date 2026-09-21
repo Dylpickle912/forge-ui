@@ -17,13 +17,13 @@ import { DocsPreview } from '../../shared/docs';
 					hlmCollapsible
 					id="col-open"
 					[open]="true"
-					class="rounded-pulsar-default border border-pulsar-border-color-subtle"
+					class="rounded-forge-default border border-forge-border-color-subtle"
 				>
 					<button hlmCollapsibleTrigger>
 						Open from the start
 						<span data-chevron aria-hidden="true">⌄</span>
 					</button>
-					<div hlmCollapsibleContent class="border-t border-pulsar-border-color-subtle">
+					<div hlmCollapsibleContent class="border-t border-forge-border-color-subtle">
 						Set open to true when the detail matters more often than not.
 					</div>
 				</div>
@@ -33,13 +33,13 @@ import { DocsPreview } from '../../shared/docs';
 					id="col-disabled"
 					disabled
 					[open]="true"
-					class="rounded-pulsar-default border border-pulsar-border-color-subtle"
+					class="rounded-forge-default border border-forge-border-color-subtle"
 				>
 					<button hlmCollapsibleTrigger id="col-disabled-trigger">
 						Disabled, and left open
 						<span data-chevron aria-hidden="true">⌄</span>
 					</button>
-					<div hlmCollapsibleContent class="border-t border-pulsar-border-color-subtle">
+					<div hlmCollapsibleContent class="border-t border-forge-border-color-subtle">
 						The trigger is inert, but this stays visible.
 					</div>
 				</div>

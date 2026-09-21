@@ -15,7 +15,7 @@ import { DocsPreview } from '../../shared/docs';
 					id="demo-email"
 					type="email"
 					placeholder="you@example.com"
-					class="h-8 rounded-pulsar-default border border-pulsar-border-color-default bg-pulsar-background-color-default px-2.5 text-sm text-pulsar-text-color-default placeholder:text-pulsar-text-color-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-pulsar-primary"
+					class="h-8 rounded-forge-default border border-forge-border-color-default bg-forge-background-color-default px-2.5 text-sm text-forge-text-color-default placeholder:text-forge-text-color-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-forge-primary"
 				/>
 			</div>
 		</docs-preview>

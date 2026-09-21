@@ -28,26 +28,26 @@ import { DocsPreview } from '../../shared/docs';
 							<span hlmAvatarFallback>AL</span>
 						</span>
 						<div class="flex flex-col">
-							<strong class="text-sm text-pulsar-text-color-strong">Ada Lovelace</strong>
-							<span class="text-xs text-pulsar-text-color-subtle">&#64;ada</span>
+							<strong class="text-sm text-forge-text-color-strong">Ada Lovelace</strong>
+							<span class="text-xs text-forge-text-color-subtle">&#64;ada</span>
 						</div>
 					</div>
-					<p class="m-0 text-xs text-pulsar-text-color-subtle">
+					<p class="m-0 text-xs text-forge-text-color-subtle">
 						Wrote the first algorithm intended to be carried out by a machine.
 					</p>
-					<a id="hc-link" href="#/overview" class="text-xs text-pulsar-primary-text hover:underline">
+					<a id="hc-link" href="#/overview" class="text-xs text-forge-primary-text hover:underline">
 						See profile →
 					</a>
 				</div>
 			</brn-hover-card>
 
-			<p class="m-0 text-sm text-pulsar-text-color-default">
+			<p class="m-0 text-sm text-forge-text-color-default">
 				Reviewed by
 				<a
 					[brnHoverCardTrigger]="card"
 					id="hc-trigger"
 					href="#/overview"
-					class="text-pulsar-primary-text no-underline hover:underline"
+					class="text-forge-primary-text no-underline hover:underline"
 					>&#64;ada</a
 				>
 				two days ago.

@@ -47,9 +47,9 @@ export class HlmCollapsibleTrigger {
 	protected readonly computedClass = computed(() =>
 		hlm(
 			[
-				'flex w-full cursor-pointer items-center justify-between gap-2 rounded-pulsar-default',
-				'px-3 py-2 text-start text-sm font-medium text-pulsar-text-color-default',
-				'hover:bg-pulsar-core-inverse/5',
+				'flex w-full cursor-pointer items-center justify-between gap-2 rounded-forge-default',
+				'px-3 py-2 text-start text-sm font-medium text-forge-text-color-default',
+				'hover:bg-forge-core-inverse/5',
 				'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
 				'[&_[data-chevron]]:transition-transform [&_[data-chevron]]:duration-150',
 				'data-[state=open]:[&_[data-chevron]]:rotate-180',
@@ -72,6 +72,6 @@ export class HlmCollapsibleTrigger {
 export class HlmCollapsibleContent {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
-		hlm('px-3 py-2 text-sm text-pulsar-text-color-default', this.userClass()),
+		hlm('px-3 py-2 text-sm text-forge-text-color-default', this.userClass()),
 	);
 }

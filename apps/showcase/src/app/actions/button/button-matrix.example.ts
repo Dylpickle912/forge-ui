@@ -13,10 +13,10 @@ const COLORS: Color[] = ['default', 'primary', 'success', 'error', 'warning', 'i
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [HlmButton],
 	template: `
-		<div class="overflow-x-auto rounded-pulsar-default border border-pulsar-border-color-subtle">
+		<div class="overflow-x-auto rounded-forge-default border border-forge-border-color-subtle">
 			<div class="min-w-[520px]">
 				<div
-					class="grid grid-cols-[96px_repeat(4,1fr)] gap-3 border-b border-pulsar-border-color-subtle bg-pulsar-background-color-subtle px-4 py-3 text-[11px] tracking-[0.08em] uppercase text-pulsar-text-color-subtle"
+					class="grid grid-cols-[96px_repeat(4,1fr)] gap-3 border-b border-forge-border-color-subtle bg-forge-background-color-subtle px-4 py-3 text-[11px] tracking-[0.08em] uppercase text-forge-text-color-subtle"
 				>
 					<span></span>
 					@for (appearance of appearances; track appearance) {
@@ -25,9 +25,9 @@ const COLORS: Color[] = ['default', 'primary', 'success', 'error', 'warning', 'i
 				</div>
 				@for (color of colors; track color) {
 					<div
-						class="grid grid-cols-[96px_repeat(4,1fr)] items-center gap-3 border-b border-pulsar-border-color-subtle px-4 py-2.5 last:border-b-0"
+						class="grid grid-cols-[96px_repeat(4,1fr)] items-center gap-3 border-b border-forge-border-color-subtle px-4 py-2.5 last:border-b-0"
 					>
-						<span class="font-mono text-xs text-pulsar-text-color-subtle">{{ color }}</span>
+						<span class="font-mono text-xs text-forge-text-color-subtle">{{ color }}</span>
 						@for (appearance of appearances; track appearance) {
 							<button hlmButton size="sm" [appearance]="appearance" [color]="color">
 								{{ appearance }}

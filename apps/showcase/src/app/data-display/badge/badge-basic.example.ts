@@ -15,9 +15,9 @@ import { DocsPreview } from '../../shared/docs';
 			<span hlmBadge color="warning">Deprecated</span>
 			<span hlmBadge color="info">Beta</span>
 
-			<span class="h-5 w-px bg-pulsar-border-color-subtle"></span>
+			<span class="h-5 w-px bg-forge-border-color-subtle"></span>
 
-			<span class="inline-flex items-center gap-1.5 text-sm text-pulsar-text-color-default">
+			<span class="inline-flex items-center gap-1.5 text-sm text-forge-text-color-default">
 				Open issues <span hlmBadge color="primary" id="badge-count">3</span>
 			</span>
 		</docs-preview>

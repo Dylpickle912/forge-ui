@@ -61,7 +61,7 @@ export class HlmScrollArea {
 	protected readonly computedClass = computed(() =>
 		hlm(
 			scrollAreaVariants({ orientation: this.orientation() }),
-			'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-pulsar-primary',
+			'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-forge-primary',
 			this.userClass(),
 		),
 	);

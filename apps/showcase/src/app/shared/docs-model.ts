@@ -20,32 +20,32 @@ export interface DocStatusMeta {
 export const DOC_STATUS_META: Record<DocStatus, DocStatusMeta> = {
 	stable: {
 		label: 'Stable',
-		dot: 'bg-pulsar-success-text',
-		pill: 'border-pulsar-success-text text-pulsar-success-text',
+		dot: 'bg-forge-success-text',
+		pill: 'border-forge-success-text text-forge-success-text',
 		meaning: 'Built, documented and safe to depend on.',
 	},
 	new: {
 		label: 'New',
-		dot: 'bg-pulsar-primary',
-		pill: 'border-pulsar-primary text-pulsar-primary-text',
+		dot: 'bg-forge-primary',
+		pill: 'border-forge-primary text-forge-primary-text',
 		meaning: 'Recently landed — the API may still move.',
 	},
 	'in-progress': {
 		label: 'In progress',
-		dot: 'bg-pulsar-warning-text',
-		pill: 'border-pulsar-warning-text text-pulsar-warning-text',
+		dot: 'bg-forge-warning-text',
+		pill: 'border-forge-warning-text text-forge-warning-text',
 		meaning: 'Being built right now; partially usable.',
 	},
 	undocumented: {
 		label: 'Undocumented',
-		dot: 'bg-pulsar-info-text',
-		pill: 'border-pulsar-info-text text-pulsar-info-text',
+		dot: 'bg-forge-info-text',
+		pill: 'border-forge-info-text text-forge-info-text',
 		meaning: 'Shipped in the library, but this page is still empty.',
 	},
 	'not-implemented': {
 		label: 'Not implemented',
-		dot: 'bg-pulsar-border-color-strong',
-		pill: 'border-pulsar-border-color-default text-pulsar-text-color-subtle',
+		dot: 'bg-forge-border-color-strong',
+		pill: 'border-forge-border-color-default text-forge-text-color-subtle',
 		meaning: 'Planned only — the directories exist, the code does not.',
 	},
 };

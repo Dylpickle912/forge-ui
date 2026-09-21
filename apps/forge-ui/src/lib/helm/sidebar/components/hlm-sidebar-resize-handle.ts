@@ -44,7 +44,7 @@ const COLLAPSE_MARGIN_PX = 48;
 	template: `
 		@if (withHandle()) {
 			<div
-				class="bg-pulsar-border-color-default z-10 flex h-4 w-3 items-center justify-center rounded-pulsar-default border border-pulsar-border-color-default">
+				class="bg-forge-border-color-default z-10 flex h-4 w-3 items-center justify-center rounded-forge-default border border-forge-border-color-default">
 				<hlm-icon name="drag" size="sm" />
 			</div>
 		}
@@ -71,9 +71,9 @@ export class HlmSidebarResizeHandle implements OnDestroy {
 
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() => hlm(
-		'bg-pulsar-border-color-default absolute inset-y-0 z-20 flex w-px items-center justify-center',
+		'bg-forge-border-color-default absolute inset-y-0 z-20 flex w-px items-center justify-center',
 		'after:absolute after:inset-y-0 after:left-1/2 after:w-1 after:-translate-x-1/2',
-		'hover:cursor-ew-resize hover:bg-pulsar-primary focus-visible:bg-pulsar-primary focus-visible:outline-none data-[resizing]:bg-pulsar-primary',
+		'hover:cursor-ew-resize hover:bg-forge-primary focus-visible:bg-forge-primary focus-visible:outline-none data-[resizing]:bg-forge-primary',
 		this.sidebarService.side() === 'left' ? '-right-px' : '-left-px',
 		this.active() ? '' : 'hidden',
 		this.userClass(),

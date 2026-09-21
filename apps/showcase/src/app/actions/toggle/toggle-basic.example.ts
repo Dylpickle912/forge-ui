@@ -30,7 +30,7 @@ export class ToggleBasicExample {
 			this.bold() ? 'font-bold' : '',
 			this.italic() ? 'italic' : '',
 			this.underline() ? 'underline' : '',
-			'text-pulsar-text-color-default',
+			'text-forge-text-color-default',
 		]
 			.filter(Boolean)
 			.join(' ');

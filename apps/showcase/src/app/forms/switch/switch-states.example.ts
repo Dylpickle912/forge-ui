@@ -22,7 +22,7 @@ import { DocsPreview } from '../../shared/docs';
 				<label hlmLabel for="sw-lg" size="lg">lg</label>
 			</div>
 
-			<span class="h-5 w-px bg-pulsar-border-color-subtle"></span>
+			<span class="h-5 w-px bg-forge-border-color-subtle"></span>
 
 			<div class="flex items-center gap-2">
 				<hlm-switch id="sw-off" disabled />

@@ -13,17 +13,17 @@ import { DocsPreview } from '../../shared/docs';
 				hlmCollapsible
 				id="col-basic"
 				[(open)]="open"
-				class="w-full max-w-[26rem] rounded-pulsar-default border border-pulsar-border-color-subtle"
+				class="w-full max-w-[26rem] rounded-forge-default border border-forge-border-color-subtle"
 			>
 				<button hlmCollapsibleTrigger id="col-trigger">
 					Advanced settings
 					<span data-chevron aria-hidden="true">⌄</span>
 				</button>
-				<div hlmCollapsibleContent id="col-content" class="border-t border-pulsar-border-color-subtle">
+				<div hlmCollapsibleContent id="col-content" class="border-t border-forge-border-color-subtle">
 					Everything in here has a sensible default. Change it only if you know you need to.
 				</div>
 			</div>
-			<span class="font-mono text-xs text-pulsar-text-color-subtle">open = {{ open() }}</span>
+			<span class="font-mono text-xs text-forge-text-color-subtle">open = {{ open() }}</span>
 		</docs-preview>
 	`,
 })

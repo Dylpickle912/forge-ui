@@ -19,8 +19,8 @@ export const buttonGroupVariants = cva('inline-flex', {
 			joined: [
 				'gap-0',
 				'[&>*]:rounded-none',
-				'[&>*:first-child]:rounded-s-pulsar-default',
-				'[&>*:last-child]:rounded-e-pulsar-default',
+				'[&>*:first-child]:rounded-s-forge-default',
+				'[&>*:last-child]:rounded-e-forge-default',
 				// Pull each button onto its neighbour so the touching borders overlap instead of
 				// stacking into a double-width line.
 				'[&>*:not(:first-child)]:-ms-px',
@@ -36,7 +36,7 @@ export const buttonGroupVariants = cva('inline-flex', {
 			orientation: 'vertical',
 			class: [
 				'[&>*:first-child]:rounded-s-none [&>*:last-child]:rounded-e-none',
-				'[&>*:first-child]:rounded-t-pulsar-default [&>*:last-child]:rounded-b-pulsar-default',
+				'[&>*:first-child]:rounded-t-forge-default [&>*:last-child]:rounded-b-forge-default',
 				'[&>*:not(:first-child)]:ms-0 [&>*:not(:first-child)]:-mt-px',
 			].join(' '),
 		},

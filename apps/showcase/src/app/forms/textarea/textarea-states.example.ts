@@ -16,7 +16,7 @@ import { DocsPreview } from '../../shared/docs';
 			<div class="flex flex-col gap-1.5">
 				<label hlmLabel for="textarea-error" color="error">Summary</label>
 				<textarea hlmTextarea id="textarea-error" [error]="true" rows="3">Too short</textarea>
-				<span class="text-xs text-pulsar-error-text">Write at least 40 characters.</span>
+				<span class="text-xs text-forge-error-text">Write at least 40 characters.</span>
 			</div>
 			<div class="flex flex-col gap-1.5">
 				<label hlmLabel for="textarea-disabled" disabled>Template</label>

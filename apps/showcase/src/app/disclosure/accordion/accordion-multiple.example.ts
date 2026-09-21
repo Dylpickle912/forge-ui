@@ -13,7 +13,7 @@ import { DocsPreview } from '../../shared/docs';
 	template: `
 		<docs-preview layout="grid">
 			<div class="flex flex-col gap-2">
-				<span class="text-xs tracking-[0.08em] uppercase text-pulsar-text-color-subtle">multiple</span>
+				<span class="text-xs tracking-[0.08em] uppercase text-forge-text-color-subtle">multiple</span>
 				<div hlmAccordion id="acc-multi" type="multiple" [(value)]="openMany">
 					<div hlmAccordionItem="build" id="acc-build">
 						<h3 class="m-0">
@@ -40,11 +40,11 @@ import { DocsPreview } from '../../shared/docs';
 						<div hlmAccordionContent>Requires an approval.</div>
 					</div>
 				</div>
-				<span class="font-mono text-xs text-pulsar-text-color-subtle">[{{ openMany().join(', ') }}]</span>
+				<span class="font-mono text-xs text-forge-text-color-subtle">[{{ openMany().join(', ') }}]</span>
 			</div>
 
 			<div class="flex flex-col gap-2">
-				<span class="text-xs tracking-[0.08em] uppercase text-pulsar-text-color-subtle">
+				<span class="text-xs tracking-[0.08em] uppercase text-forge-text-color-subtle">
 					single, not collapsible
 				</span>
 				<div hlmAccordion id="acc-sticky" [collapsible]="false" [(value)]="sticky">

@@ -11,7 +11,7 @@ import { DocsPreview } from '../../shared/docs';
 		<docs-preview>
 			<div class="flex flex-col items-center gap-3">
 				<hlm-calendar id="cal-basic" [(value)]="date" />
-				<span class="font-mono text-xs text-pulsar-text-color-subtle">
+				<span class="font-mono text-xs text-forge-text-color-subtle">
 					value = {{ date() ? formatted() : 'null' }}
 				</span>
 			</div>

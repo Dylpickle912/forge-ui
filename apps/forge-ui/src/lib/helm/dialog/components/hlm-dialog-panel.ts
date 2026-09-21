@@ -52,7 +52,7 @@ export class HlmDialogPanel implements AfterViewInit {
 
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() => hlm(
-		'bg-pulsar-background-color-subtle relative z-50 mx-auto flex flex-col w-full h-full max-h-[98dvh] max-w-[98dvw] overflow-auto rounded-lg border-none outline outline-pulsar-border-color-default focus:outline-pulsar-border-color-default shadow-lg sm:mx-0',
+		'bg-forge-background-color-subtle relative z-50 mx-auto flex flex-col w-full h-full max-h-[98dvh] max-w-[98dvw] overflow-auto rounded-lg border-none outline outline-forge-border-color-default focus:outline-forge-border-color-default shadow-lg sm:mx-0',
 		this.userClass(),
 		this._dynamicComponentClass,
 	));

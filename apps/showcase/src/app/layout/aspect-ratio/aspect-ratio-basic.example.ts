@@ -13,11 +13,11 @@ const RATIOS = ['16 / 9', '4 / 3', '1', '3 / 4'];
 		<docs-preview layout="grid">
 			@for (ratio of ratios; track ratio) {
 				<div class="flex flex-col gap-1.5">
-					<span class="font-mono text-xs text-pulsar-text-color-subtle">{{ ratio }}</span>
+					<span class="font-mono text-xs text-forge-text-color-subtle">{{ ratio }}</span>
 					<div
 						[hlmAspectRatio]="ratio"
 						[id]="'ar-' + ratio.replace(' / ', '-')"
-						class="rounded-pulsar-default border border-pulsar-border-color-subtle"
+						class="rounded-forge-default border border-forge-border-color-subtle"
 					>
 						<img [src]="image" alt="" />
 					</div>

@@ -24,7 +24,7 @@ import { DocsPreview } from '../../shared/docs';
 				</hlm-field>
 
 				<hlm-field orientation="inline">
-					<input type="checkbox" id="field-i" checked class="mt-0.5 accent-pulsar-primary" />
+					<input type="checkbox" id="field-i" checked class="mt-0.5 accent-forge-primary" />
 					<div>
 						<label hlmLabel for="field-i">inline</label>
 						<p hlmFieldDescription>Control leads — checkboxes and switches.</p>

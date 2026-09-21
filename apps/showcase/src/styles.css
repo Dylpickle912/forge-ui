@@ -14,6 +14,6 @@ body {
 	width: 100vw;
 	height: 100vh;
 	overflow: hidden;
-	color: var(--color-pulsar-text-color-default);
-	background-color: var(--color-pulsar-background-color-default);
+	color: var(--color-forge-text-color-default);
+	background-color: var(--color-forge-background-color-default);
 }

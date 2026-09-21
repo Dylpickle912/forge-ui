@@ -3,11 +3,11 @@ import { computed, Directive, input } from '@angular/core';
 import { type ClassValue } from 'clsx';
 import { hlm } from '../../../helpers/hlm';
 
-export const cardVariants = cva('flex flex-col rounded-pulsar-default bg-pulsar-background-color-default', {
+export const cardVariants = cva('flex flex-col rounded-forge-default bg-forge-background-color-default', {
 	variants: {
 		appearance: {
-			outline: 'border border-pulsar-border-color-subtle',
-			raised: 'border border-pulsar-border-color-subtle shadow-sm',
+			outline: 'border border-forge-border-color-subtle',
+			raised: 'border border-forge-border-color-subtle shadow-sm',
 			ghost: '',
 		},
 		padding: {
@@ -76,7 +76,7 @@ export class HlmCardHeader {
 export class HlmCardTitle {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
-		hlm('m-0 text-[15px] leading-tight font-medium text-pulsar-text-color-strong', this.userClass()),
+		hlm('m-0 text-[15px] leading-tight font-medium text-forge-text-color-strong', this.userClass()),
 	);
 }
 
@@ -89,7 +89,7 @@ export class HlmCardTitle {
 export class HlmCardDescription {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
-		hlm('m-0 text-sm text-pulsar-text-color-subtle', this.userClass()),
+		hlm('m-0 text-sm text-forge-text-color-subtle', this.userClass()),
 	);
 }
 
@@ -102,7 +102,7 @@ export class HlmCardDescription {
 export class HlmCardContent {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
-		hlm('text-sm text-pulsar-text-color-default', this.userClass()),
+		hlm('text-sm text-forge-text-color-default', this.userClass()),
 	);
 }
 

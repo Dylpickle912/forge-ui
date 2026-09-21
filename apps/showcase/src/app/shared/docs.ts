@@ -19,7 +19,7 @@ import { DOC_ORDER } from './docs-registry';
 	host: { class: 'flex flex-col gap-3' },
 	template: `
 		<div class="flex items-center justify-between gap-3">
-			<h2 class="m-0 text-xs font-medium tracking-[0.1em] uppercase text-pulsar-text-color-subtle">
+			<h2 class="m-0 text-xs font-medium tracking-[0.1em] uppercase text-forge-text-color-subtle">
 				{{ heading() }}
 			</h2>
 			<ng-content select="[docsSectionAction]" />
@@ -37,7 +37,7 @@ export class DocsSection {
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	host: {
 		class:
-			'block rounded-pulsar-default border border-pulsar-border-color-subtle bg-pulsar-background-color-subtle overflow-hidden',
+			'block rounded-forge-default border border-forge-border-color-subtle bg-forge-background-color-subtle overflow-hidden',
 	},
 	template: `
 		<div [class]="innerClass()">
@@ -76,7 +76,7 @@ export class DocsPreview {
 			</div>
 		}
 		<pre
-			class="m-0 overflow-x-auto rounded-pulsar-default border border-pulsar-border-color-subtle bg-pulsar-background-color-subtle p-4 font-mono text-xs leading-relaxed text-pulsar-text-color-default"
+			class="m-0 overflow-x-auto rounded-forge-default border border-forge-border-color-subtle bg-forge-background-color-subtle p-4 font-mono text-xs leading-relaxed text-forge-text-color-default"
 		><code>{{ code() }}</code></pre>
 	`,
 })
@@ -98,12 +98,12 @@ export class DocsCode {
 	selector: 'docs-api-table',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	host: {
-		class: 'block overflow-x-auto rounded-pulsar-default border border-pulsar-border-color-subtle',
+		class: 'block overflow-x-auto rounded-forge-default border border-forge-border-color-subtle',
 	},
 	template: `
 		<div class="min-w-[560px]">
 			<div
-				class="grid grid-cols-[1.1fr_1.4fr_0.8fr_2fr] gap-3 border-b border-pulsar-border-color-subtle bg-pulsar-background-color-subtle px-4 py-2.5 text-[11px] tracking-[0.08em] uppercase text-pulsar-text-color-subtle"
+				class="grid grid-cols-[1.1fr_1.4fr_0.8fr_2fr] gap-3 border-b border-forge-border-color-subtle bg-forge-background-color-subtle px-4 py-2.5 text-[11px] tracking-[0.08em] uppercase text-forge-text-color-subtle"
 			>
 				<span>Name</span>
 				<span>Type</span>
@@ -112,12 +112,12 @@ export class DocsCode {
 			</div>
 			@for (row of rows(); track row.name) {
 				<div
-					class="grid grid-cols-[1.1fr_1.4fr_0.8fr_2fr] items-start gap-3 border-b border-pulsar-border-color-subtle px-4 py-3 last:border-b-0"
+					class="grid grid-cols-[1.1fr_1.4fr_0.8fr_2fr] items-start gap-3 border-b border-forge-border-color-subtle px-4 py-3 last:border-b-0"
 				>
-					<span class="font-mono text-xs text-pulsar-text-color-strong">{{ row.name }}</span>
-					<span class="font-mono text-xs break-words text-pulsar-primary-text">{{ row.type }}</span>
-					<span class="font-mono text-xs text-pulsar-text-color-subtle">{{ row.def }}</span>
-					<span class="text-[13px] text-pulsar-text-color-default">{{ row.desc }}</span>
+					<span class="font-mono text-xs text-forge-text-color-strong">{{ row.name }}</span>
+					<span class="font-mono text-xs break-words text-forge-primary-text">{{ row.type }}</span>
+					<span class="font-mono text-xs text-forge-text-color-subtle">{{ row.def }}</span>
+					<span class="text-[13px] text-forge-text-color-default">{{ row.desc }}</span>
 				</div>
 			}
 		</div>
@@ -134,22 +134,22 @@ export class DocsApiTable {
 	host: { class: 'grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-4' },
 	template: `
 		<div
-			class="rounded-pulsar-default border border-pulsar-border-color-subtle border-l-2 border-l-pulsar-success-text px-5 py-4"
+			class="rounded-forge-default border border-forge-border-color-subtle border-l-2 border-l-forge-success-text px-5 py-4"
 		>
-			<h3 class="m-0 mb-2.5 text-[13px] tracking-[0.06em] uppercase text-pulsar-success-text">Do</h3>
+			<h3 class="m-0 mb-2.5 text-[13px] tracking-[0.06em] uppercase text-forge-success-text">Do</h3>
 			<div class="flex flex-col gap-2">
 				@for (item of dos(); track item) {
-					<span class="text-[13.5px] text-pulsar-text-color-default">{{ item }}</span>
+					<span class="text-[13.5px] text-forge-text-color-default">{{ item }}</span>
 				}
 			</div>
 		</div>
 		<div
-			class="rounded-pulsar-default border border-pulsar-border-color-subtle border-l-2 border-l-pulsar-error-text px-5 py-4"
+			class="rounded-forge-default border border-forge-border-color-subtle border-l-2 border-l-forge-error-text px-5 py-4"
 		>
-			<h3 class="m-0 mb-2.5 text-[13px] tracking-[0.06em] uppercase text-pulsar-error-text">Don't</h3>
+			<h3 class="m-0 mb-2.5 text-[13px] tracking-[0.06em] uppercase text-forge-error-text">Don't</h3>
 			<div class="flex flex-col gap-2">
 				@for (item of donts(); track item) {
-					<span class="text-[13.5px] text-pulsar-text-color-default">{{ item }}</span>
+					<span class="text-[13.5px] text-forge-text-color-default">{{ item }}</span>
 				}
 			</div>
 		</div>
@@ -166,13 +166,13 @@ export class DocsGuidelines {
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	host: {
 		class:
-			'flex flex-col gap-2.5 rounded-pulsar-default border border-pulsar-border-color-subtle bg-pulsar-background-color-subtle px-5 py-4',
+			'flex flex-col gap-2.5 rounded-forge-default border border-forge-border-color-subtle bg-forge-background-color-subtle px-5 py-4',
 	},
 	template: `
 		@for (note of notes(); track note) {
 			<div class="flex items-baseline gap-2.5">
-				<span class="size-[5px] shrink-0 rounded-full bg-pulsar-primary"></span>
-				<span class="text-[13.5px] text-pulsar-text-color-default">{{ note }}</span>
+				<span class="size-[5px] shrink-0 rounded-full bg-forge-primary"></span>
+				<span class="text-[13.5px] text-forge-text-color-default">{{ note }}</span>
 			</div>
 		}
 	`,
@@ -192,22 +192,22 @@ export class DocsA11yNotes {
 	template: `
 		@let d = doc();
 		<div
-			class="flex flex-col gap-4 rounded-pulsar-default border border-dashed border-pulsar-border-color-strong bg-pulsar-background-color-subtle px-6 py-7"
+			class="flex flex-col gap-4 rounded-forge-default border border-dashed border-forge-border-color-strong bg-forge-background-color-subtle px-6 py-7"
 		>
 			<div class="flex flex-col gap-1.5">
-				<h2 class="m-0 text-[15px] font-medium text-pulsar-text-color-strong">{{ headline() }}</h2>
-				<p class="m-0 max-w-[62ch] text-[13.5px] text-pulsar-text-color-subtle">{{ blurb() }}</p>
+				<h2 class="m-0 text-[15px] font-medium text-forge-text-color-strong">{{ headline() }}</h2>
+				<p class="m-0 max-w-[62ch] text-[13.5px] text-forge-text-color-subtle">{{ blurb() }}</p>
 			</div>
 
 			<div class="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-2">
 				@for (path of paths(); track path.dir) {
 					<div
-						class="rounded-pulsar-default border border-pulsar-border-color-subtle bg-pulsar-background-color-default px-3 py-2.5"
+						class="rounded-forge-default border border-forge-border-color-subtle bg-forge-background-color-default px-3 py-2.5"
 					>
-						<div class="mb-1 text-[11px] tracking-[0.08em] uppercase text-pulsar-text-color-subtle">
+						<div class="mb-1 text-[11px] tracking-[0.08em] uppercase text-forge-text-color-subtle">
 							{{ path.layer }}
 						</div>
-						<code class="font-mono text-xs break-all text-pulsar-text-color-default">{{ path.dir }}</code>
+						<code class="font-mono text-xs break-all text-forge-text-color-default">{{ path.dir }}</code>
 					</div>
 				}
 			</div>
@@ -217,7 +217,7 @@ export class DocsA11yNotes {
 					[href]="'https://app.clickup.com/t/' + d.ticket"
 					target="_blank"
 					rel="noreferrer"
-					class="self-start font-mono text-xs text-pulsar-primary-text no-underline hover:underline"
+					class="self-start font-mono text-xs text-forge-primary-text no-underline hover:underline"
 				>
 					Track this element in ClickUp &#8599;
 				</a>
@@ -278,23 +278,23 @@ export function categoryDir(label: string): string {
 		<div class="mx-auto flex w-full max-w-[940px] flex-col gap-10 px-6 pt-10 pb-20">
 			<header class="flex flex-col gap-2.5">
 				<div class="flex flex-wrap items-center gap-2">
-					<h1 class="m-0 text-3xl font-bold tracking-tight text-pulsar-text-color-heading">{{ d.title }}</h1>
+					<h1 class="m-0 text-3xl font-bold tracking-tight text-forge-text-color-heading">{{ d.title }}</h1>
 					<span [class]="statusClass()">{{ statusLabel() }}</span>
 					@if (d.category) {
-						<span class="font-mono text-xs text-pulsar-text-color-subtle">{{ d.category }}</span>
+						<span class="font-mono text-xs text-forge-text-color-subtle">{{ d.category }}</span>
 					}
 				</div>
-				<p class="m-0 max-w-[62ch] text-base text-pulsar-text-color-subtle">{{ d.lead }}</p>
+				<p class="m-0 max-w-[62ch] text-base text-forge-text-color-subtle">{{ d.lead }}</p>
 				@if (d.importLine) {
 					<div class="mt-1 flex flex-wrap gap-1.5">
 						<code
-							class="rounded-pulsar-default border border-pulsar-border-color-subtle bg-pulsar-background-color-subtle px-2 py-1 font-mono text-xs text-pulsar-text-color-default"
+							class="rounded-forge-default border border-forge-border-color-subtle bg-forge-background-color-subtle px-2 py-1 font-mono text-xs text-forge-text-color-default"
 						>
 							{{ d.importLine }}
 						</code>
 						@if (d.brainLine) {
 							<code
-								class="rounded-pulsar-default border border-pulsar-border-color-subtle bg-pulsar-background-color-subtle px-2 py-1 font-mono text-xs text-pulsar-text-color-subtle"
+								class="rounded-forge-default border border-forge-border-color-subtle bg-forge-background-color-subtle px-2 py-1 font-mono text-xs text-forge-text-color-subtle"
 							>
 								{{ d.brainLine }}
 							</code>
@@ -334,16 +334,16 @@ export function categoryDir(label: string): string {
 				</docs-section>
 			}
 
-			<nav class="flex justify-between gap-3 border-t border-pulsar-border-color-subtle pt-4 text-sm">
+			<nav class="flex justify-between gap-3 border-t border-forge-border-color-subtle pt-4 text-sm">
 				<a
 					[routerLink]="'/' + prev().id"
-					class="rounded-pulsar-default border border-pulsar-border-color-subtle px-2.5 py-2 text-pulsar-text-color-subtle no-underline hover:border-pulsar-border-color-strong"
+					class="rounded-forge-default border border-forge-border-color-subtle px-2.5 py-2 text-forge-text-color-subtle no-underline hover:border-forge-border-color-strong"
 				>
 					&#8592; {{ prev().title }}
 				</a>
 				<a
 					[routerLink]="'/' + next().id"
-					class="rounded-pulsar-default border border-pulsar-border-color-subtle px-2.5 py-2 text-pulsar-text-color-subtle no-underline hover:border-pulsar-border-color-strong"
+					class="rounded-forge-default border border-forge-border-color-subtle px-2.5 py-2 text-forge-text-color-subtle no-underline hover:border-forge-border-color-strong"
 				>
 					{{ next().title }} &#8594;
 				</a>
@@ -358,7 +358,7 @@ export class DocsPage {
 
 	protected readonly statusClass = computed(() =>
 		[
-			'rounded-pulsar-default border px-1.5 py-0.5 text-[11px] tracking-[0.08em] uppercase',
+			'rounded-forge-default border px-1.5 py-0.5 text-[11px] tracking-[0.08em] uppercase',
 			DOC_STATUS_META[this.doc().status].pill,
 		].join(' '),
 	);

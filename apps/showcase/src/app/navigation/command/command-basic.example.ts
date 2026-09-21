@@ -74,7 +74,7 @@ import { DocsPreview } from '../../shared/docs';
 					</div>
 				</div>
 
-				<span class="font-mono text-xs text-pulsar-text-color-subtle">last = {{ last() }}</span>
+				<span class="font-mono text-xs text-forge-text-color-subtle">last = {{ last() }}</span>
 			</div>
 		</docs-preview>
 	`,

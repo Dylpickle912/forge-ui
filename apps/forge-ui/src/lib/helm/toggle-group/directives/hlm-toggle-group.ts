@@ -18,9 +18,9 @@ export const toggleGroupVariants = cva('inline-flex', {
 			 * corners round, so the set reads as a single object.
 			 */
 			joined: [
-				'gap-0 rounded-pulsar-default border border-pulsar-border-color-default',
+				'gap-0 rounded-forge-default border border-forge-border-color-default',
 				'[&>*]:rounded-none [&>*]:border-0',
-				'[&>*:not(:last-child)]:border-e [&>*:not(:last-child)]:border-pulsar-border-color-default',
+				'[&>*:not(:last-child)]:border-e [&>*:not(:last-child)]:border-forge-border-color-default',
 			].join(' '),
 		},
 	},
@@ -28,7 +28,7 @@ export const toggleGroupVariants = cva('inline-flex', {
 		{
 			appearance: 'joined',
 			orientation: 'vertical',
-			class: '[&>*:not(:last-child)]:border-e-0 [&>*:not(:last-child)]:border-b [&>*:not(:last-child)]:border-pulsar-border-color-default',
+			class: '[&>*:not(:last-child)]:border-e-0 [&>*:not(:last-child)]:border-b [&>*:not(:last-child)]:border-forge-border-color-default',
 		},
 	],
 	defaultVariants: {

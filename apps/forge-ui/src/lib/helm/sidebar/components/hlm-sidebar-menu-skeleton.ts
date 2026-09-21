@@ -22,7 +22,7 @@ export class HlmSidebarMenuSkeleton {
 
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() => hlm(
-		'flex h-8 items-center gap-2 rounded-pulsar-default px-2',
+		'flex h-8 items-center gap-2 rounded-forge-default px-2',
 		this.userClass(),
 	));
 

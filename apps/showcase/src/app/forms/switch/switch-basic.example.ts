@@ -13,11 +13,11 @@ import { DocsPreview } from '../../shared/docs';
 				<div class="flex items-center justify-between gap-4">
 					<div class="flex flex-col">
 						<label hlmLabel for="sw-notify">Email notifications</label>
-						<span class="text-xs text-pulsar-text-color-subtle">Saved as soon as you flip it.</span>
+						<span class="text-xs text-forge-text-color-subtle">Saved as soon as you flip it.</span>
 					</div>
 					<hlm-switch id="sw-notify" [(checked)]="notify" />
 				</div>
-				<span class="font-mono text-xs text-pulsar-text-color-subtle">checked = {{ notify() }}</span>
+				<span class="font-mono text-xs text-forge-text-color-subtle">checked = {{ notify() }}</span>
 			</div>
 		</docs-preview>
 	`,

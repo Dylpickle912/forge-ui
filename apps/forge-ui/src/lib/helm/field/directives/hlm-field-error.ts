@@ -20,6 +20,6 @@ import { hlm } from '../../../helpers/hlm';
 export class HlmFieldError {
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
-		hlm('text-xs leading-relaxed text-pulsar-error-text', this.userClass()),
+		hlm('text-xs leading-relaxed text-forge-error-text', this.userClass()),
 	);
 }

@@ -17,7 +17,7 @@ import { DocsPreview } from '../../shared/docs';
 					ariaLabel="Six-digit verification code"
 					(completed)="onCompleted($event)"
 				/>
-				<span class="font-mono text-xs text-pulsar-text-color-subtle">
+				<span class="font-mono text-xs text-forge-text-color-subtle">
 					value = "{{ code() }}"{{ lastCompleted() ? ' · completed: ' + lastCompleted() : '' }}
 				</span>
 			</div>
