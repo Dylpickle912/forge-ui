@@ -116,12 +116,25 @@ export class CorTooltipTrigger implements OnDestroy, AfterViewInit {
 	public readonly tooltipContentClasses = input<string>(this._defaultOptions?.tooltipContentClasses ?? '');
 	public readonly computedTooltipContentClasses = linkedSignal(() => this.tooltipContentClasses());
 	public readonly touchGestures = input<TooltipTouchGestures>(this._defaultOptions?.touchGestures ?? 'auto');
-	public readonly ariaDescribedBy = input('', { alias: 'aria-describedby' });
-	public readonly computedAriaDescribedBy = linkedSignal(() => this.ariaDescribedBy());
-	public readonly ariaDescribedByPrevious = computedPrevious(this.computedAriaDescribedBy);
 
 	public readonly corTooltipTrigger = model<string | TemplateRef<unknown> | null | undefined>(null);
 	public readonly corTooltipTriggerState = computed(() => this._tooltipDirective ? this._tooltipDirective.tooltipTemplate() : this.corTooltipTrigger());
+
+	public readonly ariaDescribedBy = input('', { alias: 'aria-describedby' });
+	/**
+	 * A tooltip given as plain text is its own description, so it is used as one unless the
+	 * caller says otherwise. Making every call site repeat the same string in aria-describedby
+	 * is boilerplate that gets forgotten, and a forgotten one leaves the tooltip invisible to a
+	 * screen reader while looking perfectly fine on screen.
+	 */
+	public readonly computedAriaDescribedBy = linkedSignal(() => {
+		const explicit = this.ariaDescribedBy();
+		if (explicit) return explicit;
+
+		const content = this.corTooltipTrigger();
+		return typeof content === 'string' ? content : '';
+	});
+	public readonly ariaDescribedByPrevious = computedPrevious(this.computedAriaDescribedBy);
 
 	constructor() {
 		this._dir.change.pipe(takeUntil(this._destroyed)).subscribe(() => {
@@ -193,7 +206,18 @@ export class CorTooltipTrigger implements OnDestroy, AfterViewInit {
 				'tooltip',
 			);
 
-			if (ariaDescribedBy && !this.isTooltipVisible()) {
+			// A disabled tooltip is not shown, so describing the trigger with words nobody can
+			// see announces something that is not there.
+			if (ariaDescribedBy && !this.corTooltipDisabled() && !this.isTooltipVisible()) {
+				// aria-describedby here is a message, not an id list, and Angular leaves the
+				// static attribute on the element as well as handing it over as an input. Left
+				// alone it reads as a reference to an id that does not exist, which is worse
+				// than no description at all; the describer adds a real one below.
+				const element = this._elementRef.nativeElement;
+				if (element.getAttribute('aria-describedby') === ariaDescribedBy) {
+					element.removeAttribute('aria-describedby');
+				}
+
 				this._ngZone.runOutsideAngular(() => {
 					Promise.resolve().then(() => this._ariaDescriber.describe(this._elementRef.nativeElement, ariaDescribedBy, 'tooltip'));
 				});
@@ -245,7 +269,9 @@ export class CorTooltipTrigger implements OnDestroy, AfterViewInit {
 		});
 
 		if (ngDevMode && !this.computedAriaDescribedBy()) {
-			console.warn('CorTooltip: "aria-describedby" attribute is required for accessibility.');
+			// Only reachable for a tooltip whose content is a template: there is no text to take
+			// a description from, so the caller has to supply one.
+			console.warn('CorTooltip: a templated tooltip needs an "aria-describedby" for accessibility.');
 		}
 	}
 

@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, viewChild } from '@angular/core';
+import {
+	afterNextRender,
+	ChangeDetectionStrategy,
+	Component,
+	computed,
+	ElementRef,
+	inject,
+	Injector,
+	input,
+	viewChild,
+} from '@angular/core';
 import { type ClassValue } from 'clsx';
 import { CorCalendar } from '../../../core/calendar/cor-calendar';
 import { FOCUS_OUTLINE } from '../../../helpers/focus-outline';
@@ -99,6 +109,7 @@ import { hlm } from '../../../helpers/hlm';
 export class HlmCalendar {
 	protected readonly calendar = inject(CorCalendar, { self: true });
 	private readonly _grid = viewChild<ElementRef<HTMLElement>>('grid');
+	private readonly _injector = inject(Injector);
 
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly computedClass = computed(() =>
@@ -164,9 +175,11 @@ export class HlmCalendar {
 		event.preventDefault();
 		handler();
 
-		// Angular has not re-rendered the grid yet, so move the DOM focus after this turn —
-		// otherwise focus is left on a button that is about to be reused for another date.
-		queueMicrotask(() => this._focusActiveDay());
+		// Wait for the render, not just the microtask queue. Moving within the month only needs
+		// the next turn, but PageUp and PageDown re-render the whole grid, and the day being
+		// moved to does not exist in the DOM until that render has happened — focusing early
+		// found nothing and dropped the user on <body>, out of the calendar entirely.
+		afterNextRender(() => this._focusActiveDay(), { injector: this._injector });
 	}
 
 	private _focusActiveDay(): void {

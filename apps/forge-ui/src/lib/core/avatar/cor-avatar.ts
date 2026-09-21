@@ -35,6 +35,10 @@ export class CorAvatar {
 	selector: 'img[corAvatarImage]',
 	exportAs: 'corAvatarImage',
 	host: {
+		// Declaring src as an input takes the binding off the element, so the attribute has to
+		// be written back — without this the img never gets a src at all, no load or error ever
+		// fires, and every avatar sits on its fallback forever.
+		'[attr.src]': 'src() || null',
 		'[attr.data-state]': 'avatar.imageState()',
 		'[hidden]': 'avatar.showFallback()',
 		'(load)': 'avatar.setImageState("loaded")',

@@ -83,7 +83,15 @@ export class CorCarousel implements OnDestroy {
 	public readonly index = computed(() => {
 		const width = this._itemWidth();
 		if (width <= 0) return 0;
-		return Math.round(this._scrollLeft() / width);
+
+		const last = Math.max(this.count() - 1, 0);
+		// The track stops scrolling once the last item is flush with the right edge, which is
+		// short of that item reaching the left edge whenever the viewport holds more than one.
+		// Rounding the scroll position there names an earlier item, and since the next button
+		// is disabled at that point the final indicator could never be reached.
+		if (this._scrollWidth() > this._clientWidth() + 1 && !this.canScrollNext()) return last;
+
+		return Math.min(Math.round(this._scrollLeft() / width), last);
 	});
 
 	public readonly count = computed(() => {

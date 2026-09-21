@@ -74,16 +74,28 @@ export class CorResizable implements OnDestroy {
 	public startDrag(event: PointerEvent, handle: HTMLElement): void {
 		event.preventDefault();
 
-		this._dragging.set(true);
-		this._pointerId = event.pointerId;
-		handle.setPointerCapture(event.pointerId);
-
+		// Listeners first, so the drag is functional before anything that can fail. Capture is
+		// an optimisation on top; setPointerCapture throws NotFoundError if the pointer is no
+		// longer active — a fast click, or another handler having already released it. Doing
+		// it before binding left the component flagged as dragging with nothing listening,
+		// which is a state it could never leave.
 		this._moveHandler = (move: PointerEvent) => this._onMove(move);
 		this._upHandler = () => this._endDrag(handle);
 
 		window.addEventListener('pointermove', this._moveHandler);
 		window.addEventListener('pointerup', this._upHandler);
 		window.addEventListener('pointercancel', this._upHandler);
+
+		try {
+			handle.setPointerCapture(event.pointerId);
+			this._pointerId = event.pointerId;
+		} catch {
+			// Without capture the window listeners still track the drag; only the guarantee of
+			// receiving events over an iframe is lost.
+			this._pointerId = undefined;
+		}
+
+		this._dragging.set(true);
 	}
 
 	private _onMove(event: PointerEvent): void {
@@ -98,9 +110,14 @@ export class CorResizable implements OnDestroy {
 	private _endDrag(handle: HTMLElement): void {
 		this._dragging.set(false);
 
-		if (this._pointerId !== undefined && handle.hasPointerCapture(this._pointerId)) {
-			handle.releasePointerCapture(this._pointerId);
+		try {
+			if (this._pointerId !== undefined && handle.hasPointerCapture(this._pointerId)) {
+				handle.releasePointerCapture(this._pointerId);
+			}
+		} catch {
+			// The pointer may already be gone; releasing it is housekeeping, not correctness.
 		}
+
 		this._pointerId = undefined;
 		this._unbind();
 	}
