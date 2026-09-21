@@ -9,21 +9,21 @@ import { BrnDialog } from './brn-dialog';
 	encapsulation: ViewEncapsulation.None,
 })
 export class BrnDialogOverlay {
-	private readonly _corDialog = inject(BrnDialog);
+	private readonly _brnDialog = inject(BrnDialog);
 
 	public readonly className = input<string | null | undefined>(undefined, {
 		alias: 'class',
 	});
 
 	public setClassToCustomElement(newClass: string): void {
-		this._corDialog.setOverlayClass(newClass);
+		this._brnDialog.setOverlayClass(newClass);
 	}
 
 	constructor() {
 		effect(() => {
-			if (!this._corDialog) return;
+			if (!this._brnDialog) return;
 			const newClass = this.className();
-			untracked(() => this._corDialog.setOverlayClass(newClass));
+			untracked(() => this._brnDialog.setOverlayClass(newClass));
 		});
 	}
 }

@@ -19,8 +19,8 @@ export type BrnDialogTriggerType = 'click' | 'dblclick';
 	exportAs: 'brnDialogTrigger',
 })
 export class BrnDialogTrigger {
-	protected _corDialog = inject(BrnDialog, { optional: true });
-	protected readonly _corDialogRef = inject(BrnDialogRef, { optional: true });
+	protected _brnDialog = inject(BrnDialog, { optional: true });
+	protected readonly _brnDialogRef = inject(BrnDialogRef, { optional: true });
 
 	public readonly id = input(`brn-dialog-trigger-${++idSequence}`);
 	public readonly triggerOn = input<BrnDialogTriggerType>('click');
@@ -31,13 +31,13 @@ export class BrnDialogTrigger {
 	public readonly mutableBrnDialogTriggerFor = linkedSignal(() => this.triggerFor());
 	public readonly brnDialogTriggerForState = computed(() => this.mutableBrnDialogTriggerFor());
 
-	public readonly dialogId = `brn-dialog-${this._corDialogRef?.dialogId ?? ++idSequence}`;
+	public readonly dialogId = `brn-dialog-${this._brnDialogRef?.dialogId ?? ++idSequence}`;
 
 	public readonly state = computed<BrnDialogState>(() => {
 		const dialogFromInput = this.brnDialogTriggerForState();
 		if (dialogFromInput) return dialogFromInput.stateComputed();
-		if (this._corDialog) return this._corDialog.stateComputed();
-		if (this._corDialogRef) return this._corDialogRef.state();
+		if (this._brnDialog) return this._brnDialog.stateComputed();
+		if (this._brnDialogRef) return this._brnDialogRef.state();
 
 		return 'closed';
 	});
@@ -46,7 +46,7 @@ export class BrnDialogTrigger {
 		effect(() => {
 			const brnDialog = this.brnDialogTriggerForState();
 			if (!brnDialog) return;
-			this._corDialog = brnDialog;
+			this._brnDialog = brnDialog;
 		});
 	}
 
@@ -61,6 +61,6 @@ export class BrnDialogTrigger {
 	}
 
 	public open(): void {
-		this._corDialog?.open();
+		this._brnDialog?.open();
 	}
 }

@@ -28,14 +28,20 @@ export class BrnPopoverTrigger extends BrnDialogTrigger {
 		// commonly sits beside the popover it opens and names it with brnPopoverTriggerFor,
 		// and bailing out here skipped the effect below that wires that form up — the button
 		// was left attached to nothing and clicking it did nothing at all.
-		if (this._corDialog) {
-			this._corDialog.mutableAttachTo.set(this._host.nativeElement);
-			this._corDialog.mutableCloseOnOutsidePointerEvents.set(true);
+		if (this._brnDialog) {
+			this._brnDialog.mutableAttachTo.set(this._host.nativeElement);
+			this._brnDialog.mutableCloseOnOutsidePointerEvents.set(true);
 		}
 
 		effect(() => {
 			const attachToValue = this.brnPopoverAttachTo();
-			const brnDialog = this.brnPopoverTriggerFor() ?? this._corDialog;
+			// brnDialogTriggerForState is what makes this work for the subclasses. Menu and
+			// Select name their overlay with an input of their own — brnMenuTriggerFor,
+			// brnSelectTriggerFor — and register it there, so looking only at
+			// brnPopoverTriggerFor found nothing and left the overlay with no element to
+			// attach to. The CDK then falls back to a global position: the panel opens
+			// centred in the viewport, and side, align and sideOffset are ignored.
+			const brnDialog = this.brnPopoverTriggerFor() ?? this.brnDialogTriggerForState() ?? this._brnDialog;
 
 			untracked(() => {
 				if (!brnDialog) return;

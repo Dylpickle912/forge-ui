@@ -9,7 +9,7 @@ import { BrnDialogRef } from '../classes/brn-dialog-ref';
 	}
 })
 export class BrnDialogClose<T = undefined> {
-	private readonly _corDialogRef = inject(BrnDialogRef<T>);
+	private readonly _brnDialogRef = inject(BrnDialogRef<T>);
 
 	public readonly dialogResult = input<T | undefined, T | undefined | ''>(undefined, {
 		alias: 'brnDialogClose',
@@ -21,6 +21,6 @@ export class BrnDialogClose<T = undefined> {
 	});
 
 	protected close(): void {
-		this._corDialogRef.close(this.dialogResult(), this.delay());
+		this._brnDialogRef.close(this.dialogResult(), this.delay());
 	}
 }

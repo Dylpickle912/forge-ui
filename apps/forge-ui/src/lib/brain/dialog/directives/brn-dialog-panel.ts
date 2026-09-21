@@ -8,11 +8,11 @@ import { BrnDialogRef } from '../classes/brn-dialog-ref';
 	providers: [provideExposesStateProviderExisting(() => BrnDialogPanel)],
 })
 export class BrnDialogPanel<T> {
-	private readonly _corDialog = inject(BrnDialog, { optional: true });
-	private readonly _corDialogRef = inject(BrnDialogRef, { optional: true });
+	private readonly _brnDialog = inject(BrnDialog, { optional: true });
+	private readonly _brnDialogRef = inject(BrnDialogRef, { optional: true });
 	private readonly _template = inject(TemplateRef);
 
-	public readonly state = computed(() => this._corDialog?.stateComputed() ?? this._corDialogRef?.state() ?? 'closed');
+	public readonly state = computed(() => this._brnDialog?.stateComputed() ?? this._brnDialogRef?.state() ?? 'closed');
 
 	public readonly className = input<string | null | undefined>(undefined, {
 		alias: 'class',
@@ -21,19 +21,19 @@ export class BrnDialogPanel<T> {
 	public readonly context = input<T | undefined>(undefined);
 
 	constructor() {
-		if (!this._corDialog) return;
-		this._corDialog.registerTemplate(this._template);
+		if (!this._brnDialog) return;
+		this._brnDialog.registerTemplate(this._template);
 
 		effect(() => {
 			const context = this.context();
-			if (!this._corDialog || !context) return;
-			untracked(() => this._corDialog?.setContext(context));
+			if (!this._brnDialog || !context) return;
+			untracked(() => this._brnDialog?.setContext(context));
 		});
 
 		effect(() => {
-			if (!this._corDialog) return;
+			if (!this._brnDialog) return;
 			const newClass = this.className();
-			untracked(() => this._corDialog?.setPanelClass(newClass));
+			untracked(() => this._brnDialog?.setPanelClass(newClass));
 		});
 	}
 }
