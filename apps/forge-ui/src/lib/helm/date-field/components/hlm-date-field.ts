@@ -47,9 +47,10 @@ export class HlmDateField {
 		hlm(
 			[
 				'inline-flex min-w-0 flex-1 items-center gap-px px-2.5 py-0 text-sm',
-				// Tabular figures: proportional ones make the field twitch sideways every time a
-				// 1 becomes a 0, which is unpleasant to spin through.
-				'font-mono tabular-nums text-forge-text-color-default',
+				// The page's own font, but with tabular figures: proportional ones make the field
+				// twitch sideways every time a 1 becomes a 0, which is unpleasant to spin
+				// through, and that is the only thing a monospaced face was buying here.
+				'tabular-nums text-forge-text-color-default',
 				'data-[disabled]:cursor-not-allowed data-[disabled]:text-forge-text-color-disabled',
 			].join(' '),
 			this.userClass(),
