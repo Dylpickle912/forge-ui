@@ -8,14 +8,14 @@ import { BrnDialogRef } from '../classes/brn-dialog-ref';
 	}
 })
 export class BrnDialogTitle {
-	private readonly _corDialogRef = inject(BrnDialogRef);
+	private readonly _brnDialogRef = inject(BrnDialogRef);
 
-	protected readonly id = signal(`brn-dialog-title-${this._corDialogRef?.dialogId}`);
+	protected readonly id = signal(`brn-dialog-title-${this._brnDialogRef?.dialogId}`);
 
 	constructor() {
 		effect(() => {
 			const id = this.id();
-			untracked(() => this._corDialogRef.setAriaLabelledBy(id));
+			untracked(() => this._brnDialogRef.setAriaLabelledBy(id));
 		});
 	}
 }

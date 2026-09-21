@@ -5,11 +5,11 @@ import { BrnTooltip } from './brn-tooltip';
 	selector: '[brnTooltipContent]',
 })
 export class BrnTooltipDirective {
-	private readonly _corTooltipDirective = inject(BrnTooltip, { optional: true });
+	private readonly _brnTooltipDirective = inject(BrnTooltip, { optional: true });
 	private readonly _tpl = inject(TemplateRef);
 
 	constructor() {
-		if (!this._corTooltipDirective || !this._tpl) return;
-		this._corTooltipDirective.tooltipTemplate.set(this._tpl);
+		if (!this._brnTooltipDirective || !this._tpl) return;
+		this._brnTooltipDirective.tooltipTemplate.set(this._tpl);
 	}
 }

@@ -27,7 +27,7 @@ export const HLM_DIALOG_CONTEXT = new InjectionToken<{
 	providedIn: 'root'
 })
 export class HlmDialogService {
-	private readonly _corDialogService = inject(BrnDialogService);
+	private readonly _brnDialogService = inject(BrnDialogService);
 
 	public open<Component = any, Data = any, Return = any>(
 		component: ComponentType<Component> | TemplateRef<Component>,
@@ -60,7 +60,7 @@ export class HlmDialogService {
 			]
 		};
 
-		return this._corDialogService.open(
+		return this._brnDialogService.open(
 			options?.noPanelWrapper ? component : HlmDialogPanel,
 			undefined,
 			mergedOptions.context,
