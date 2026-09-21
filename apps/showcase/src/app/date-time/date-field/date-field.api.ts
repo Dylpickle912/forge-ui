@@ -44,9 +44,9 @@ export class Demo {
 	props: [
 		{
 			name: 'value',
-			type: 'Date | null',
+			type: 'BrnDayNumber | BrnInstant | null',
 			def: 'null',
-			desc: 'The value, two-way with [(value)]. Null until every segment is filled — a half-typed date is not a date.',
+			desc: 'The value, two-way with [(value)]. A day number for a date-only field, a { day, time } instant when it carries a time. Null until every segment is filled — a half-typed date is not a date.',
 		},
 		{
 			name: 'granularity',
@@ -62,7 +62,7 @@ export class Demo {
 		},
 		{
 			name: 'min / max',
-			type: 'Date | null',
+			type: 'BrnDayNumber | BrnInstant | null',
 			def: 'null',
 			desc: 'Bounds. A completed value outside them is clamped in, so the field cannot hold something the form would reject.',
 		},
@@ -73,7 +73,13 @@ export class Demo {
 			desc: 'Decides the order of the segments and the separators between them. Undefined uses the browser locale.',
 		},
 		{ name: 'readonly', type: 'boolean', def: 'false', desc: 'Navigable and announced, but not editable.' },
-		{ name: '(changed)', type: 'output<Date | null>', def: '—', desc: 'Emits when the value becomes complete, changes, or is cleared.' },
+		{ name: '(changed)', type: 'output<BrnDayNumber | BrnInstant | null>', def: '—', desc: 'Emits when the value becomes complete, changes, or is cleared.' },
+		{
+			name: 'calendarSystem',
+			type: 'BrnCalendarSystem',
+			def: 'Gregorian',
+			desc: 'Which calendar the segments belong to. It decides their order, how many periods a year has and how long each one runs.',
+		},
 	],
 	keyboard: [
 		'Left / Right — previous and next segment, following the reading direction',
@@ -95,6 +101,9 @@ export class Demo {
 		'Don’t treat a partly filled field as a value — it reports null until every segment is in.',
 		'Don’t put a separate time input next to it; raise the granularity instead, so there is one value and not two.',
 		'Don’t tell people to type without separators — the ones they would write anyway are accepted and move them along.',
+	],
+	notes: [
+		'Breaking, as of the calendar-system change: values are day numbers rather than Dates. The segment order now comes from the calendar system, which asks Intl only when the calendar is Gregorian.',
 	],
 	a11y: [
 		'Each segment is a spinbutton with aria-valuenow, aria-valuemin, aria-valuemax and aria-valuetext, wrapped in a role="group" that carries the field’s name.',

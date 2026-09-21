@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { HlmDatePicker, HlmLabel } from '@forge-ui';
+import { BrnGregorianCalendar, BrnInstant, HlmDatePicker, HlmLabel } from '@forge-ui';
 import { DocsPreview } from '../../shared/docs';
 
 /**
@@ -39,16 +39,25 @@ import { DocsPreview } from '../../shared/docs';
 	`,
 })
 export class DatePickerTimeExample {
-	protected readonly meeting = signal<Date | null>(new Date(2026, 8, 21, 16, 35));
-	protected readonly cutover = signal<Date | null>(null);
+	private readonly _gregorian = new BrnGregorianCalendar();
 
-	protected stamp(date: Date | null): string {
-		if (!date) return 'null';
+	protected readonly meeting = signal<BrnInstant | null>({
+		day: this._gregorian.fromParts({ year: 2026, period: 8, day: 21 }),
+		time: 16 * 3600 + 35 * 60,
+	});
+	protected readonly cutover = signal<BrnInstant | null>(null);
 
+	protected stamp(value: BrnInstant | null): string {
+		if (!value) return 'null';
+
+		const parts = this._gregorian.toParts(value.day);
 		const pad = (n: number) => String(n).padStart(2, '0');
+		const hours = Math.floor(value.time / 3600);
+		const minutes = Math.floor(value.time / 60) % 60;
+
 		return (
-			`${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ` +
-			`${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
+			`${parts.year}-${pad(parts.period + 1)}-${pad(parts.day)} ` +
+			`${pad(hours)}:${pad(minutes)}:${pad(value.time % 60)}`
 		);
 	}
 }

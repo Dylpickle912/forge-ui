@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { type ClassValue } from 'clsx';
 import { BrnDatePicker } from '../../../brain/date-picker/brn-date-picker';
-import { BrnDateGranularity, BrnHourCycle } from '../../../brain/date-field/brn-date-field-parts';
+import type { BrnDateGranularity, BrnHourCycle } from '../../../brain/calendar-system/brn-calendar-system';
 import { BRN_FORM_FIELD_STATE } from '../../../brain/form-field/brn-form-field-state';
 import { BrnPopover } from '../../../brain/popover/brn-popover';
 import { BrnPopoverContent } from '../../../brain/popover/brn-popover-content';
@@ -9,6 +9,8 @@ import { BrnPopoverTrigger } from '../../../brain/popover/brn-popover-trigger';
 import { HlmCalendar } from '../../calendar/components/hlm-calendar';
 import { HlmDateField } from '../../date-field/components/hlm-date-field';
 import { HlmInputGroup, HlmInputGroupButton } from '../../input-group/directives/hlm-input-group';
+import type { BrnDayNumber } from '../../../brain/calendar-system/brn-calendar-system';
+import { type BrnDateValue, dayOf } from '../../../brain/date-field/brn-date-field-parts';
 import { hlm } from '../../../helpers/hlm';
 
 /**
@@ -46,7 +48,7 @@ import { hlm } from '../../../helpers/hlm';
 				'weekStartsOn',
 				'locale',
 				'dateDisabled',
-				'displayFormat',
+				'calendarSystem',
 				'granularity',
 				'hourCycle',
 				'disabled',
@@ -64,11 +66,12 @@ import { hlm } from '../../../helpers/hlm';
 				class="overflow-hidden rounded-forge-default bg-forge-popover-background-color shadow-md outline outline-forge-border-color-default"
 			>
 				<hlm-calendar
-					[value]="picker.value()"
-					[min]="picker.min()"
-					[max]="picker.max()"
+					[value]="picker.day()"
+					[min]="minDay()"
+					[max]="maxDay()"
 					[weekStartsOn]="picker.weekStartsOn()"
 					[locale]="picker.locale()"
+					[calendarSystem]="picker.calendarSystem()"
 					[dateDisabled]="picker.dateDisabled()"
 					class="border-0"
 					(changed)="onPicked($event, popover)"
@@ -82,6 +85,7 @@ import { hlm } from '../../../helpers/hlm';
 				[min]="picker.min()"
 				[max]="picker.max()"
 				[locale]="picker.locale()"
+				[calendarSystem]="picker.calendarSystem()"
 				[granularity]="picker.granularity()"
 				[hourCycle]="picker.hourCycle()"
 				[disabled]="picker.disabled()"
@@ -133,11 +137,15 @@ export class HlmDatePicker {
 
 	protected readonly invalid = computed(() => this.error() || (this._field?.invalid() ?? false));
 
+	/** The calendar only deals in days, so the bounds reach it with their time dropped. */
+	protected readonly minDay = computed(() => toDay(this.picker.min()));
+	protected readonly maxDay = computed(() => toDay(this.picker.max()));
+
 	public readonly userClass = input<ClassValue>('', { alias: 'class' });
 	protected readonly hostClass = computed(() => hlm('inline-block min-w-[14rem]', this.userClass()));
 
 	/** Choosing a day is the whole point of the overlay, so it closes with the choice. */
-	protected onPicked(date: Date | null, popover: BrnPopover): void {
+	protected onPicked(date: BrnDayNumber | null, popover: BrnPopover): void {
 		this.picker.select(date);
 		popover.close();
 	}
@@ -145,3 +153,7 @@ export class HlmDatePicker {
 
 /** Kept for the granularity types, so callers can annotate their own inputs. */
 export type { BrnDateGranularity, BrnHourCycle };
+
+function toDay(value: BrnDateValue | null): BrnDayNumber | null {
+	return value === null ? null : dayOf(value);
+}

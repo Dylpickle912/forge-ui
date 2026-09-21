@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { HlmDatePicker, HlmLabel } from '@forge-ui';
+import { BrnGregorianCalendar, HlmDatePicker, HlmLabel } from '@forge-ui';
 import { DocsPreview } from '../../shared/docs';
 
 /**
@@ -23,9 +23,13 @@ import { DocsPreview } from '../../shared/docs';
 	`,
 })
 export class DatePickerBasicExample {
-	protected readonly date = signal<Date | null>(null);
+	private readonly _gregorian = new BrnGregorianCalendar();
 
-	protected iso(d: Date): string {
-		return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+	protected readonly date = signal<number | null>(null);
+
+	protected iso(day: number): string {
+		const parts = this._gregorian.toParts(day);
+		const pad = (n: number) => String(n).padStart(2, '0');
+		return `${parts.year}-${pad(parts.period + 1)}-${pad(parts.day)}`;
 	}
 }

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { HlmDatePicker, HlmLabel } from '@forge-ui';
+import { BrnGregorianCalendar, HlmDatePicker, HlmLabel } from '@forge-ui';
 import { DocsPreview } from '../../shared/docs';
 
 /** Bounds with weekends out, a fuller display format, and the sizes and states. */
@@ -17,7 +17,6 @@ import { DocsPreview } from '../../shared/docs';
 					[min]="today"
 					[max]="inSixMonths"
 					[dateDisabled]="isWeekend"
-					[displayFormat]="fullFormat"
 					labelledBy="dp-booking-label"
 				/>
 			</div>
@@ -41,22 +40,23 @@ import { DocsPreview } from '../../shared/docs';
 	`,
 })
 export class DatePickerStatesExample {
-	protected readonly booking = signal<Date | null>(null);
-	protected readonly other = signal<Date | null>(null);
+	private readonly _gregorian = new BrnGregorianCalendar();
 
-	protected readonly today = new Date();
-	protected readonly inSixMonths = new Date(
-		this.today.getFullYear(),
-		this.today.getMonth() + 6,
-		this.today.getDate(),
-	);
+	protected readonly booking = signal<number | null>(null);
+	protected readonly other = signal<number | null>(null);
 
-	protected readonly fullFormat: Intl.DateTimeFormatOptions = {
-		weekday: 'short',
-		day: 'numeric',
-		month: 'long',
-		year: 'numeric',
+	protected readonly today = this._gregorian.today();
+	protected readonly inSixMonths = (() => {
+		const parts = this._gregorian.toParts(this.today);
+		return this._gregorian.fromParts({
+			...parts,
+			year: parts.year + (parts.period >= 6 ? 1 : 0),
+			period: (parts.period + 6) % 12,
+		});
+	})();
+
+	protected readonly isWeekend = (day: number): boolean => {
+		const weekday = this._gregorian.dayOfWeek(day);
+		return weekday === 0 || weekday === 6;
 	};
-
-	protected readonly isWeekend = (date: Date): boolean => date.getDay() === 0 || date.getDay() === 6;
 }

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { HlmCalendar } from '@forge-ui';
+import { BrnGregorianCalendar, HlmCalendar } from '@forge-ui';
 import { DocsPreview } from '../../shared/docs';
 
 /**
@@ -35,15 +35,21 @@ import { DocsPreview } from '../../shared/docs';
 	`,
 })
 export class CalendarBoundedExample {
-	protected readonly booking = signal<Date | null>(null);
-	protected readonly other = signal<Date | null>(null);
+	private readonly _gregorian = new BrnGregorianCalendar();
 
-	protected readonly today = new Date();
-	protected readonly inThreeMonths = new Date(
-		this.today.getFullYear(),
-		this.today.getMonth() + 3,
-		this.today.getDate(),
-	);
+	protected readonly booking = signal<number | null>(null);
+	protected readonly other = signal<number | null>(null);
 
-	protected readonly isWeekend = (date: Date): boolean => date.getDay() === 0 || date.getDay() === 6;
+	protected readonly today = this._gregorian.today();
+	/** Three months out, asked of the calendar rather than worked out with Date maths. */
+	protected readonly inThreeMonths = (() => {
+		const parts = this._gregorian.toParts(this.today);
+		return this._gregorian.fromParts({ ...parts, year: parts.year + (parts.period >= 9 ? 1 : 0), period: (parts.period + 3) % 12 });
+	})();
+
+	/** Sunday is 0 and Saturday is 6 in this calendar's week. */
+	protected readonly isWeekend = (day: number): boolean => {
+		const weekday = this._gregorian.dayOfWeek(day);
+		return weekday === 0 || weekday === 6;
+	};
 }
