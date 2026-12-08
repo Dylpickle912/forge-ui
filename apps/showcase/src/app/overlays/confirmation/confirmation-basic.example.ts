@@ -17,6 +17,7 @@ export class ConfirmationBasicExample {
 		this.hlmConfirmationService.getConfirmation({
 			title: 'Test Confirmation',
 			description: 'Are you sure you want to continue?',
+			status: 'success'
 		}).subscribe();
 	}
 }
