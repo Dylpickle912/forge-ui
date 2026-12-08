@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { HlmDialogService } from '@forge-ui';
+import { HlmDialogService } from '../../dialog';
 import { HlmConfirmationDialogComponent } from '../components/hlm-confirmation-dialog';
 import { HlmConfirmationData } from '../interfaces/hlm-confirmation.data';
 import { filter, map, Observable } from 'rxjs';

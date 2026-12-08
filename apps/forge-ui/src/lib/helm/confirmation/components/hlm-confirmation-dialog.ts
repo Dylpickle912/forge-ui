@@ -1,14 +1,9 @@
 import { Component, inject } from '@angular/core';
-import {
-	BRN_DIALOG_DATA,
-	BrnDialogClose,
-	HlmButton,
-	HlmDialogContent,
-	HlmDialogFooter,
-	HlmDialogHeader,
-	HlmDialogTitle, HlmIcon
-} from '@forge-ui';
 import { HlmConfirmationData, HlmConfirmationStatus } from '../interfaces/hlm-confirmation.data';
+import { HlmButton } from '../../button';
+import { HlmDialogContent, HlmDialogFooter, HlmDialogHeader, HlmDialogTitle } from '../../dialog';
+import { BRN_DIALOG_DATA, BrnDialogClose } from '../../../brain/dialog';
+import { HlmIcon } from '../../icons';
 
 const hlmConfirmationStatusIcon: Record<HlmConfirmationStatus, string> = {
 	success: 'circle-check',

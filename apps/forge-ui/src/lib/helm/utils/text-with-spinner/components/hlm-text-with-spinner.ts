@@ -1,6 +1,6 @@
 import { booleanAttribute, Component, input } from '@angular/core';
 import { BooleanInput } from '@angular/cdk/coercion';
-import { HlmSpinner } from '@forge-ui';
+import { HlmSpinner } from '../../../spinner';
 
 @Component({
 	selector: 'hlm-text-with-spinner',
