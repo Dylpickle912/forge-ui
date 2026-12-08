@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -14,7 +14,7 @@ import {
 	HlmSidebarMenuItem,
 	HlmSidebarWrapper,
 	HlmButton,
-	provideHlmSidebarConfig,
+	provideHlmSidebarConfig, HlmIcon
 } from '@forge-ui';
 import { DOC_STATUS_META, DOC_STATUSES, DocStatus } from './shared/docs-model';
 import { DOC_GROUPS } from './shared/docs-registry';
@@ -36,6 +36,7 @@ import { ACCENTS, ShowcasePreferences } from './shared/showcase-preferences.serv
 		HlmSidebarMenuItem,
 		HlmSidebarMenuButton,
 		HlmButton,
+		HlmIcon
 	],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	host: { class: 'flex flex-col w-full h-full' },
@@ -43,11 +44,12 @@ import { ACCENTS, ShowcasePreferences } from './shared/showcase-preferences.serv
 		provideHlmSidebarConfig({
 			sidebarStorageKey: 'app-sidebar',
 			sidebarWidth: '252px',
+			overlayDistanceFromTop: '52.8px',
 		}),
 	],
 	template: `
 		<div hlmSidebarWrapper>
-			<hlm-sidebar collapsible="none" class="shrink-0 border-r border-forge-border-color-subtle">
+			<hlm-sidebar variant="sidebar" variantMobile="floating" class="shrink-0 border-r border-forge-border-color-subtle" #sidebarRef>
 				<hlm-sidebar-header class="flex-row items-center gap-2.5 border-b border-forge-border-color-subtle px-4 py-4">
 					<div class="size-[22px] shrink-0 rounded-forge-default bg-forge-primary"></div>
 					<div class="flex flex-col leading-tight">
@@ -120,7 +122,12 @@ import { ACCENTS, ShowcasePreferences } from './shared/showcase-preferences.serv
 				<header
 					class="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b border-forge-border-color-subtle bg-forge-background-color-default px-6 py-2.5"
 				>
-					<div class="font-mono text-xs text-forge-text-color-subtle">forge-ui / {{ crumb() }}</div>
+					<div class="flex flex-1 gap-2 items-center">
+						<button hlmButton size="icon" (click)="toggleSidebar()">
+							<hlm-icon name="panel-left" />
+						</button>
+						<div class="font-mono text-xs text-forge-text-color-subtle">forge-ui / {{ crumb() }}</div>
+					</div>
 					<div class="flex items-center gap-2">
 						<div
 							class="flex items-center gap-1 rounded-forge-default border border-forge-border-color-subtle p-[3px]"
@@ -154,8 +161,11 @@ import { ACCENTS, ShowcasePreferences } from './shared/showcase-preferences.serv
 export class App {
 	protected readonly theme = inject(ForgeThemeService);
 	protected readonly preferences = inject(ShowcasePreferences);
-
 	private readonly router = inject(Router);
+
+	protected readonly sidebar = viewChild.required('sidebarRef', {
+		read: HlmSidebar
+	});
 
 	protected readonly accents = ACCENTS;
 	protected readonly query = signal('');
@@ -234,5 +244,9 @@ export class App {
 				? 'border-forge-text-color-strong outline outline-1 outline-forge-text-color-strong'
 				: 'border-transparent',
 		].join(' ');
+	}
+
+	protected toggleSidebar(): void {
+		this.sidebar().toggle();
 	}
 }

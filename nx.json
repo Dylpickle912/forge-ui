@@ -54,7 +54,7 @@
     ],
     "sharedGlobals": [
       "{workspaceRoot}/package.json",
-      "{workspaceRoot}/bun.lockb"
+      "{workspaceRoot}/bun.lock"
     ]
   },
   "generators": {
