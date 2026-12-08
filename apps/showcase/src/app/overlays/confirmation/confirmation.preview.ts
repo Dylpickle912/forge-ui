@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { DocsPage } from '../../shared/docs';
 import { CONFIRMATION_DOC } from './confirmation.api';
+import { ConfirmationBasicExample } from './confirmation-basic.example';
 
 /**
  * Routed page for Confirmation. Nothing is implemented yet, so `<docs-page>` renders its
@@ -10,9 +11,11 @@ import { CONFIRMATION_DOC } from './confirmation.api';
 @Component({
 	selector: 'app-confirmation-preview',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [DocsPage],
+	imports: [DocsPage, ConfirmationBasicExample],
 	template: `
-		<docs-page [doc]="doc" />
+		<docs-page [doc]="doc">
+			<app-confirmation-basic-example />
+		</docs-page>
 	`,
 })
 export class ConfirmationPreview {

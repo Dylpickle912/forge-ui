@@ -8,9 +8,9 @@ import { ComponentDoc } from '../../shared/docs-model';
 export const CONFIRMATION_DOC: ComponentDoc = {
 	id: 'confirmation',
 	title: 'Confirmation',
-	status: 'not-implemented',
+	status: 'new',
 	category: 'Overlays',
 	ticket: '86bc0kmv2',
-	layers: { helm: true, brain: true },
+	layers: { helm: true, brain: false },
 	lead: 'A prepared alert dialog for the common yes/no case — open it with a message and a verb, get a promise back, skip writing a component.',
 };
